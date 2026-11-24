@@ -1,0 +1,246 @@
+---
+import { Picture, Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import OpenStatus from '../../components/OpenStatus.astro';
+import { locations, restaurantJsonLd } from '../../data/locations';
+import aardbeien from '../../assets/photos/pannenkoek-aardbeien.jpg';
+import gevel from '../../assets/photos/scheveningen-gevel-koe.jpg';
+import interieur from '../../assets/photos/noordwijk-interieur.jpg';
+import hartje from '../../assets/brand/hartje.webp';
+import molen from '../../assets/brand/windmolen.webp';
+import kompas from '../../assets/brand/kompas-1.svg';
+import telefoon from '../../assets/brand/telefoon-1.svg';
+import post from '../../assets/brand/post-1.svg';
+import klokje from '../../assets/brand/klokje-1.svg';
+
+const HUB = 'https://hetpannekoekenhuisje.nl';
+const verhalen = (await getCollection('verhalen')).sort((a, b) => a.data.order - b.data.order);
+const sch = locations.scheveningen;
+const nw = locations.noordwijk;
+
+const vestigingen = [
+  {
+    l: sch,
+    photo: gevel,
+    alt: 'Gevel van ’t Pannekoekenhuisje Scheveningen met het rode neonbord, rode terrasbanken en de rood-wit gevlekte koe',
+    text: 'Op de boulevard van Scheveningen, direct onder het Kurhaus. Binnen met uitzicht op zee, buiten op het terras aan de boulevard. Volledig rolstoeltoegankelijk, met een speelhoek voor de kinderen en een theatermenu voor wie daarna naar het theater of de bioscoop gaat.',
+  },
+  {
+    l: nw,
+    photo: interieur,
+    alt: 'Interieur van ’t Pannekoekenhuisje Noordwijk met houten tafels, cognackleurige stoelen en grote ramen',
+    text: 'Aan de boulevard van Noordwijk aan Zee, op een steenworp van het strand. Een terras met uitzicht op de duinen, overdekt en verwarmd als het nodig is. Met ontbijtbuffet, een kinderhoek en parkeren voor de deur.',
+  },
+];
+
+const faq = [
+  { q: 'Waar zitten jullie?', a: `In Scheveningen op ${sch.street} (${sch.postalCode} ${sch.placeLabel}), op de boulevard onder het Kurhaus. In Noordwijk op ${nw.street} (${nw.postalCode} ${nw.placeLabel}).` },
+  { q: 'Hoe laat zijn jullie open?', a: 'Beide restaurants zijn elke dag open van 10:00 tot 20:00 uur. De keuken sluit om 19:30 uur. Lunch serveren we vanaf 12:00 uur.' },
+  { q: 'Moet ik reserveren?', a: 'Reserveren is niet altijd nodig, maar wel slim in het weekend, in de vakanties en op mooie dagen. Je reserveert online per restaurant, of je belt Scheveningen (070 354 78 74) of Noordwijk (071 361 68 50).' },
+  { q: 'Houden jullie rekening met allergieën en dieetwensen?', a: 'Ja. We bakken pannenkoeken zonder melk, zonder ei, glutenvrij en vegan. Onze à-la-carte-pannenkoeken kun je ook glutenvrij en in kinderformaat bestellen. Meld je wensen bij het bestellen.' },
+  { q: 'Zijn honden welkom?', a: 'Ja, binnen en op het terras, zolang ze aangelijnd zijn. Er staat altijd een bak water klaar.' },
+  { q: 'Zijn de restaurants rolstoeltoegankelijk?', a: 'Ja. Scheveningen is volledig rolstoeltoegankelijk, zonder drempels. In Noordwijk is het restaurant rolstoelvriendelijk en is het toilet met een rolstoel bereikbaar. Dat toilet is geen aangepast invalidentoilet.' },
+];
+
+const title = 'Pannenkoeken eten in Scheveningen en Noordwijk | ’t Pannekoekenhuisje';
+const description = 'Ambachtelijke pannenkoeken aan de boulevard van Scheveningen en Noordwijk aan Zee. Elke dag open voor ontbijt, lunch en diner. Kies je restaurant en reserveer.';
+
+const jsonLd = [
+  {
+    '@type': 'Organization', '@id': `${HUB}/#org`, name: '’t Pannekoekenhuisje', url: `${HUB}/`,
+    subOrganization: [{ '@id': `${sch.url}/#restaurant` }, { '@id': `${nw.url}/#restaurant` }],
+  },
+  { '@type': 'WebSite', '@id': `${HUB}/#website`, url: `${HUB}/`, name: '’t Pannekoekenhuisje', inLanguage: 'nl-NL', publisher: { '@id': `${HUB}/#org` } },
+  restaurantJsonLd(sch),
+  restaurantJsonLd(nw),
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={title} description={description} image={aardbeien} jsonLd={jsonLd}>
+  <!-- Hero: photo, script title, location tiles (same structure as the current sites) -->
+  <section class="hero">
+    <Picture class="hero-bg" src={aardbeien} alt="" widths={[640, 1024, 1440, 1800]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
+    <div class="wrap hero-inner">
+      <h1 class="script">Pannenkoeken eten in Scheveningen &amp; Noordwijk</h1>
+      <p class="eyebrow">Open voor ontbijt, lunch en diner</p>
+      <ul class="tiles">
+        {vestigingen.map((v) => (
+          <li>
+            <a class="tile" href={`${v.l.url}/`}>
+              <Picture src={v.photo} alt="" widths={[360, 560, 720]} sizes="(min-width: 760px) 340px, 45vw" formats={['avif', 'webp']} fallbackFormat="jpg" />
+              <span class="tile-label">{v.l.shortName}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="gingham-band" aria-hidden="true"></div>
+
+  <!-- Welcome -->
+  <section class="wrap section">
+    <div class="frame welcome">
+      <Image class="doodle doodle--heart" src={hartje} alt="" width={110} />
+      <h2 class="script">Welkom bij ’t Pannekoekenhuisje</h2>
+      <p>’t Pannekoekenhuisje is sinds jaar en dag een begrip in Scheveningen en Noordwijk. Aan de boulevard bakken we ambachtelijke pannenkoeken, vers bereid met liefde en vakmanschap. Zoet of hartig, klassiek of verrassend, in kinderformaat en ook glutenvrij.</p>
+      <p>Het hele jaar is het heerlijk vertoeven op ons terras, indien nodig overdekt en verwarmd. Iedereen is meer dan welkom: voor ontbijt, lunch en diner, met het hele gezin, met vrienden en met de hond.</p>
+    </div>
+  </section>
+
+  <!-- Locations -->
+  <section id="vestigingen" class="wrap section" aria-labelledby="vestigingen-titel">
+    <h2 id="vestigingen-titel" class="script section-title">Onze restaurants</h2>
+    <div class="locs">
+      {vestigingen.map((v) => (
+        <article id={v.l.key} class="loc" aria-labelledby={`h-${v.l.key}`}>
+          <Picture class="loc-photo" src={v.photo} alt={v.alt} widths={[480, 720, 960, 1200]} sizes="(min-width: 900px) 560px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" />
+          <h3 id={`h-${v.l.key}`} class="script">’t Pannekoekenhuisje {v.l.shortName}</h3>
+          <p>{v.text}</p>
+          <ul class="contact">
+            <li><a href={v.l.mapsUrl} rel="noopener"><Image src={kompas} alt="" width={56} /><span>{v.l.street}<br />{v.l.postalCode} {v.l.placeLabel}</span></a></li>
+            <li><a href={`tel:${v.l.phone.e164}`}><Image src={telefoon} alt="" width={56} /><span>{v.l.phone.display}</span></a></li>
+            <li><a href={`mailto:${v.l.email}`}><Image src={post} alt="" width={56} /><span>E-mail ons</span></a></li>
+            <li><span class="no-link"><Image src={klokje} alt="" width={56} /><OpenStatus location={v.l} /></span></li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href={`${v.l.url}/contact/`} data-reserveer={v.l.key}>Reserveer in {v.l.shortName}</a>
+            <a class="btn btn--line" href={`${v.l.url}/`}>Bekijk het restaurant</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Recipe -->
+  <section class="wrap section">
+    <div class="frame recipe">
+      <Image class="doodle doodle--mill" src={molen} alt="" width={112} />
+      <div>
+        <h2 class="script">Het traditionele recept</h2>
+        <p>Melk, bloem, eieren en een snufje zout. Meer zit er niet in een echte Nederlandse pannenkoek. De rest is een hete pan, een klontje boter en op tijd omkeren.</p>
+        <a class="btn" href="/verhalen/het-traditionele-recept/">Lees het recept</a>
+      </div>
+      <ul class="ingredients" aria-label="Ingrediënten">
+        <li><b>500 ml</b> melk</li>
+        <li><b>250 g</b> bloem</li>
+        <li><b>2</b> eieren</li>
+        <li><b>1</b> snufje zout</li>
+        <li><b>+</b> boter om in te bakken</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Everyone welcome -->
+  <section class="wrap section">
+    <div class="frame frame--dark welcome-all">
+      <h2 class="script">Iedereen is welkom</h2>
+      <dl>
+        <div><dt>Kinderen</dt><dd>Elke pannenkoek is ook in kinderformaat te bestellen. Er is een kindermenu en in beide restaurants een hoek om te spelen.</dd></div>
+        <div><dt>Dieetwensen</dt><dd>Zonder melk, zonder ei, glutenvrij of vegan. Zeg het bij het bestellen, dan houdt de keuken er rekening mee.</dd></div>
+        <div><dt>Honden</dt><dd>Welkom, binnen en op het terras, zolang ze aangelijnd zijn. Er staat altijd een bak water klaar.</dd></div>
+        <div><dt>Groepen</dt><dd>Voor verjaardagen, kinderfeestjes en uitjes zijn er arrangementen. Reserveer op tijd, zeker in het weekend.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="wrap section" aria-labelledby="blog-titel">
+    <h2 id="blog-titel" class="script section-title">De Pannenkoeken Blog</h2>
+    <ul class="blog">
+      {verhalen.map((v) => (
+        <li>
+          <a class="tile tile--blog" href={`/verhalen/${v.id}/`}>
+            <Picture src={v.data.image} alt="" widths={[360, 560, 720]} sizes="(min-width: 900px) 370px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" />
+            <span class="tile-label">{v.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap section" aria-labelledby="faq-titel">
+    <h2 id="faq-titel" class="script section-title">Veel gestelde vragen</h2>
+    <div class="faq">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-top: clamp(56px, 7vw, 96px); }
+  .section-title { font-size: var(--step-3); color: var(--rood); text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+
+  /* Hero */
+  .hero { position: relative; isolation: isolate; color: var(--wit); }
+  .hero :global(img.hero-bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.5)); }
+  .hero-inner { text-align: center; padding-block: clamp(64px, 10vw, 128px) clamp(56px, 8vw, 96px); }
+  .hero h1 { color: var(--wit); font-size: var(--step-4); max-width: 16ch; margin-inline: auto; text-shadow: 0 2px 18px rgb(0 0 0 / 0.35); }
+  .hero .eyebrow { margin: 18px 0 clamp(32px, 5vw, 56px); color: var(--wit); }
+  .tiles { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 20px; }
+
+  .tile { position: relative; display: block; text-decoration: none; overflow: hidden; }
+  .tile :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.4s; }
+  .tile::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.28); transition: background-color 0.2s; }
+  .tile-label {
+    position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: 16px; text-align: center;
+    color: var(--wit); font-family: var(--f-sans); font-weight: 700; font-size: var(--step-1); text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
+  }
+  .tile:hover :global(img) { transform: scale(1.04); }
+  .tile:hover::after { background: rgb(168 28 52 / 0.45); }
+
+  /* Welcome */
+  .welcome { max-width: 880px; margin-inline: auto; }
+  .welcome h2, .recipe h2 { font-size: var(--step-2); color: var(--rood); margin-bottom: 16px; }
+
+  /* Locations */
+  .locs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); }
+  .loc :global(img.loc-photo) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 22px; }
+  .loc h3 { font-size: var(--step-2); color: var(--rood); margin-bottom: 12px; }
+  .contact { list-style: none; margin: 24px 0 26px; padding: 18px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; border-block: 1px solid #e8e1dc; }
+  .contact a, .contact .no-link { display: grid; justify-items: center; gap: 8px; text-align: center; font-size: 0.82rem; line-height: 1.35; color: var(--rood); text-decoration: none; }
+  .contact a:hover span { text-decoration: underline; }
+  .contact :global(img) { width: 52px; height: 52px; object-fit: contain; }
+  .contact :global(.status) { justify-content: center; font-size: 0.82rem; font-weight: 400; color: var(--rood); text-align: center; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) { .locs { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } }
+
+  /* Recipe */
+  .recipe { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .recipe .btn { margin-top: 6px; }
+  .ingredients { list-style: none; margin: 0; padding: 0; background: var(--wit); border: 1px solid #e8d9cf; }
+  .ingredients li { display: grid; grid-template-columns: 5em 1fr; padding: 12px 20px; font-size: var(--step-1); }
+  .ingredients li + li { border-top: 1px dashed #e0cfc4; }
+  .ingredients b { font-family: var(--f-sans); font-weight: 700; color: var(--rood); }
+  @media (max-width: 820px) { .recipe { grid-template-columns: 1fr; } }
+
+  /* Everyone welcome */
+  .welcome-all h2 { font-size: var(--step-2); margin-bottom: 22px; text-align: center; }
+  .welcome-all dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .welcome-all dt { font-family: var(--f-sans); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .welcome-all dd { margin: 0; font-size: var(--step--1); color: rgb(255 255 255 / 0.9); }
+  @media (max-width: 1000px) { .welcome-all dl { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .welcome-all dl { grid-template-columns: 1fr; } }
+
+  /* Blog */
+  .blog { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .tile--blog .tile-label { font-size: var(--step-0); }
+  @media (max-width: 900px) { .blog { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq { max-width: 860px; margin-inline: auto; border-top: 1px solid #e8e1dc; }
+  details { border-bottom: 1px solid #e8e1dc; }
+  summary { cursor: pointer; list-style: none; padding: 18px 44px 18px 0; position: relative; font-weight: 700; color: var(--tekst); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 6px; top: 50%; translate: 0 -50%; color: var(--rood); font-size: 1.5rem; font-weight: 400; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0 0 20px; }
+</style>

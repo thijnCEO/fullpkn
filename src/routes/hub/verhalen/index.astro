@@ -1,0 +1,83 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+const HUB = 'https://hetpannekoekenhuisje.nl';
+const verhalen = (await getCollection('verhalen')).sort((a, b) => a.data.order - b.data.order);
+const [lead, ...rest] = verhalen;
+const jsonLd = [
+  {
+    '@type': 'CollectionPage', '@id': `${HUB}/verhalen/#page`, url: `${HUB}/verhalen/`, name: 'Verhalen', inLanguage: 'nl-NL',
+    isPartOf: { '@id': `${HUB}/#website` },
+    hasPart: verhalen.map((v) => ({ '@type': 'Article', headline: v.data.title, url: `${HUB}/verhalen/${v.id}/` })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${HUB}/` },
+      { '@type': 'ListItem', position: 2, name: 'Verhalen', item: `${HUB}/verhalen/` },
+    ],
+  },
+];
+---
+<Base title="Verhalen over pannenkoeken | ’t Pannekoekenhuisje" description="Over het beslag, de geschiedenis van de pannenkoek en het verschil met de Amerikaanse pancake. Verhalen van ’t Pannekoekenhuisje in Scheveningen en Noordwijk." image={lead.data.image} imageAlt={lead.data.imageAlt} jsonLd={jsonLd}>
+  <div class="wrap page">
+    <header class="head">
+      <p class="eyebrow kicker">’t Pannekoekenhuisje</p>
+      <h1 class="script">Verhalen</h1>
+      <p class="lede">Over het beslag, de pan en de geschiedenis van de pannenkoek.</p>
+    </header>
+
+    <a class="lead" href={`/verhalen/${lead.id}/`}>
+      <Picture src={lead.data.image} alt={lead.data.imageAlt} widths={[480, 800, 1200]} sizes="(min-width: 960px) 60vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" />
+      <span class="lead-text">
+        <span class="eyebrow">{lead.data.kicker}</span>
+        <span class="script lead-title">{lead.data.title}</span>
+        <span>{lead.data.description}</span>
+        <span class="arrow-link">Lees verder</span>
+      </span>
+    </a>
+
+    <ul class="rest">
+      {rest.map((v) => (
+        <li>
+          <a href={`/verhalen/${v.id}/`}>
+            <Picture src={v.data.image} alt={v.data.imageAlt} widths={[480, 800]} sizes="(min-width: 720px) 45vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" />
+            <span class="eyebrow">{v.data.kicker}</span>
+            <span class="script rest-title">{v.data.title}</span>
+            <span class="desc">{v.data.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: clamp(40px, 6vw, 88px); }
+  .head { margin-bottom: clamp(32px, 5vw, 64px); }
+  .kicker { color: var(--rood); margin: 0 0 14px; }
+  h1 { font-size: var(--step-4); color: var(--rood); }
+  .lede { margin-top: 20px; }
+  .lead {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); background: var(--perzik); border-radius: 3px; overflow: hidden; text-decoration: none; margin-bottom: clamp(32px, 5vw, 56px);
+  }
+  .lead :global(img) { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .lead > :global(picture) { min-width: 0; }
+  .lead-text { display: grid; gap: 14px; align-content: center; padding: clamp(20px, 4vw, 48px); min-width: 0; }
+  .lead-text .eyebrow { color: var(--rood); }
+  .lead-title { font-size: var(--step-2); }
+  .lead:hover .lead-title { color: var(--rood); }
+  .rest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); }
+  .rest a { display: grid; gap: 10px; text-decoration: none; }
+  .rest :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; margin-bottom: 6px; }
+  .rest .eyebrow { color: var(--rood); }
+  .rest-title { font-size: var(--step-1); line-height: 1.05; }
+  .desc { color: var(--grijs); }
+  .rest a:hover .rest-title { color: var(--rood); }
+  @media (max-width: 860px) {
+    .lead { grid-template-columns: 1fr; }
+    .lead :global(img) { border-right: 0;  }
+    .rest { grid-template-columns: 1fr; }
+  }
+</style>

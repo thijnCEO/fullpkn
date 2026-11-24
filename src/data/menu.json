@@ -1,0 +1,4054 @@
+{
+ "scheveningen": [
+  {
+   "title": "Ontbijt",
+   "note": "tot 12:00 uur",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "\"The Hangover\"",
+       "price": "17.50",
+       "desc": "Pannenkoek Spek, Kaas, Worstjes, Champignons, Ui, Tomaat en Twee gebakken eieren",
+       "prices": [
+        17.5
+       ]
+      },
+      {
+       "name": "Engels",
+       "price": "14.50",
+       "desc": "Spek, Worstjes, Gebakken ei, Tomaat, Witte bonen in tomatensaus en Toast",
+       "prices": [
+        14.5
+       ],
+       "i18n": {
+        "en": "English",
+        "de": "Englisch"
+       }
+      },
+      {
+       "name": "Continentaal",
+       "price": "14.00",
+       "desc": "Croissant, Pistolet, Kaas, Ham, Salami, Gekookt ei en Jam",
+       "prices": [
+        14.0
+       ],
+       "i18n": {
+        "en": "Continental",
+        "de": "Kontinental"
+       }
+      },
+      {
+       "name": "Roerei",
+       "price": "12.50",
+       "desc": "Ham, Kaas, Tomaat en Toast",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Scrambled Eggs",
+        "de": "Rührei"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lunchbroodjes",
+   "note": "12:00 - 17:00 uur | Wit of Bruin (Stok)brood",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Crispy Chicken",
+       "price": "14.50",
+       "desc": "Krokante kip, sla, komkommer, chilimayonaise, sesamzaad",
+       "prices": [
+        14.5
+       ]
+      },
+      {
+       "name": "Runder Carpaccio",
+       "price": "14.50",
+       "desc": "Pesto of truffelmayonaise, parmezaan, rucola, pijnboompitten, tomaat",
+       "prices": [
+        14.5
+       ],
+       "i18n": {
+        "en": "Beef Carpaccio",
+        "de": "Rindercarpaccio"
+       }
+      },
+      {
+       "name": "Tuna Classic",
+       "price": "13.50",
+       "desc": "Tonijnsalade, ui, ei & kappertjes",
+       "prices": [
+        13.5
+       ]
+      },
+      {
+       "name": "Geitenkaas",
+       "price": "13.50",
+       "desc": "Warm, balsamicostroop, rucola, walnoten",
+       "prices": [
+        13.5
+       ],
+       "i18n": {
+        "en": "Goat Cheese",
+        "de": "Ziegenkäse"
+       }
+      },
+      {
+       "name": "Warme Beenham",
+       "price": "12.50",
+       "desc": "Sla, honing-mosterdsaus",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Warm Ham",
+        "de": "Warmer Beinschinken"
+       }
+      },
+      {
+       "name": "Kroketten (Twee stuks)",
+       "price": "12.50",
+       "desc": "Brood, mosterd, boter",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Croquettes (Two pieces)",
+        "de": "Kroketten (Zwei Stück)"
+       }
+      },
+      {
+       "name": "Gezond",
+       "price": "12.50",
+       "desc": "Kaas, sla, tomaat, komkommer, ui & ei",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Healthy Sandwich",
+        "de": "Gesundes Brötchen"
+       }
+      },
+      {
+       "name": "Tosti Ham Kaas",
+       "price": "7.00",
+       "desc": "Met ketchup",
+       "prices": [
+        7.0
+       ],
+       "i18n": {
+        "en": "Grilled Ham & Cheese",
+        "de": "Toast Schinken & Käse"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lunch Specials",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Menu Classic",
+       "price": "17.50",
+       "desc": "Tomatensoep of uiensoep, Pannenkoek appel & kaneelsuiker OF Pannenkoek spek. Dessert: Dame blanche of Coupe caramel",
+       "prices": [
+        17.5
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Salades (vanaf 12:00)",
+     "items": [
+      {
+       "name": "Salade Gerookte Zalm",
+       "price": "18.50",
+       "desc": "Kappertjes, gekookt ei, remouladesaus, citroen",
+       "prices": [
+        18.5
+       ],
+       "i18n": {
+        "en": "Smoked Salmon Salad",
+        "de": "Räucherlachs-Salat"
+       }
+      },
+      {
+       "name": "Salade Tuna",
+       "price": "17.50",
+       "desc": "Tonijn, kappertjes, gekookt ei, citroen",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Tuna Salad",
+        "de": "Thunfischsalat"
+       }
+      },
+      {
+       "name": "Salade Krokante Kip",
+       "price": "16.50",
+       "desc": "Chilimayonaise, sesamzaad",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Crispy Chicken Salad",
+        "de": "Knuspriger Hähnchensalat"
+       }
+      },
+      {
+       "name": "Salade Geit",
+       "price": "16.50",
+       "desc": "Warm, walnoten, balsamicostroop",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Goat Cheese Salad",
+        "de": "Ziegenkäsesalat"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Voorgerechten",
+   "note": "vanaf 12:00 uur",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Runder Carpaccio",
+       "price": "13.50",
+       "desc": "Pesto of truffelmayonaise, parmezaan, rucola, pijnboompitten, tomaat",
+       "prices": [
+        13.5
+       ],
+       "i18n": {
+        "en": "Beef Carpaccio",
+        "de": "Rindercarpaccio"
+       }
+      },
+      {
+       "name": "Tomatensoep",
+       "price": "8.50",
+       "desc": "Brood & boter",
+       "prices": [
+        8.5
+       ],
+       "i18n": {
+        "en": "Tomato Soup",
+        "de": "Tomatensuppe"
+       }
+      },
+      {
+       "name": "Uiensoep",
+       "price": "8.50",
+       "desc": "Brood & boter, gegratineerde kaas, croutons",
+       "prices": [
+        8.5
+       ],
+       "i18n": {
+        "en": "Onion Soup",
+        "de": "Zwiebelsuppe"
+       }
+      },
+      {
+       "name": "Stokbrood",
+       "price": "6.00",
+       "desc": "Wit of bruin, kruidenboter",
+       "prices": [
+        6.0
+       ],
+       "i18n": {
+        "en": "Baguette",
+        "de": "Baguette"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hoofdgerechten",
+   "note": "vanaf 12:00 uur",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Saté van Kippendij",
+       "price": "23.50",
+       "desc": "Satésaus, gefrituurde ui, sla garnituur, kroepoek, friet & mayonaise",
+       "prices": [
+        23.5
+       ],
+       "i18n": {
+        "en": "Chicken Satay",
+        "de": "Hähnchen-Satay"
+       }
+      },
+      {
+       "name": "Fish & Chips",
+       "price": "23.50",
+       "desc": "Remoulade saus, sla garnituur, citroen, friet & mayonaise",
+       "prices": [
+        23.5
+       ]
+      },
+      {
+       "name": "Beefburger",
+       "price": "23.50",
+       "desc": "Cheddar, sla, tomaat, ui, augurk, ketchup, mayonaise, mosterd, sla garnituur, friet & mayonaise",
+       "prices": [
+        23.5
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Harry Potter Magic Menu",
+     "items": [
+      {
+       "name": "Menu per twee personen",
+       "price": "24.50 p.p.",
+       "desc": "Stokbrood kruidenboter. Pannenkoek naar keuze, OF Fish & Chips, OF Saté van kippendij. Dame Blanche OF Koffie/Thee.",
+       "prices": [
+        24.5
+       ],
+       "i18n": {
+        "en": "Menu for two persons",
+        "de": "Menü für zwei Personen"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Borrelen",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Bittergarni (12)",
+       "price": "16.00",
+       "desc": "Mix | Chilisaus | Mayo | Currysaus & Stokbrood met Kruidenboter en Roomboter",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Mixed Fried Snacks (12)",
+        "de": "Gemischte Frittierte Snacks (12)"
+       }
+      },
+      {
+       "name": "Loaded Nachos",
+       "price": "15.00",
+       "desc": "Rundergehakt, Ui, Maïs, Jalapeños, Cheddar, Guacamole & Crème Fraiche",
+       "prices": [
+        15.0
+       ]
+      },
+      {
+       "name": "Nachos",
+       "price": "9.00",
+       "desc": "Guacamole & Crème Fraiche",
+       "prices": [
+        9.0
+       ]
+      },
+      {
+       "name": "Bitterballen (8)",
+       "price": "8.80",
+       "desc": "Mosterd",
+       "prices": [
+        8.8
+       ],
+       "i18n": {
+        "en": "Dutch Meatballs (8)",
+        "de": "Holländische Fleischbällchen (8)"
+       }
+      },
+      {
+       "name": "Kaastengels (8)",
+       "price": "8.80",
+       "prices": [
+        8.8
+       ],
+       "i18n": {
+        "en": "Cheese Sticks (8)",
+        "de": "Käsestangen (8)"
+       }
+      },
+      {
+       "name": "Chicken Bites (8)",
+       "price": "8.80",
+       "prices": [
+        8.8
+       ]
+      },
+      {
+       "name": "Tempura Garnalen (8)",
+       "price": "8.80",
+       "prices": [
+        8.8
+       ],
+       "i18n": {
+        "en": "Tempura Shrimp (8)",
+        "de": "Tempura-Garnelen (8)"
+       }
+      },
+      {
+       "name": "Mini Frikandellen (8)",
+       "price": "8.00",
+       "prices": [
+        8.0
+       ],
+       "i18n": {
+        "en": "Mini Dutch Sausages (8)",
+        "de": "Mini Hollandische Würstchen (8)"
+       }
+      },
+      {
+       "name": "Mini Loempias (8)",
+       "price": "8.00",
+       "prices": [
+        8.0
+       ],
+       "i18n": {
+        "en": "Mini Spring Rolls (8)",
+        "de": "Mini Frühlingsrollen (8)"
+       }
+      },
+      {
+       "name": "Stokbrood (Wit of bruin)",
+       "price": "6.00",
+       "desc": "Kruidenboter | Roomboter",
+       "prices": [
+        6.0
+       ],
+       "i18n": {
+        "en": "Baguette (White or brown)",
+        "de": "Baguette (Weiß oder braun)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Zoetigheid",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Appelgebak",
+       "price": "5.00",
+       "prices": [
+        5.0
+       ],
+       "i18n": {
+        "en": "Apple Pie",
+        "de": "Apfelkuchen"
+       }
+      },
+      {
+       "name": "Brownie",
+       "price": "5.00",
+       "prices": [
+        5.0
+       ]
+      },
+      {
+       "name": "Wafel met Poedersuiker",
+       "price": "7.50",
+       "extra": "+ slagroom 0.50 | + vanille ijs of kaneel ijs 0.50",
+       "prices": [
+        7.5
+       ],
+       "i18n": {
+        "en": "Waffle with Powdered Sugar",
+        "de": "Waffel mit Puderzucker"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Summer Specials",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Pink grapefruit lemonade",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Summer lemon breeze lemonade",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Homemade Iced tea",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Pure cucumber lemonade",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Tropical",
+       "price": "8.50",
+       "desc": "Aardbei - Banaan",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Sunshine",
+       "price": "8.50",
+       "desc": "Ananas - Mango",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Paradise",
+       "price": "8.50",
+       "desc": "Mango - Aardbei",
+       "prices": [
+        8.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Poffertjes",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Boter | Poedersuiker",
+       "price": "9.20 | 12.50",
+       "desc": "Normaal (15 stuks) | Groot (20 stuks)",
+       "prices": [
+        9.2,
+        12.5
+       ],
+       "i18n": {
+        "en": "Butter | Powdered Sugar",
+        "de": "Butter | Puderzucker"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Specials Normaal | Groot",
+     "items": [
+      {
+       "name": "Nutella, Pistachecreme, Speculoos of Karamel",
+       "price": "10.70 | 14.00",
+       "prices": [
+        10.7,
+        14.0
+       ],
+       "i18n": {
+        "en": "Nutella, Pistachio, Speculoos or Caramel",
+        "de": "Nutella, Pistazie, Spekulatius oder Karamell"
+       }
+      },
+      {
+       "name": "Grand Marnier",
+       "price": "11.70 | 15.00",
+       "prices": [
+        11.7,
+        15.0
+       ]
+      },
+      {
+       "name": "Aardbei | Banaan | Nutella",
+       "price": "14.20 | 17.50",
+       "prices": [
+        14.2,
+        17.5
+       ],
+       "i18n": {
+        "en": "Strawberry | Banana | Nutella",
+        "de": "Erdbeere | Banane | Nutella"
+       }
+      },
+      {
+       "name": "Aardbei | Vanille ijs | Slagroom",
+       "price": "14.20 | 17.50",
+       "prices": [
+        14.2,
+        17.5
+       ],
+       "i18n": {
+        "en": "Strawberry | Vanilla Ice | Cream",
+        "de": "Erdbeere | Vanilleeis | Sahne"
+       }
+      },
+      {
+       "name": "Warme Kersen | Vanille ijs | Slagroom",
+       "price": "14.20 | 17.50",
+       "prices": [
+        14.2,
+        17.5
+       ],
+       "i18n": {
+        "en": "Warm Cherries | Vanilla Ice | Cream",
+        "de": "Heiße Kirschen | Vanilleeis | Sahne"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Klassieke Pannenkoeken",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Ananas",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Pineapple",
+        "de": "Ananas"
+       }
+      },
+      {
+       "name": "Rozijnen Kaneel",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Raisins (Cinnamon)",
+        "de": "Rosinen (Zimt)"
+       }
+      },
+      {
+       "name": "Appel Kaneelsuiker",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Apple (Cinnamon Sugar)",
+        "de": "Apfel (Zimt & Zucker)"
+       }
+      },
+      {
+       "name": "Gember Kaneel",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Ginger (Cinnamon)",
+        "de": "Ingwer (Zimt)"
+       }
+      },
+      {
+       "name": "Spek",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Bacon",
+        "de": "Speck"
+       }
+      },
+      {
+       "name": "Kaas",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Cheese",
+        "de": "Käse"
+       }
+      },
+      {
+       "name": "Ham",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Ham",
+        "de": "Schinken"
+       }
+      },
+      {
+       "name": "Nutella",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ]
+      },
+      {
+       "name": "Pistachecreme",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ],
+       "i18n": {
+        "en": "Pistachio Cream",
+        "de": "Pistaziencreme"
+       }
+      },
+      {
+       "name": "Speculoos",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ]
+      },
+      {
+       "name": "Karamel",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ],
+       "i18n": {
+        "en": "Caramel",
+        "de": "Karamell"
+       }
+      },
+      {
+       "name": "Bruine Suiker",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ],
+       "i18n": {
+        "en": "Brown Sugar",
+        "de": "Brauner Zucker"
+       }
+      },
+      {
+       "name": "Jam",
+       "price": "10.50",
+       "prices": [
+        10.5
+       ]
+      },
+      {
+       "name": "Naturel Boter",
+       "price": "9.50",
+       "prices": [
+        9.5
+       ],
+       "i18n": {
+        "en": "Plain (Butter)",
+        "de": "Natur (Butter)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Zoet",
+   "note": null,
+   "groups": [
+    {
+     "title": "Specialiteiten",
+     "items": [
+      {
+       "name": "Dubai",
+       "price": "20.00",
+       "desc": "Nutella | Pistachecreme | Pistachenoten | Vanille ijs | Slagroom",
+       "prices": [
+        20.0
+       ]
+      },
+      {
+       "name": "Apfelstrüdel",
+       "price": "19.50",
+       "desc": "Appel | Rozijnen | Apfelkorn | Kaneelsuiker | Vanille ijs | Slagroom",
+       "prices": [
+        19.5
+       ]
+      },
+      {
+       "name": "Romanoff",
+       "price": "19.50",
+       "desc": "Aardbeien | Bessenjenever | Vanille ijs | Slagroom",
+       "prices": [
+        19.5
+       ]
+      },
+      {
+       "name": "Victoria",
+       "price": "19.50",
+       "desc": "Warme kersen | Bessenjenever | Vanille ijs | Slagroom",
+       "prices": [
+        19.5
+       ]
+      },
+      {
+       "name": "Toffee Appel",
+       "price": "19.00",
+       "desc": "Appel | Walnoten | Toffee karamelsaus | Karamel roomijs | Slagroom",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Choc A Block",
+       "price": "19.00",
+       "desc": "Nutella | Oreo kruimels | Mini marshmallows | Chocolade ijs | Slagroom",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Banana Toffee",
+       "price": "19.00",
+       "desc": "Gekarameliseerde banaan | Pecannoten | Toffee karamelsaus | Karamel roomijs",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Niet Goed Snikker",
+       "price": "18.00",
+       "desc": "Nutella | Toffee karamelsaus | Pinda kruimels | Karamel roomijs",
+       "prices": [
+        18.0
+       ]
+      },
+      {
+       "name": "Stroopwafel",
+       "price": "18.00",
+       "desc": "Stroopwafelkruimels | Toffee karamelsaus | Kaneelijs | Slagroom",
+       "prices": [
+        18.0
+       ]
+      },
+      {
+       "name": "Speculaas",
+       "price": "18.00",
+       "desc": "Koek chunks | Speculoos | Kaneelijs | Slagroom",
+       "prices": [
+        18.0
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Klassiek",
+     "items": [
+      {
+       "name": "Aardbeien, Banaan, Nutella",
+       "price": "18.00",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        18.0
+       ],
+       "i18n": {
+        "en": "Strawberries, Banana, Nutella",
+        "de": "Erdbeeren, Banane, Nutella"
+       }
+      },
+      {
+       "name": "Aardbeien, Nutella",
+       "price": "17.50",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Strawberries, Nutella",
+        "de": "Erdbeeren, Nutella"
+       }
+      },
+      {
+       "name": "Banaan, Nutella",
+       "price": "17.50",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Banana, Nutella",
+        "de": "Banane, Nutella"
+       }
+      },
+      {
+       "name": "Aardbeien, Banaan, Nutella",
+       "price": "17.00",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Strawberries, Banana, Nutella",
+        "de": "Erdbeeren, Banane, Nutella"
+       }
+      },
+      {
+       "name": "Appel, Rozijnen, Spek, Kaneel",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Apple, Raisins, Bacon, Cinnamon",
+        "de": "Apfel, Rosinen, Speck, Zimt"
+       }
+      },
+      {
+       "name": "Ananas, Spek, Kaas",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Pineapple, Bacon, Cheese",
+        "de": "Ananas, Speck, Käse"
+       }
+      },
+      {
+       "name": "Gember, Ananas, Kaas, Kaneel",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Ginger, Pineapple, Cheese, Cinnamon",
+        "de": "Ingwer, Ananas, Käse, Zimt"
+       }
+      },
+      {
+       "name": "Aardbeien, Vanille ijs, Slagroom",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Strawberries, Vanilla Ice, Cream",
+        "de": "Erdbeeren, Vanilleeis, Sahne"
+       }
+      },
+      {
+       "name": "Banaan, Vanille ijs, Slagroom",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Banana, Vanilla Ice, Cream",
+        "de": "Banane, Vanilleeis, Sahne"
+       }
+      },
+      {
+       "name": "Advocaat / Grand Marnier",
+       "price": "16.00",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        16.0
+       ]
+      },
+      {
+       "name": "Aardbeien, Nutella",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Strawberries, Nutella",
+        "de": "Erdbeeren, Nutella"
+       }
+      },
+      {
+       "name": "Banaan, Nutella",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Banana, Nutella",
+        "de": "Banane, Nutella"
+       }
+      },
+      {
+       "name": "Appel, Rozijnen, Kaneelsuiker",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Apple, Raisins, Cinnamon",
+        "de": "Apfel, Rosinen, Zimt"
+       }
+      },
+      {
+       "name": "Appel, Spek, Kaneelsuiker",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Apple, Bacon, Cinnamon",
+        "de": "Apfel, Speck, Zimt"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hartig",
+   "note": null,
+   "groups": [
+    {
+     "title": "Specialiteiten",
+     "items": [
+      {
+       "name": "Smokey Salmon",
+       "price": "22.50",
+       "desc": "Gerookte zalm | Sla | Gekookt ei | Ui | Kappers | Citroen | Remouladesaus",
+       "prices": [
+        22.5
+       ]
+      },
+      {
+       "name": "Indonesisch",
+       "price": "21.00",
+       "desc": "Kipsatéspies | Satésaus | Gebakken Ui | Sla | Tomaat | Komkommer | Kroepoek",
+       "prices": [
+        21.0
+       ]
+      },
+      {
+       "name": "Shoarma",
+       "price": "21.00",
+       "desc": "Kip | Paprika | Ui | Sla | Tomaat | Komkommer | Knoflooksaus",
+       "prices": [
+        21.0
+       ]
+      },
+      {
+       "name": "Veggie",
+       "price": "20.00",
+       "desc": "Courgette | Aubergine | Spinazie | Pecannoten | Balsamicostroop | Sla",
+       "prices": [
+        20.0
+       ]
+      },
+      {
+       "name": "Crispy Chicken",
+       "price": "20.00",
+       "desc": "Krokante kip | Sla | Komkommer | Chilimayo | Sesam",
+       "prices": [
+        20.0
+       ]
+      },
+      {
+       "name": "Runder Carpaccio",
+       "price": "19.50",
+       "desc": "Pesto of Truffelmayo | Rucola | Tomaat | Parmezaan | Pijnboompitten",
+       "prices": [
+        19.5
+       ],
+       "i18n": {
+        "en": "Beef Carpaccio",
+        "de": "Rindercarpaccio"
+       }
+      },
+      {
+       "name": "Mexicano",
+       "price": "19.50",
+       "desc": "Tortilla chips | Bonen | Jalapeños | Maïs | Gehakt | Ui | Cheddar | Guacamole",
+       "prices": [
+        19.5
+       ]
+      },
+      {
+       "name": "Melted Tuna",
+       "price": "19.00",
+       "desc": "Tonijn | Kaas | Tomaat | Ui | Rucola | Italiaanse kruiden",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Geitebreier",
+       "price": "19.00",
+       "desc": "Warme geitenkaas | Spinazie | Walnoten | Rucola | Balsamicostroop",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Milano",
+       "price": "19.00",
+       "desc": "Salami | Ham | Champignons | Ui | Tomaat | Mozzarella | Italiaanse kruiden",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Caprese",
+       "price": "18.00",
+       "desc": "Mozzarella | Tomaat | Kappers | Pesto | Rucola | Italiaanse kruiden",
+       "prices": [
+        18.0
+       ]
+      },
+      {
+       "name": "Chef's Pancake",
+       "price": "vanaf 18.00",
+       "desc": "Elke keer wat anders, vraag het aan onze crew!",
+       "prices": [
+        18.0
+       ],
+       "i18n": {
+        "en": "Chef's Pancake",
+        "de": "Pfannkuchen des Küchenchefs"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Klassiek - Hartig",
+     "items": [
+      {
+       "name": "Spek, Ham, Kaas, Champignons, Ui, Paprika",
+       "price": "18.00",
+       "prices": [
+        18.0
+       ],
+       "i18n": {
+        "en": "Bacon, Ham, Cheese, Mushrooms, Onion, Bell Pepper",
+        "de": "Speck, Schinken, Käse, Pilze, Zwiebel, Paprika"
+       }
+      },
+      {
+       "name": "Spek, Kaas, Champignons, Ui",
+       "price": "17.00",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Bacon, Cheese, Mushrooms, Onion",
+        "de": "Speck, Käse, Pilze, Zwiebel"
+       }
+      },
+      {
+       "name": "Ham, Kaas, 2 gebakken eieren",
+       "price": "17.50",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Ham, Cheese, 2 Fried Eggs",
+        "de": "Schinken, Käse, 2 Spiegeleier"
+       }
+      },
+      {
+       "name": "Warme beenham",
+       "price": "17.50",
+       "extra": "Sla, tomaat, komkommer, honing mosterdsaus",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Warm Ham",
+        "de": "Warmer Beinschinken"
+       }
+      },
+      {
+       "name": "Ham, Kaas, Champignons, Ui",
+       "price": "17.00",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Ham, Cheese, Mushrooms, Onion",
+        "de": "Schinken, Käse, Pilze, Zwiebel"
+       }
+      },
+      {
+       "name": "Kaas, Ui, Paprika, Tomaat",
+       "price": "17.00",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Cheese, Onion, Bell Pepper, Tomato",
+        "de": "Käse, Zwiebel, Paprika, Tomate"
+       }
+      },
+      {
+       "name": "Spek, Ham, Kaas",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Bacon, Ham, Cheese",
+        "de": "Speck, Schinken, Käse"
+       }
+      },
+      {
+       "name": "Kaas, Ui, Champignons",
+       "price": "16.00",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Cheese, Onion, Mushrooms",
+        "de": "Käse, Zwiebel, Pilze"
+       }
+      },
+      {
+       "name": "Spek, Kaas",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Bacon, Cheese",
+        "de": "Speck, Käse"
+       }
+      },
+      {
+       "name": "Ham, Kaas",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Ham, Cheese",
+        "de": "Schinken, Käse"
+       }
+      },
+      {
+       "name": "Salami, Kaas",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Salami, Cheese",
+        "de": "Salami, Käse"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kindermenu",
+   "note": "Tot 12 jaar",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Compleet Menu",
+       "price": "15.00",
+       "desc": "Limonade, Appelsap, Fristi of Chocomel Kinderpannenkoek Nutella, Naturel of 10 Poffertjes Kinderijsje met verrassing",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Complete Menu",
+        "de": "Komplettes Menü"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Death by Chocolate",
+       "price": "10.00",
+       "desc": "1 bol chocolade en vanille ijs, chocoladesaus, brownie, slagroom, mini marshmallows, oreokruimels",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Verse Aardbeien",
+       "price": "9.00",
+       "desc": "2 bollen vanille ijs, slagroom",
+       "prices": [
+        9.0
+       ],
+       "i18n": {
+        "en": "Fresh Strawberries",
+        "de": "Frische Erdbeeren"
+       }
+      },
+      {
+       "name": "Pecan Karamel",
+       "price": "9.00",
+       "desc": "3 bollen karamel ijs, karamelsaus, slagroom, pecannoten",
+       "prices": [
+        9.0
+       ],
+       "i18n": {
+        "en": "Pecan Caramel",
+        "de": "Pekannuss Karamell"
+       }
+      },
+      {
+       "name": "Stroopwafel",
+       "price": "9.00",
+       "desc": "3 bollen kaneel ijs, karamelsaus, slagroom, stroopwafelkruimels",
+       "prices": [
+        9.0
+       ],
+       "i18n": {
+        "en": "Stroopwafel",
+        "de": "Stroopwafel"
+       }
+      },
+      {
+       "name": "Banaan Royaal",
+       "price": "9.00",
+       "desc": "3 bollen vanille ijs, chocoladesaus, slagroom, amandelschaafsel",
+       "prices": [
+        9.0
+       ]
+      },
+      {
+       "name": "Dame Blanche",
+       "price": "8.50",
+       "desc": "3 bollen vanille ijs, chocoladesaus, slagroom, amandelschaafsel",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Kinderijsje",
+       "price": "7.50",
+       "desc": "2 bollen ijs (vanille en chocolade), slagroom, discospikkels en een verrassing",
+       "prices": [
+        7.5
+       ],
+       "i18n": {
+        "en": "Kids Ice Cream",
+        "de": "Kindereis"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Koffie & meer...",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Koffie, Espresso, Thee",
+       "price": "3.80",
+       "prices": [
+        3.8
+       ],
+       "i18n": {
+        "en": "Coffee, Espresso, Tea",
+        "de": "Kaffee, Espresso, Tee"
+       }
+      },
+      {
+       "name": "Cappuccino",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ]
+      },
+      {
+       "name": "Koffie verkeerd",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ],
+       "i18n": {
+        "en": "Latte (Koffie Verkeerd)",
+        "de": "Milchkaffee"
+       }
+      },
+      {
+       "name": "Latte Macchiato, Flat White",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ]
+      },
+      {
+       "name": "Caramel Macchiato",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Espresso Macchiato",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ]
+      },
+      {
+       "name": "Babyccino",
+       "price": "2.50",
+       "prices": [
+        2.5
+       ]
+      },
+      {
+       "name": "Warme chocolademelk",
+       "price": "4.40",
+       "prices": [
+        4.4
+       ],
+       "i18n": {
+        "en": "Hot Chocolate",
+        "de": "Heiße Schokolade"
+       }
+      },
+      {
+       "name": "Warme choco met slagroom",
+       "price": "4.90",
+       "prices": [
+        4.9
+       ],
+       "i18n": {
+        "en": "Hot Choco with cream",
+        "de": "Heiße Schoko mit Sahne"
+       }
+      },
+      {
+       "name": "Warme choco (rum/slagroom)",
+       "price": "7.50",
+       "prices": [
+        7.5
+       ],
+       "i18n": {
+        "en": "Hot Choco (rum & cream)",
+        "de": "Heiße Schoko (Rum & Sahne)"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Happy Coffees",
+     "items": [
+      {
+       "name": "Irish Coffee",
+       "price": "8.50",
+       "desc": "Jameson, koffie, bruine suiker, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "French Coffee",
+       "price": "8.50",
+       "desc": "Grand Marnier, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Italian Coffee",
+       "price": "8.50",
+       "desc": "Amaretto, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Spanish Coffee",
+       "price": "8.50",
+       "desc": "Tia Maria, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "43 Coffee",
+       "price": "8.50",
+       "desc": "Liqor 43, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Dutch Coffee",
+       "price": "8.50",
+       "desc": "Jonge Jenever, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Verse thee",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Munt thee",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ],
+       "i18n": {
+        "en": "Mint Tea",
+        "de": "Minztee"
+       }
+      },
+      {
+       "name": "Gember thee",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ],
+       "i18n": {
+        "en": "Ginger Tea",
+        "de": "Ingwertee"
+       }
+      },
+      {
+       "name": "Gember | sinaasappel thee",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ],
+       "i18n": {
+        "en": "Ginger | Orange Tea",
+        "de": "Ingwer | Orangentee"
+       }
+      },
+      {
+       "name": "Munt | citroen thee",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ],
+       "i18n": {
+        "en": "Mint | Lemon Tea",
+        "de": "Minze | Zitronentee"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Frisdrank",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Pepsi / Pepsi Zero",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ]
+      },
+      {
+       "name": "Sisi Zero / 7up Zero",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ]
+      },
+      {
+       "name": "Cassis, Appelsap, Tonic, Bitter L.",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ]
+      },
+      {
+       "name": "Rivella, Ginger Ale, Ginger Beer",
+       "price": "4.30",
+       "prices": [
+        4.3
+       ]
+      },
+      {
+       "name": "Chocomel / Fristi / Ranja",
+       "price": "3.80",
+       "prices": [
+        3.8
+       ]
+      },
+      {
+       "name": "Lipton Ice Tea / Green Tea",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ]
+      },
+      {
+       "name": "Apfelschörle",
+       "price": "4.70",
+       "prices": [
+        4.7
+       ]
+      },
+      {
+       "name": "Sourcy Rood / Blauw",
+       "price": "3.80",
+       "prices": [
+        3.8
+       ]
+      },
+      {
+       "name": "Sourcy Rood / Blauw 0.75L",
+       "price": "7.50",
+       "prices": [
+        7.5
+       ]
+      },
+      {
+       "name": "Jus d'orange Norm. 4 | Large 7.5",
+       "price": "",
+       "prices": null,
+       "i18n": {
+        "en": "Orange Juice Regular 4 | Large 7.5",
+        "de": "Orangensaft Normal 4 | Groß 7.5"
+       }
+      },
+      {
+       "name": "Melk",
+       "price": "2.90",
+       "prices": [
+        2.9
+       ],
+       "i18n": {
+        "en": "Milk",
+        "de": "Milch"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wijnen",
+   "note": null,
+   "groups": [
+    {
+     "title": "Bubbels",
+     "items": [
+      {
+       "name": "Fiorla Prosecco DOC Brut",
+       "price": "7.5 | 37.5",
+       "desc": "Frisse aroma's, rijpe perzik, citrus",
+       "prices": []
+      }
+     ]
+    },
+    {
+     "title": "Wit",
+     "items": [
+      {
+       "name": "Couveys - Chardonnay",
+       "price": "7.5 | 37.5",
+       "desc": "Eikenhout, rijpe perzik, tropisch fruit",
+       "prices": []
+      },
+      {
+       "name": "Filo di Sole - Pinot Grigio",
+       "price": "6.5 | 32.5",
+       "desc": "Licht fris, citrus- en groene appeltonen",
+       "prices": []
+      },
+      {
+       "name": "Organic Verdejo-Sauvignon B.",
+       "price": "5.5 | 27.5",
+       "desc": "100% Biologisch, appel, peer, limoen",
+       "prices": []
+      }
+     ]
+    },
+    {
+     "title": "Rosé",
+     "items": [
+      {
+       "name": "Figuière Magali Provence",
+       "price": "8.5 | 42.5",
+       "desc": "Fris, bleekroze, rood fruit, citrus",
+       "prices": []
+      },
+      {
+       "name": "Organic Garnacha-Monastrell",
+       "price": "5.5 | 27.5",
+       "desc": "100% Biologisch rood fruit, aardbei",
+       "prices": []
+      }
+     ]
+    },
+    {
+     "title": "Rood",
+     "items": [
+      {
+       "name": "Couveys - Pinot Noir",
+       "price": "7 | 35",
+       "desc": "Licht soepel rood fruit, pepertje",
+       "prices": []
+      },
+      {
+       "name": "Organic Tempranillo-Merlot",
+       "price": "5.5 | 27.5",
+       "desc": "100% Biologisch. Donker fruit, kruidig",
+       "prices": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Spritz",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Aperol Spritz",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Limoncello Spritz",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Hugo Spritz",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Mimosa",
+       "price": "9.00",
+       "prices": [
+        9.0
+       ]
+      },
+      {
+       "name": "Gin Tonic",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Screwdriver",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Cuba Libre",
+       "price": "9.00",
+       "prices": [
+        9.0
+       ]
+      },
+      {
+       "name": "Mojito",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Pornstar Martini",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Sex on the Beach",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Moscow Mule",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sangria",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Home made",
+       "price": "Glas 6.5 | Karaf 1L 26",
+       "prices": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bieren (Fles)",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Heineken",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ]
+      },
+      {
+       "name": "Hertog Jan",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ]
+      },
+      {
+       "name": "Grolsch Beugel 45cl",
+       "price": "6.00",
+       "prices": [
+        6.0
+       ]
+      },
+      {
+       "name": "Grimbergen Dubbel",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Erdinger Weissbier",
+       "price": "6.90",
+       "prices": [
+        6.9
+       ]
+      },
+      {
+       "name": "Corona",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Amstel Radler",
+       "price": "4.80",
+       "prices": [
+        4.8
+       ]
+      },
+      {
+       "name": "Duvel",
+       "price": "6.70",
+       "prices": [
+        6.7
+       ]
+      },
+      {
+       "name": "Liefmans on the Rocks",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Brouwerij 't IJ - IJwit",
+       "price": "6.70",
+       "prices": [
+        6.7
+       ]
+      },
+      {
+       "name": "Brouwerij 't IJ - Zatte Tripel",
+       "price": "7.00",
+       "prices": [
+        7.0
+       ]
+      },
+      {
+       "name": "La Chouffe",
+       "price": "6.70",
+       "prices": [
+        6.7
+       ]
+      },
+      {
+       "name": "De Koninck Bolleke",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Alcoholvrij",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Heineken 0.0",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ]
+      },
+      {
+       "name": "Amstel Radler 0.0",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ]
+      },
+      {
+       "name": "Liefmans on the Rocks 0.0",
+       "price": "5.00",
+       "prices": [
+        5.0
+       ]
+      },
+      {
+       "name": "La Chouffe 0.0",
+       "price": "6.00",
+       "prices": [
+        6.0
+       ]
+      },
+      {
+       "name": "Brouwerij 't IJ - Vrijwit 0.5",
+       "price": "6.00",
+       "prices": [
+        6.0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "noordwijk": [
+  {
+   "title": "Ontbijt",
+   "note": "tot 12:00 uur",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "\"The Hangover\"",
+       "price": "17.50",
+       "desc": "Spek, Kaas, Worstjes, Champignons, Ui, Tomaat en Twee gebakken eieren",
+       "prices": [
+        17.5
+       ]
+      },
+      {
+       "name": "Engels",
+       "price": "14.50",
+       "desc": "Spek, Worstjes, Gebakken ei, Tomaat, Witte bonen in tomatensaus en Toast",
+       "prices": [
+        14.5
+       ],
+       "i18n": {
+        "en": "English",
+        "de": "Englisch"
+       }
+      },
+      {
+       "name": "Continentaal",
+       "price": "14.00",
+       "desc": "Croissant, Pistolet, Kaas, Ham, Salami, Gekookt ei en Jam",
+       "prices": [
+        14.0
+       ],
+       "i18n": {
+        "en": "Continental",
+        "de": "Kontinental"
+       }
+      },
+      {
+       "name": "Roerei",
+       "price": "12.50",
+       "desc": "Ham, Kaas, Tomaat en Toast",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Scrambled Eggs",
+        "de": "Rührei"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lunchbroodjes",
+   "note": "12:00 - 17:00 uur | Wit of Bruin (Stok)brood",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Crispy Chicken",
+       "price": "14.50",
+       "desc": "Krokante kip, sla, komkommer, chilimayonaise, sesamzaad",
+       "prices": [
+        14.5
+       ]
+      },
+      {
+       "name": "Runder Carpaccio",
+       "price": "14.50",
+       "desc": "Pesto of truffelmayonaise, parmezaan, rucola, pijnboompitten, tomaat",
+       "prices": [
+        14.5
+       ],
+       "i18n": {
+        "en": "Beef Carpaccio",
+        "de": "Rindercarpaccio"
+       }
+      },
+      {
+       "name": "Tuna Classic",
+       "price": "13.50",
+       "desc": "Tonijnsalade, ui, ei & kappertjes",
+       "prices": [
+        13.5
+       ]
+      },
+      {
+       "name": "Geitenkaas",
+       "price": "13.50",
+       "desc": "Warm, balsamicostroop, rucola, walnoten",
+       "prices": [
+        13.5
+       ],
+       "i18n": {
+        "en": "Goat Cheese",
+        "de": "Ziegenkäse"
+       }
+      },
+      {
+       "name": "Warme Beenham",
+       "price": "12.50",
+       "desc": "Sla, honing-mosterdsaus",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Warm Ham",
+        "de": "Warmer Beinschinken"
+       }
+      },
+      {
+       "name": "Kroketten (Twee stuks)",
+       "price": "12.50",
+       "desc": "Brood, mosterd, boter",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Croquettes (Two pieces)",
+        "de": "Kroketten (Zwei Stück)"
+       }
+      },
+      {
+       "name": "Gezond",
+       "price": "12.50",
+       "desc": "Kaas, sla, tomaat, komkommer, ui & ei",
+       "prices": [
+        12.5
+       ],
+       "i18n": {
+        "en": "Healthy Sandwich",
+        "de": "Gesundes Brötchen"
+       }
+      },
+      {
+       "name": "Tosti Ham Kaas",
+       "price": "7.00",
+       "desc": "Met ketchup",
+       "prices": [
+        7.0
+       ],
+       "i18n": {
+        "en": "Grilled Ham & Cheese",
+        "de": "Toast Schinken & Käse"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lunch Specials",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Menu Classic",
+       "price": "19.50",
+       "desc": "Tomatensoep of uiensoep, Pannenkoek appel & kaneelsuiker OF Pannenkoek spek. Dessert: Dame blanche of Coupe caramel",
+       "prices": [
+        19.5
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Salades (vanaf 12:00)",
+     "items": [
+      {
+       "name": "Salade Gerookte Zalm",
+       "price": "18.50",
+       "desc": "Kappertjes, gekookt ei, remouladesaus, citroen",
+       "prices": [
+        18.5
+       ],
+       "i18n": {
+        "en": "Smoked Salmon Salad",
+        "de": "Räucherlachs-Salat"
+       }
+      },
+      {
+       "name": "Salade Tuna",
+       "price": "17.50",
+       "desc": "Tonijn, kappertjes, gekookt ei, citroen",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Tuna Salad",
+        "de": "Thunfischsalat"
+       }
+      },
+      {
+       "name": "Salade Krokante Kip",
+       "price": "16.50",
+       "desc": "Chilimayonaise, sesamzaad",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Crispy Chicken Salad",
+        "de": "Knuspriger Hähnchensalat"
+       }
+      },
+      {
+       "name": "Salade Geit",
+       "price": "16.50",
+       "desc": "Warm, walnoten, balsamicostroop",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Goat Cheese Salad",
+        "de": "Ziegenkäsesalat"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Voorgerechten",
+   "note": "vanaf 12:00 uur",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Runder Carpaccio",
+       "price": "13.50",
+       "desc": "Pesto of truffelmayonaise, parmezaan, rucola, pijnboompitten, tomaat",
+       "prices": [
+        13.5
+       ],
+       "i18n": {
+        "en": "Beef Carpaccio",
+        "de": "Rindercarpaccio"
+       }
+      },
+      {
+       "name": "Tomatensoep",
+       "price": "8.50",
+       "desc": "Brood & boter",
+       "prices": [
+        8.5
+       ],
+       "i18n": {
+        "en": "Tomato Soup",
+        "de": "Tomatensuppe"
+       }
+      },
+      {
+       "name": "Uiensoep",
+       "price": "8.50",
+       "desc": "Brood & boter, gegratineerde kaas, croutons",
+       "prices": [
+        8.5
+       ],
+       "i18n": {
+        "en": "Onion Soup",
+        "de": "Zwiebelsuppe"
+       }
+      },
+      {
+       "name": "Stokbrood",
+       "price": "6.00",
+       "desc": "Wit of bruin, kruidenboter",
+       "prices": [
+        6.0
+       ],
+       "i18n": {
+        "en": "Baguette",
+        "de": "Baguette"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hoofdgerechten",
+   "note": "vanaf 12:00 uur",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Saté van Kippendij",
+       "price": "23.50",
+       "desc": "Satésaus, gefrituurde ui, sla garnituur, kroepoek, friet & mayonaise",
+       "prices": [
+        23.5
+       ],
+       "i18n": {
+        "en": "Chicken Satay",
+        "de": "Hähnchen-Satay"
+       }
+      },
+      {
+       "name": "Fish & Chips",
+       "price": "23.50",
+       "desc": "Remoulade saus, sla garnituur, citroen, friet & mayonaise",
+       "prices": [
+        23.5
+       ]
+      },
+      {
+       "name": "Beefburger",
+       "price": "23.50",
+       "desc": "Cheddar, sla, tomaat, ui, augurk, ketchup, mayonaise, mosterd, sla garnituur, friet & mayonaise",
+       "prices": [
+        23.5
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Voorjaars Menu",
+     "items": [
+      {
+       "name": "Menu per twee personen",
+       "price": "27.50 p.p.",
+       "desc": "Stokbrood wit of bruin, kruidenboter. Pannenkoek naar keuze, OF Fish & Chips, OF Saté van kippendij. Dame Blanche OF Koffie/Thee.",
+       "prices": [
+        27.5
+       ],
+       "i18n": {
+        "en": "Menu for two persons",
+        "de": "Menü für zwei Personen"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Borrelen",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Bittergarni (16)",
+       "price": "16.00",
+       "desc": "Mix | Chilisaus | Mayo | Currysaus & Stokbrood met Kruidenboter en Roomboter",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Mixed Fried Snacks (16)",
+        "de": "Gemischte Frittierte Snacks (16)"
+       }
+      },
+      {
+       "name": "Loaded Nachos",
+       "price": "15.00",
+       "desc": "Rundergehakt, Ui, Maïs, Jalapeños, Cheddar, Guacamole & Crème Fraiche",
+       "prices": [
+        15.0
+       ]
+      },
+      {
+       "name": "Nachos",
+       "price": "9.00",
+       "desc": "Guacamole & Crème Fraiche",
+       "prices": [
+        9.0
+       ]
+      },
+      {
+       "name": "Bitterballen (8)",
+       "price": "8.80",
+       "desc": "Mosterd",
+       "prices": [
+        8.8
+       ],
+       "i18n": {
+        "en": "Dutch Meatballs (8)",
+        "de": "Holländische Fleischbällchen (8)"
+       }
+      },
+      {
+       "name": "Kaastengels (8)",
+       "price": "8.80",
+       "prices": [
+        8.8
+       ],
+       "i18n": {
+        "en": "Cheese Sticks (8)",
+        "de": "Käsestangen (8)"
+       }
+      },
+      {
+       "name": "Chicken Bites (8)",
+       "price": "8.80",
+       "prices": [
+        8.8
+       ]
+      },
+      {
+       "name": "Tempura Garnalen (8)",
+       "price": "8.80",
+       "prices": [
+        8.8
+       ],
+       "i18n": {
+        "en": "Tempura Shrimp (8)",
+        "de": "Tempura-Garnelen (8)"
+       }
+      },
+      {
+       "name": "Mini Frikandellen (8)",
+       "price": "8.00",
+       "prices": [
+        8.0
+       ],
+       "i18n": {
+        "en": "Mini Dutch Sausages (8)",
+        "de": "Mini Hollandische Würstchen (8)"
+       }
+      },
+      {
+       "name": "Mini Loempias (8)",
+       "price": "8.00",
+       "prices": [
+        8.0
+       ],
+       "i18n": {
+        "en": "Mini Spring Rolls (8)",
+        "de": "Mini Frühlingsrollen (8)"
+       }
+      },
+      {
+       "name": "Stokbrood (Wit of bruin)",
+       "price": "6.00",
+       "desc": "Kruidenboter | Roomboter",
+       "prices": [
+        6.0
+       ],
+       "i18n": {
+        "en": "Baguette (White or brown)",
+        "de": "Baguette (Weiß oder braun)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Zoetigheid",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Appelgebak",
+       "price": "5.00",
+       "prices": [
+        5.0
+       ],
+       "i18n": {
+        "en": "Apple Pie",
+        "de": "Apfelkuchen"
+       }
+      },
+      {
+       "name": "Brownie",
+       "price": "5.00",
+       "prices": [
+        5.0
+       ]
+      },
+      {
+       "name": "Wafel met Poedersuiker",
+       "price": "7.50",
+       "extra": "+ slagroom 0.50 | + vanille ijs of kaneel ijs 0.50",
+       "prices": [
+        7.5
+       ],
+       "i18n": {
+        "en": "Waffle with Powdered Sugar",
+        "de": "Waffel mit Puderzucker"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Summer Specials",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Pink grapefruit lemonade",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Summer lemon breeze lemonade",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Homemade Iced tea",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Pure cucumber lemonade",
+       "price": "6.50",
+       "prices": [
+        6.5
+       ]
+      },
+      {
+       "name": "Tropical",
+       "price": "8.50",
+       "desc": "Aardbei - Banaan",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Sunshine",
+       "price": "8.50",
+       "desc": "Ananas - Mango",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Paradise",
+       "price": "8.50",
+       "desc": "Mango - Aardbei",
+       "prices": [
+        8.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Poffertjes",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Boter | Poedersuiker",
+       "price": "9.20 | 12.50",
+       "desc": "Normaal (15 stuks) | Groot (20 stuks)",
+       "prices": [
+        9.2,
+        12.5
+       ],
+       "i18n": {
+        "en": "Butter | Powdered Sugar",
+        "de": "Butter | Puderzucker"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Specials Normaal | Groot",
+     "items": [
+      {
+       "name": "Nutella, Pistachecreme, Speculoos of Karamel",
+       "price": "10.70 | 14.00",
+       "prices": [
+        10.7,
+        14.0
+       ],
+       "i18n": {
+        "en": "Nutella, Pistachio, Speculoos or Caramel",
+        "de": "Nutella, Pistazie, Spekulatius oder Karamell"
+       }
+      },
+      {
+       "name": "Grand Marnier",
+       "price": "11.70 | 15.00",
+       "prices": [
+        11.7,
+        15.0
+       ]
+      },
+      {
+       "name": "Aardbei | Banaan | Nutella",
+       "price": "14.20 | 17.50",
+       "prices": [
+        14.2,
+        17.5
+       ],
+       "i18n": {
+        "en": "Strawberry | Banana | Nutella",
+        "de": "Erdbeere | Banane | Nutella"
+       }
+      },
+      {
+       "name": "Aardbei | Vanille ijs | Slagroom",
+       "price": "14.20 | 17.50",
+       "prices": [
+        14.2,
+        17.5
+       ],
+       "i18n": {
+        "en": "Strawberry | Vanilla Ice | Cream",
+        "de": "Erdbeere | Vanilleeis | Sahne"
+       }
+      },
+      {
+       "name": "Warme Kersen | Vanille ijs | Slagroom",
+       "price": "14.20 | 17.50",
+       "prices": [
+        14.2,
+        17.5
+       ],
+       "i18n": {
+        "en": "Warm Cherries | Vanilla Ice | Cream",
+        "de": "Heiße Kirschen | Vanilleeis | Sahne"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Klassieke Pannenkoeken",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Ananas",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Pineapple",
+        "de": "Ananas"
+       }
+      },
+      {
+       "name": "Rozijnen Kaneel",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Raisins (Cinnamon)",
+        "de": "Rosinen (Zimt)"
+       }
+      },
+      {
+       "name": "Appel Kaneelsuiker",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Apple (Cinnamon Sugar)",
+        "de": "Apfel (Zimt & Zucker)"
+       }
+      },
+      {
+       "name": "Gember Kaneel",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Ginger (Cinnamon)",
+        "de": "Ingwer (Zimt)"
+       }
+      },
+      {
+       "name": "Spek",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Bacon",
+        "de": "Speck"
+       }
+      },
+      {
+       "name": "Kaas",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Cheese",
+        "de": "Käse"
+       }
+      },
+      {
+       "name": "Ham",
+       "price": "13.00",
+       "prices": [
+        13.0
+       ],
+       "i18n": {
+        "en": "Ham",
+        "de": "Schinken"
+       }
+      },
+      {
+       "name": "Nutella",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ]
+      },
+      {
+       "name": "Pistachecreme",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ],
+       "i18n": {
+        "en": "Pistachio Cream",
+        "de": "Pistaziencreme"
+       }
+      },
+      {
+       "name": "Speculoos",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ]
+      },
+      {
+       "name": "Karamel",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ],
+       "i18n": {
+        "en": "Caramel",
+        "de": "Karamell"
+       }
+      },
+      {
+       "name": "Bruine Suiker",
+       "price": "12.00",
+       "prices": [
+        12.0
+       ],
+       "i18n": {
+        "en": "Brown Sugar",
+        "de": "Brauner Zucker"
+       }
+      },
+      {
+       "name": "Jam",
+       "price": "10.50",
+       "prices": [
+        10.5
+       ]
+      },
+      {
+       "name": "Naturel Boter",
+       "price": "9.50",
+       "prices": [
+        9.5
+       ],
+       "i18n": {
+        "en": "Plain (Butter)",
+        "de": "Natur (Butter)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Zoet",
+   "note": null,
+   "groups": [
+    {
+     "title": "Specialiteiten",
+     "items": [
+      {
+       "name": "Dubai",
+       "price": "19.50",
+       "desc": "Nutella | Pistachecreme | Pistachenoten | Vanille ijs | Slagroom",
+       "prices": [
+        19.5
+       ]
+      },
+      {
+       "name": "Apfelstrüdel",
+       "price": "19.00",
+       "desc": "Appel | Rozijnen | Apfelkorn | Kaneelsuiker | Vanille ijs | Slagroom",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Romanoff",
+       "price": "19.00",
+       "desc": "Aardbeien | Bessenjenever | Vanille ijs | Slagroom",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Victoria",
+       "price": "19.00",
+       "desc": "Warme kersen | Bessenjenever | Vanille ijs | Slagroom",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Toffee Appel",
+       "price": "18.50",
+       "desc": "Appel | Walnoten | Toffee karamelsaus | Karamel roomijs | Slagroom",
+       "prices": [
+        18.5
+       ]
+      },
+      {
+       "name": "Choc A Block",
+       "price": "18.50",
+       "desc": "Nutella | Oreo kruimels | Mini marshmallows | Chocolade ijs | Slagroom",
+       "prices": [
+        18.5
+       ]
+      },
+      {
+       "name": "Banana Toffee",
+       "price": "18.50",
+       "desc": "Gekarameliseerde banaan | Pecannoten | Toffee karamelsaus | Karamel roomijs | Slagroom",
+       "prices": [
+        18.5
+       ]
+      },
+      {
+       "name": "Niet Goed Snikker",
+       "price": "17.50",
+       "desc": "Nutella | Toffee karamelsaus | Pinda kruimels | Karamel roomijs",
+       "prices": [
+        17.5
+       ]
+      },
+      {
+       "name": "Stroopwafel",
+       "price": "17.50",
+       "desc": "Stroopwafelkruimels | Toffee karamelsaus | Kaneelijs | Slagroom",
+       "prices": [
+        17.5
+       ]
+      },
+      {
+       "name": "Speculaas",
+       "price": "17.50",
+       "desc": "Koek chunks | Speculoos | Kaneelijs | Slagroom",
+       "prices": [
+        17.5
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Zoete Combinaties",
+     "items": [
+      {
+       "name": "Aardbeien, Banaan, Nutella",
+       "price": "17.50",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Strawberries, Banana, Nutella",
+        "de": "Erdbeeren, Banane, Nutella"
+       }
+      },
+      {
+       "name": "Aardbeien, Nutella",
+       "price": "17.00",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Strawberries, Nutella",
+        "de": "Erdbeeren, Nutella"
+       }
+      },
+      {
+       "name": "Banaan, Nutella",
+       "price": "17.00",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Banana, Nutella",
+        "de": "Banane, Nutella"
+       }
+      },
+      {
+       "name": "Aardbeien, Banaan, Nutella",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Strawberries, Banana, Nutella",
+        "de": "Erdbeeren, Banane, Nutella"
+       }
+      },
+      {
+       "name": "Appel, Rozijnen, Spek, Kaneel",
+       "price": "16.00",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Apple, Raisins, Bacon, Cinnamon",
+        "de": "Apfel, Rosinen, Speck, Zimt"
+       }
+      },
+      {
+       "name": "Ananas, Spek, Kaas",
+       "price": "16.00",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Pineapple, Bacon, Cheese",
+        "de": "Ananas, Speck, Käse"
+       }
+      },
+      {
+       "name": "Gember, Ananas, Kaas, Kaneel",
+       "price": "16.00",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Ginger, Pineapple, Cheese, Cinnamon",
+        "de": "Ingwer, Ananas, Käse, Zimt"
+       }
+      },
+      {
+       "name": "Aardbeien, Vanille ijs, Slagroom",
+       "price": "16.00",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Strawberries, Vanilla Ice, Cream",
+        "de": "Erdbeeren, Vanilleeis, Sahne"
+       }
+      },
+      {
+       "name": "Banaan, Vanille ijs, Slagroom",
+       "price": "16.00",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Banana, Vanilla Ice, Cream",
+        "de": "Banane, Vanilleeis, Sahne"
+       }
+      },
+      {
+       "name": "Advocaat / Grand Marnier",
+       "price": "15.50",
+       "extra": "+ Vanille ijs & Slagroom",
+       "prices": [
+        15.5
+       ]
+      },
+      {
+       "name": "Aardbeien, Nutella",
+       "price": "15.00",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Strawberries, Nutella",
+        "de": "Erdbeeren, Nutella"
+       }
+      },
+      {
+       "name": "Banaan, Nutella",
+       "price": "15.00",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Banana, Nutella",
+        "de": "Banane, Nutella"
+       }
+      },
+      {
+       "name": "Appel, Rozijnen, Kaneelsuiker",
+       "price": "15.00",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Apple, Raisins, Cinnamon",
+        "de": "Apfel, Rosinen, Zimt"
+       }
+      },
+      {
+       "name": "Appel, Spek, Kaneelsuiker",
+       "price": "15.00",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Apple, Bacon, Cinnamon",
+        "de": "Apfel, Speck, Zimt"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hartig",
+   "note": null,
+   "groups": [
+    {
+     "title": "Specialiteiten",
+     "items": [
+      {
+       "name": "Smokey Salmon",
+       "price": "22.00",
+       "desc": "Gerookte zalm | Sla | Gekookt ei | Ui | Kappers | Citroen | Remouladesaus",
+       "prices": [
+        22.0
+       ]
+      },
+      {
+       "name": "Indonesisch",
+       "price": "20.50",
+       "desc": "Kipsatéspies | Satésaus | Gebakken Ui | Sla | Tomaat | Komkommer | Kroepoek",
+       "prices": [
+        20.5
+       ]
+      },
+      {
+       "name": "Shoarma",
+       "price": "20.50",
+       "desc": "Kip | Paprika | Ui | Sla | Tomaat | Komkommer | Knoflooksaus",
+       "prices": [
+        20.5
+       ]
+      },
+      {
+       "name": "Veggie",
+       "price": "19.50",
+       "desc": "Courgette | Aubergine | Spinazie | Pecannoten | Balsamicostroop | Sla",
+       "prices": [
+        19.5
+       ]
+      },
+      {
+       "name": "Crispy Chicken",
+       "price": "19.50",
+       "desc": "Krokante kip | Sla | Komkommer | Chilimayo | Sesam",
+       "prices": [
+        19.5
+       ]
+      },
+      {
+       "name": "Runder Carpaccio",
+       "price": "19.00",
+       "desc": "Pesto of Truffelmayo | Rucola | Tomaat | Parmezaan | Pijnboompitten",
+       "prices": [
+        19.0
+       ],
+       "i18n": {
+        "en": "Beef Carpaccio",
+        "de": "Rindercarpaccio"
+       }
+      },
+      {
+       "name": "Mexicano",
+       "price": "19.00",
+       "desc": "Tortilla chips | Bonen | Jalapeños | Maïs | Gehakt | Ui | Cheddar | Guacamole",
+       "prices": [
+        19.0
+       ]
+      },
+      {
+       "name": "Melted Tuna",
+       "price": "18.50",
+       "desc": "Tonijn | Kaas | Tomaat | Ui | Rucola | Italiaanse kruiden",
+       "prices": [
+        18.5
+       ]
+      },
+      {
+       "name": "Geitebreier",
+       "price": "18.50",
+       "desc": "Warme geitenkaas | Spinazie | Walnoten | Rucola | Balsamicostroop",
+       "prices": [
+        18.5
+       ]
+      },
+      {
+       "name": "Milano",
+       "price": "18.50",
+       "desc": "Salami | Ham | Champignons | Ui | Tomaat | Mozzarella | Italiaanse kruiden",
+       "prices": [
+        18.5
+       ]
+      },
+      {
+       "name": "Caprese",
+       "price": "17.50",
+       "desc": "Mozzarella | Tomaat | Kappers | Pesto | Rucola | Italiaanse kruiden",
+       "prices": [
+        17.5
+       ]
+      },
+      {
+       "name": "Chef's Pancake",
+       "price": "vanaf 18.00",
+       "desc": "Elke keer wat anders, vraag het aan onze crew!",
+       "prices": [
+        18.0
+       ],
+       "i18n": {
+        "en": "Chef's Pancake",
+        "de": "Pfannkuchen des Küchenchefs"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Hartige Combinaties",
+     "items": [
+      {
+       "name": "Spek, Ham, Kaas, Champignons, Ui, Paprika",
+       "price": "17.50",
+       "prices": [
+        17.5
+       ],
+       "i18n": {
+        "en": "Bacon, Ham, Cheese, Mushrooms, Onion, Bell Pepper",
+        "de": "Speck, Schinken, Käse, Pilze, Zwiebel, Paprika"
+       }
+      },
+      {
+       "name": "Spek, Kaas, Champignons, Ui",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Bacon, Cheese, Mushrooms, Onion",
+        "de": "Speck, Käse, Pilze, Zwiebel"
+       }
+      },
+      {
+       "name": "Spek, Ham, Kaas",
+       "price": "16.00",
+       "prices": [
+        16.0
+       ],
+       "i18n": {
+        "en": "Bacon, Ham, Cheese",
+        "de": "Speck, Schinken, Käse"
+       }
+      },
+      {
+       "name": "Spek, Kaas",
+       "price": "15.00",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Bacon, Cheese",
+        "de": "Speck, Käse"
+       }
+      },
+      {
+       "name": "Ham, Kaas, 2 gebakken eieren",
+       "price": "17.00",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Ham, Cheese, 2 Fried Eggs",
+        "de": "Schinken, Käse, 2 Spiegeleier"
+       }
+      },
+      {
+       "name": "Warme beenham",
+       "price": "17.00",
+       "extra": "Sla, tomaat, komkommer, honing mosterdsaus",
+       "prices": [
+        17.0
+       ],
+       "i18n": {
+        "en": "Warm Ham",
+        "de": "Warmer Beinschinken"
+       }
+      },
+      {
+       "name": "Ham, Kaas, Champignons, Ui",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Ham, Cheese, Mushrooms, Onion",
+        "de": "Schinken, Käse, Pilze, Zwiebel"
+       }
+      },
+      {
+       "name": "Ham, Kaas",
+       "price": "15.00",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Ham, Cheese",
+        "de": "Schinken, Käse"
+       }
+      },
+      {
+       "name": "Salami, Kaas",
+       "price": "15.00",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Salami, Cheese",
+        "de": "Salami, Käse"
+       }
+      },
+      {
+       "name": "Kaas, Ui, Paprika, Tomaat",
+       "price": "16.50",
+       "prices": [
+        16.5
+       ],
+       "i18n": {
+        "en": "Cheese, Onion, Bell Pepper, Tomato",
+        "de": "Käse, Zwiebel, Paprika, Tomate"
+       }
+      },
+      {
+       "name": "Kaas, Ui, Champignons",
+       "price": "15.50",
+       "prices": [
+        15.5
+       ],
+       "i18n": {
+        "en": "Cheese, Onion, Mushrooms",
+        "de": "Käse, Zwiebel, Pilze"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kindermenu",
+   "note": "Tot 12 jaar",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Compleet Menu",
+       "price": "15.00",
+       "desc": "Limonade, Appelsap, Fristi of Chocomel Kinderpannenkoek Nutella, Naturel of 10 Poffertjes Kinderijsje met verrassing",
+       "prices": [
+        15.0
+       ],
+       "i18n": {
+        "en": "Complete Menu",
+        "de": "Komplettes Menü"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Death by Chocolate",
+       "price": "10.00",
+       "desc": "1 bol chocolade en vanille ijs, chocoladesaus, brownie, slagroom, mini marshmallows, oreokruimels",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Verse Aardbeien",
+       "price": "9.00",
+       "desc": "2 bollen vanille ijs, slagroom",
+       "prices": [
+        9.0
+       ],
+       "i18n": {
+        "en": "Fresh Strawberries",
+        "de": "Frische Erdbeeren"
+       }
+      },
+      {
+       "name": "Pecan Karamel",
+       "price": "9.00",
+       "desc": "3 bollen karamel ijs, karamelsaus, slagroom, pecannoten",
+       "prices": [
+        9.0
+       ],
+       "i18n": {
+        "en": "Pecan Caramel",
+        "de": "Pekannuss Karamell"
+       }
+      },
+      {
+       "name": "Stroopwafel",
+       "price": "9.00",
+       "desc": "3 bollen kaneel ijs, karamelsaus, slagroom, stroopwafelkruimels",
+       "prices": [
+        9.0
+       ],
+       "i18n": {
+        "en": "Stroopwafel",
+        "de": "Stroopwafel"
+       }
+      },
+      {
+       "name": "Banaan Royaal",
+       "price": "9.00",
+       "desc": "3 bollen vanille ijs, chocoladesaus, slagroom, amandelschaafsel",
+       "prices": [
+        9.0
+       ]
+      },
+      {
+       "name": "Dame Blanche",
+       "price": "8.50",
+       "desc": "3 bollen vanille ijs, chocoladesaus, slagroom, amandelschaafsel",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Kinderijsje",
+       "price": "7.50",
+       "desc": "2 bollen ijs (vanille en chocolade), slagroom, discospikkels en een verrassing",
+       "prices": [
+        7.5
+       ],
+       "i18n": {
+        "en": "Kids Ice Cream",
+        "de": "Kindereis"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Koffie & meer...",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Koffie, Espresso, Thee",
+       "price": "3.60",
+       "prices": [
+        3.6
+       ],
+       "i18n": {
+        "en": "Coffee, Espresso, Tea",
+        "de": "Kaffee, Espresso, Tee"
+       }
+      },
+      {
+       "name": "Espresso Macchiato",
+       "price": "3.80",
+       "prices": [
+        3.8
+       ]
+      },
+      {
+       "name": "Cappuccino",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ]
+      },
+      {
+       "name": "Koffie verkeerd",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ],
+       "i18n": {
+        "en": "Latte (Koffie Verkeerd)",
+        "de": "Milchkaffee"
+       }
+      },
+      {
+       "name": "Latte Macchiato, Flat White",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ]
+      },
+      {
+       "name": "Caramel Macchiato",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Babyccino",
+       "price": "2.30",
+       "prices": [
+        2.3
+       ]
+      },
+      {
+       "name": "Warme chocolademelk",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ],
+       "i18n": {
+        "en": "Hot Chocolate",
+        "de": "Heiße Schokolade"
+       }
+      },
+      {
+       "name": "Warme choco met slagroom",
+       "price": "4.70",
+       "prices": [
+        4.7
+       ],
+       "i18n": {
+        "en": "Hot Choco with cream",
+        "de": "Heiße Schoko mit Sahne"
+       }
+      },
+      {
+       "name": "Warme choco (rum/slagroom)",
+       "price": "7.50",
+       "prices": [
+        7.5
+       ],
+       "i18n": {
+        "en": "Hot Choco (rum & cream)",
+        "de": "Heiße Schoko (Rum & Sahne)"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Happy Coffees",
+     "items": [
+      {
+       "name": "Irish Coffee",
+       "price": "8.50",
+       "desc": "Jameson, koffie, bruine suiker, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "French Coffee",
+       "price": "8.50",
+       "desc": "Grand Marnier, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Italian Coffee",
+       "price": "8.50",
+       "desc": "Amaretto, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Spanish Coffee",
+       "price": "8.50",
+       "desc": "Tia Maria, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "43 Coffee",
+       "price": "8.50",
+       "desc": "Liqor 43, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Dutch Coffee",
+       "price": "8.50",
+       "desc": "Jonge Jenever, koffie, slagroom",
+       "prices": [
+        8.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Verse thee",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Munt thee",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ],
+       "i18n": {
+        "en": "Mint Tea",
+        "de": "Minztee"
+       }
+      },
+      {
+       "name": "Gember thee",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ],
+       "i18n": {
+        "en": "Ginger Tea",
+        "de": "Ingwertee"
+       }
+      },
+      {
+       "name": "Gember | sinaasappel thee",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ],
+       "i18n": {
+        "en": "Ginger | Orange Tea",
+        "de": "Ingwer | Orangentee"
+       }
+      },
+      {
+       "name": "Munt | citroen thee",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ],
+       "i18n": {
+        "en": "Mint | Lemon Tea",
+        "de": "Minze | Zitronentee"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Frisdrank",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Pepsi / Pepsi Zero",
+       "price": "3.70",
+       "prices": [
+        3.7
+       ]
+      },
+      {
+       "name": "Sisi Zero / 7up Zero",
+       "price": "3.70",
+       "prices": [
+        3.7
+       ]
+      },
+      {
+       "name": "Cassis, Appelsap, Tonic, Bitter L.",
+       "price": "3.90",
+       "prices": [
+        3.9
+       ]
+      },
+      {
+       "name": "Rivella, Ginger Ale, Ginger Beer",
+       "price": "4.00",
+       "prices": [
+        4.0
+       ]
+      },
+      {
+       "name": "Chocomel / Fristi / Ranja",
+       "price": "3.50",
+       "prices": [
+        3.5
+       ]
+      },
+      {
+       "name": "Lipton Ice Tea / Green Tea",
+       "price": "3.90",
+       "prices": [
+        3.9
+       ]
+      },
+      {
+       "name": "Apfelschörle",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ]
+      },
+      {
+       "name": "Sourcy Rood / Blauw",
+       "price": "3.50",
+       "prices": [
+        3.5
+       ]
+      },
+      {
+       "name": "Sourcy Rood / Blauw 0.75L",
+       "price": "7.50",
+       "prices": [
+        7.5
+       ]
+      },
+      {
+       "name": "Jus d'orange Norm. 4 | Large 7.5",
+       "price": "",
+       "prices": null,
+       "i18n": {
+        "en": "Orange Juice Regular 4 | Large 7.5",
+        "de": "Orangensaft Normal 4 | Groß 7.5"
+       }
+      },
+      {
+       "name": "Melk",
+       "price": "2.90",
+       "prices": [
+        2.9
+       ],
+       "i18n": {
+        "en": "Milk",
+        "de": "Milch"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wijnen",
+   "note": null,
+   "groups": [
+    {
+     "title": "Bubbels",
+     "items": [
+      {
+       "name": "Fiorla Prosecco DOC Brut",
+       "price": "7.5 | 37.5",
+       "desc": "Frisse aroma's, rijpe perzik, citrus",
+       "prices": []
+      }
+     ]
+    },
+    {
+     "title": "Wit",
+     "items": [
+      {
+       "name": "Couveys - Chardonnay",
+       "price": "7.5 | 37.5",
+       "desc": "Eikenhout, rijpe perzik, tropisch fruit",
+       "prices": []
+      },
+      {
+       "name": "Filo di Sole - Pinot Grigio",
+       "price": "6.5 | 32.5",
+       "desc": "Licht fris, citrus- en groene appeltonen",
+       "prices": []
+      },
+      {
+       "name": "Organic Verdejo-Sauvignon B.",
+       "price": "5.5 | 27.5",
+       "desc": "100% Biologisch, appel, peer, limoen",
+       "prices": []
+      }
+     ]
+    },
+    {
+     "title": "Rosé",
+     "items": [
+      {
+       "name": "Figuière Magali Provence",
+       "price": "8.5 | 42.5",
+       "desc": "Fris, bleekroze, rood fruit, citrus",
+       "prices": []
+      },
+      {
+       "name": "Organic Garnacha-Monastrell",
+       "price": "5.5 | 27.5",
+       "desc": "100% Biologisch rood fruit, aardbei",
+       "prices": []
+      }
+     ]
+    },
+    {
+     "title": "Rood",
+     "items": [
+      {
+       "name": "Couveys - Pinot Noir",
+       "price": "7 | 35",
+       "desc": "Licht soepel rood fruit, pepertje",
+       "prices": []
+      },
+      {
+       "name": "Organic Tempranillo-Merlot",
+       "price": "5.5 | 27.5",
+       "desc": "100% Biologisch. Donker fruit, kruidig",
+       "prices": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Spritz",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Aperol Spritz",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Limoncello Spritz",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Hugo Spritz",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Mimosa",
+       "price": "8.50",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Gin Tonic",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Screwdriver",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Cuba Libre",
+       "price": "8.50",
+       "prices": [
+        8.5
+       ]
+      },
+      {
+       "name": "Mojito",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Pornstar Martini",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Sex on the Beach",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      },
+      {
+       "name": "Moscow Mule",
+       "price": "10.00",
+       "prices": [
+        10.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sangria",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Home made",
+       "price": "Glas 6.5 | Karaf 1L 26",
+       "prices": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bieren (Fles)",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Heineken",
+       "price": "3.90",
+       "prices": [
+        3.9
+       ]
+      },
+      {
+       "name": "Hertog Jan",
+       "price": "3.90",
+       "prices": [
+        3.9
+       ]
+      },
+      {
+       "name": "Grolsch Beugel 45cl",
+       "price": "6.00",
+       "prices": [
+        6.0
+       ]
+      },
+      {
+       "name": "Grimbergen Dubbel",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Erdinger Weissbier",
+       "price": "6.90",
+       "prices": [
+        6.9
+       ]
+      },
+      {
+       "name": "Corona",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Amstel Radler",
+       "price": "4.50",
+       "prices": [
+        4.5
+       ]
+      },
+      {
+       "name": "Duvel",
+       "price": "6.70",
+       "prices": [
+        6.7
+       ]
+      },
+      {
+       "name": "Liefmans on the Rocks",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      },
+      {
+       "name": "Brouwerij 't IJ - IJwit",
+       "price": "6.70",
+       "prices": [
+        6.7
+       ]
+      },
+      {
+       "name": "Brouwerij 't IJ - Zatte Tripel",
+       "price": "7.00",
+       "prices": [
+        7.0
+       ]
+      },
+      {
+       "name": "La Chouffe",
+       "price": "6.70",
+       "prices": [
+        6.7
+       ]
+      },
+      {
+       "name": "De Koninck Bolleke",
+       "price": "5.50",
+       "prices": [
+        5.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Alcoholvrij",
+   "note": null,
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "name": "Heineken 0.0",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ]
+      },
+      {
+       "name": "Amstel Radler 0.0",
+       "price": "4.20",
+       "prices": [
+        4.2
+       ]
+      },
+      {
+       "name": "Liefmans on the Rocks 0.0",
+       "price": "5.00",
+       "prices": [
+        5.0
+       ]
+      },
+      {
+       "name": "La Chouffe 0.0",
+       "price": "6.00",
+       "prices": [
+        6.0
+       ]
+      },
+      {
+       "name": "Brouwerij 't IJ - Vrijwit 0.5",
+       "price": "6.00",
+       "prices": [
+        6.0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

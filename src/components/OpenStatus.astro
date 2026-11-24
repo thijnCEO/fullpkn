@@ -1,0 +1,35 @@
+---
+// Renders the schedule as text (complete without JS), then a tiny script
+// replaces it with "Nu open tot 20:00" / "Gesloten, opent om 10:00" in Amsterdam time.
+import type { Location } from '../data/locations';
+import { hoursLabel } from '../data/locations';
+interface Props { location: Location }
+const { location } = Astro.props;
+const h = location.hours[0];
+---
+<p class="status" data-open-status data-opens={h.opens} data-closes={h.closes} data-kitchen={h.kitchenCloses}>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="txt">{hoursLabel(location)}{h.kitchenCloses && `, keuken tot ${h.kitchenCloses}`}</span>
+</p>
+
+<script>
+  const toMin = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const now = new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+  const cur = toMin(now);
+  document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+    const { opens = '', closes = '', kitchen } = el.dataset;
+    const open = cur >= toMin(opens) && cur < toMin(closes);
+    el.classList.toggle('is-open', open);
+    const txt = el.querySelector('.txt');
+    if (!txt) return;
+    txt.textContent = open
+      ? `Nu open tot ${closes}${kitchen ? `, keuken tot ${kitchen}` : ''}`
+      : cur < toMin(opens) ? `Gesloten, opent vandaag om ${opens}` : `Gesloten, opent morgen om ${opens}`;
+  });
+</script>
+
+<style>
+  .status { display: inline-flex; align-items: center; gap: 0.6em; margin: 0; font-weight: 600; font-size: var(--step--1); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--grijs); background: transparent; flex: none; }
+  .status.is-open .dot { background: #3a9d5d; border-color: #3a9d5d; }
+</style>

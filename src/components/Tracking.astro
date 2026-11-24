@@ -1,0 +1,115 @@
+---
+// Google Tag Manager + Google Ads conversions (HorecaFront spec) with Consent Mode v2.
+// Only rendered on sites that have a `tracking` block in sites.json (the hub has none).
+//
+// Deviations from the supplied snippet, on purpose:
+// 1. Consent Mode v2 defaults (denied) before any Google tag loads. Required for EEA traffic.
+// 2. Standard GTM bootstrap ('gtm.start' push), so Page View triggers fire.
+// 3. transaction_id reads `booking_reference`: that is the key Vrodex actually sends.
+//    The supplied code read `reference`, so every booking had an empty transaction_id.
+// 4. Menu conversion only on links to the menu page, not on every URL containing "menu"
+//    (that also matched /theatermenu-.../ and kindermenu links).
+import sites from '../config/sites.json';
+interface Props { position: 'head' | 'body' }
+const { position } = Astro.props;
+const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
+const t = (sites[siteKey] as any).tracking as null | {
+  gtm: string; legacyGtm?: string; adsId: string; labels: Record<string, string>; spendPerGuest: number;
+};
+const containers = t ? [t.gtm, t.legacyGtm].filter(Boolean) : [];
+---
+{t && position === 'head' && (
+  <>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+      try {
+        var c = JSON.parse(localStorage.getItem('pkh-consent') || 'null');
+        if (c && c.v === 1) gtag('consent', 'update', c.granted ? {
+          ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'
+        } : {});
+      } catch (e) {}
+      gtag('js', new Date());
+    </script>
+    {containers.map((id) => (
+      <script is:inline define:vars={{ id }}>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',id);
+      </script>
+    ))}
+  </>
+)}
+
+{t && position === 'body' && (
+  <>
+    <script is:inline define:vars={{ adsId: t.adsId, labels: t.labels, spendPerGuest: t.spendPerGuest }}>
+      (function () {
+        function fire(label, extra) {
+          if (typeof gtag !== 'function') return;
+          gtag('event', 'conversion', Object.assign({ send_to: adsId + '/' + label }, extra || {}));
+        }
+        window.addEventListener('vrodex_booking_completed', function (e) {
+          var d = e.detail || {};
+          fire(labels.booking, {
+            transaction_id: d.booking_reference || d.reference || '',
+            value: d.value != null ? d.value : (d.guests || 2) * spendPerGuest,
+            currency: d.currency || 'EUR'
+          });
+        });
+        window.addEventListener('vrodex_checkout_started', function () { fire(labels.checkout); });
+        document.addEventListener('click', function (e) {
+          var el = e.target && e.target.closest ? e.target : null;
+          if (!el) return;
+          if (el.closest('a[href^="tel:"]')) fire(labels.phone);
+          if (el.closest('a[data-track="menu"], a[href$="/menu/"], a[href*="/menu/#"]')) fire(labels.menu);
+        });
+      })();
+    </script>
+
+    <div class="consent" role="dialog" aria-labelledby="consent-title" aria-live="polite" hidden data-consent>
+      <p id="consent-title"><strong>Cookies.</strong> We meten bezoek en advertenties met Google Analytics en Google Ads, alleen als je dat goed vindt. Lees het <a href="https://hetpannekoekenhuisje.nl/cookies/">cookiebeleid</a>.</p>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-choice="1">Accepteren</button>
+        <button type="button" class="btn btn--line" data-consent-choice="0">Alleen noodzakelijk</button>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var box = document.querySelector('[data-consent]');
+        var stored = null;
+        try { stored = JSON.parse(localStorage.getItem('pkh-consent') || 'null'); } catch (e) {}
+        if (!stored || stored.v !== 1) box.hidden = false;
+        function save(granted) {
+          try { localStorage.setItem('pkh-consent', JSON.stringify({ v: 1, granted: granted, at: Date.now() })); } catch (e) {}
+          var s = granted ? 'granted' : 'denied';
+          gtag('consent', 'update', { ad_storage: s, ad_user_data: s, ad_personalization: s, analytics_storage: s });
+          box.hidden = true;
+        }
+        document.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-consent-choice]');
+          if (b) save(b.getAttribute('data-consent-choice') === '1');
+          if (e.target.closest('[data-consent-open]')) { e.preventDefault(); box.hidden = false; }
+        });
+      })();
+    </script>
+  </>
+)}
+
+<style>
+  .consent {
+    position: fixed; z-index: 40; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 560px;
+    background: var(--wit); border: 0; border-radius: 4px; box-shadow: 0 12px 40px rgb(40 35 35 / 0.2); padding: 18px 20px; font-size: var(--step--1);
+  }
+  .consent p { margin: 0 0 12px; }
+  .consent a { color: var(--rood-donker); }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

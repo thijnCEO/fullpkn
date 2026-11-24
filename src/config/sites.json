@@ -1,0 +1,42 @@
+{
+  "hub": {
+    "url": "https://hetpannekoekenhuisje.nl",
+    "name": "’t Pannekoekenhuisje",
+    "locations": ["scheveningen", "noordwijk"],
+    "tracking": null
+  },
+  "scheveningen": {
+    "url": "https://hetpannekoekenhuisjescheveningen.nl",
+    "name": "’t Pannekoekenhuisje Scheveningen",
+    "locations": ["scheveningen"],
+    "tracking": {
+      "gtm": "GTM-NXC3V5FN",
+      "legacyGtm": "GTM-NNVHJ3VF",
+      "adsId": "AW-18553486691",
+      "labels": {
+        "booking": "zsHhCMCMzr4dEOP6_o5F",
+        "checkout": "IUTHCMOMzr4dEOP6_o5F",
+        "phone": "zAlhCMaMzr4dEOP6_o5F",
+        "menu": "it9ZCMmMzr4dEOP6_o5F"
+      },
+      "spendPerGuest": 18
+    }
+  },
+  "noordwijk": {
+    "url": "https://hetpannekoekenhuisjenoordwijk.nl",
+    "name": "’t Pannekoekenhuisje Noordwijk",
+    "locations": ["noordwijk"],
+    "tracking": {
+      "gtm": "GTM-M89KJZ7X",
+      "legacyGtm": "GTM-TND9NXRZ",
+      "adsId": "AW-18553436742",
+      "labels": {
+        "booking": "FnV-CMOnzb4dEMb0-45F",
+        "checkout": "0BnPCManzb4dEMb0-45F",
+        "phone": "BB-zCMmnzb4dEMb0-45F",
+        "menu": "DbW7CMynzb4dEMb0-45F"
+      },
+      "spendPerGuest": 18
+    }
+  }
+}

@@ -1,0 +1,13 @@
+---
+// Same as the current header logo: "Pannekoekenhuisje" in Cosmopolitan Script.
+interface Props { tone?: 'light' | 'red' }
+const { tone = 'light' } = Astro.props;
+---
+<span class={`wordmark wordmark--${tone}`}>Pannekoekenhuisje</span>
+
+<style>
+  .wordmark { font-family: var(--f-script); font-weight: 700; font-size: 2.1rem; line-height: 1; white-space: nowrap; }
+  .wordmark--light { color: var(--wit); }
+  .wordmark--red { color: var(--rood); }
+  @media (max-width: 420px) { .wordmark { font-size: 1.75rem; } }
+</style>

@@ -1,0 +1,95 @@
+---
+// "Reserveer" on any page: [data-reserveer] opens a location picker,
+// [data-reserveer="scheveningen"] goes straight to that location.
+// The Vrodex widget (≈3 MB, websocket, Sentry) loads only after a click.
+import sites from '../config/sites.json';
+import { locations } from '../data/locations';
+const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
+const locs = sites[siteKey].locations.map((k) => locations[k as keyof typeof locations]);
+const tokens = Object.fromEntries(locs.map((l) => [l.key, l.vrodexToken]));
+const phones = Object.fromEntries(locs.map((l) => [l.key, l.phone.e164]));
+---
+<dialog id="reserveer" class="booking" aria-labelledby="reserveer-titel">
+  <form method="dialog" class="close-row"><button class="close" aria-label="Sluiten">Sluiten ✕</button></form>
+  <h2 id="reserveer-titel" class="script">Waar wil je eten?</h2>
+  <div class="choices">
+    {locs.map((l) => (
+      <button type="button" class="choice" data-book={l.key}>
+        <span class="script">{l.shortName}</span>
+        <span class="addr">{l.street}, {l.placeLabel}</span>
+      </button>
+    ))}
+  </div>
+  <p class="caption fallback" hidden data-booking-fallback>
+    Het reserveringssysteem laadt niet. Bel ons:
+    {locs.map((l) => <span> {l.shortName} <a href={`tel:${l.phone.e164}`}>{l.phone.display}</a>.</span>)}
+  </p>
+</dialog>
+
+<script define:vars={{ tokens, phones }}>
+  const dlg = document.getElementById('reserveer');
+  const fallback = document.querySelector('[data-booking-fallback]');
+  let current = null;
+
+  function load(key) {
+    if (current === key && window.VrodexBooking) { window.VrodexBooking.openBookingWidget(); return; }
+    if (window.VrodexBooking) { try { window.VrodexBooking.destroy(); } catch (e) {} delete window.VrodexBooking; }
+    document.getElementById('vrodex-booking-script')?.remove();
+    const s = document.createElement('script');
+    s.id = 'vrodex-booking-script';
+    s.src = 'https://bookingwidget.vrodex.app/js/index.js';
+    s.dataset.token = tokens[key];
+    s.dataset.language = 'nl';
+    s.async = true;
+    document.body.appendChild(s);
+    current = key;
+    const start = Date.now();
+    const wait = setInterval(() => {
+      if (window.VrodexBooking) { clearInterval(wait); window.VrodexBooking.openBookingWidget(); }
+      else if (Date.now() - start > 10000) {
+        clearInterval(wait);
+        if (fallback) fallback.hidden = false;
+        dlg.showModal();
+      }
+    }, 120);
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-reserveer]');
+    if (trigger) {
+      e.preventDefault();
+      const key = trigger.dataset.reserveer;
+      if (key && tokens[key]) load(key);
+      else if (Object.keys(tokens).length === 1) load(Object.keys(tokens)[0]);
+      else dlg.showModal();
+      return;
+    }
+    const pick = e.target.closest('[data-book]');
+    if (pick) { dlg.close(); load(pick.dataset.book); }
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>
+
+<style>
+  .booking {
+    border: 0; border-radius: 4px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 20px 60px rgb(40 35 35 / 0.25);
+    width: min(640px, calc(100vw - 32px)); background: var(--wit); color: var(--tekst);
+  }
+  .booking::backdrop { background: rgb(43 24 16 / 0.55); }
+  .close-row { display: flex; justify-content: flex-end; margin: -8px -8px 8px 0; }
+  .close { font: inherit; font-weight: 700; font-size: var(--step--1); background: none; border: 0; cursor: pointer; padding: 8px; color: var(--tekst); }
+  h2 { font-size: var(--step-2); margin-bottom: 20px; color: var(--rood); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice {
+    font: inherit; text-align: left; cursor: pointer; background: var(--wit); color: var(--tekst);
+    border: 2px solid var(--lijn); border-radius: 3px; padding: 22px 20px; display: grid; gap: 6px; min-height: 120px; align-content: start;
+  }
+  .choice .script { font-size: var(--step-1); color: var(--rood); }
+  .choice .addr { font-size: var(--step--1); color: var(--grijs); }
+  .choice:hover { background: var(--rood); border-color: var(--rood); color: var(--wit); }
+  .choice:hover .script, .choice:hover .addr { color: var(--wit); }
+  .fallback { margin-top: 16px; }
+  @media (max-width: 520px) {
+    .choices { grid-template-columns: 1fr; }
+  }
+</style>

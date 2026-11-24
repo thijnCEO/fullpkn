@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import OpenStatus from './OpenStatus.astro';
+import { allLocations } from '../data/locations';
+import sites from '../config/sites.json';
+import bonAppetit from '../assets/brand/bon-appetit-1.svg';
+import ig from '../assets/brand/Instagram-drawn.webp';
+import fb from '../assets/brand/Facebook-drawn.webp';
+import ta from '../assets/brand/TripAdvisor-drawn.webp';
+const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
+const hasTracking = Boolean((sites[siteKey] as any).tracking);
+const HUB = siteKey === 'hub' ? '' : 'https://hetpannekoekenhuisje.nl';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <Image class="bon" src={bonAppetit} alt="Bon appétit" width={150} />
+  <div class="gingham-band" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <section aria-labelledby="f-over">
+      <h2 id="f-over" class="nav-text">Over ons</h2>
+      <p>’t Pannekoekenhuisje is sinds jaar en dag een begrip in Scheveningen en Noordwijk. Het hele jaar is het heerlijk vertoeven op ons terras (indien nodig overdekt en verwarmd) met uitzicht op de boulevard. Iedereen is bij ’t Pannekoekenhuisje meer dan welkom, voor ontbijt, lunch en diner.</p>
+    </section>
+    {allLocations.map((l) => (
+      <section aria-labelledby={`f-${l.key}`}>
+        <h2 id={`f-${l.key}`} class="nav-text">{l.shortName}</h2>
+        <address>
+          {l.street}<br />{l.postalCode} {l.placeLabel}<br />
+          <a href={`tel:${l.phone.e164}`}>{l.phone.display}</a><br />
+          <a href={`mailto:${l.email}`}>{l.email}</a>
+        </address>
+        <OpenStatus location={l} />
+        <ul class="social" aria-label={`Social media ${l.shortName}`}>
+          {l.social.instagram && <li><a href={l.social.instagram} rel="noopener" aria-label={`Instagram ${l.shortName}`}><Image src={ig} alt="" width={26} /></a></li>}
+          {l.social.facebook && <li><a href={l.social.facebook} rel="noopener" aria-label={`Facebook ${l.shortName}`}><Image src={fb} alt="" width={24} /></a></li>}
+          {l.social.tripadvisor && <li><a href={l.social.tripadvisor} rel="noopener" aria-label={`Tripadvisor ${l.shortName}`}><Image src={ta} alt="" width={32} /></a></li>}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <div class="wrap legal">
+    <p>© {year} ’t Pannekoekenhuisje</p>
+    <ul>
+      <li><a href={`${HUB}/privacy/`}>Privacy</a></li>
+      <li><a href={`${HUB}/cookies/`}>Cookies</a></li>
+      <li><a href={`${HUB}/algemene-voorwaarden/`}>Algemene voorwaarden</a></li>
+      {hasTracking && <li><a href="#cookie-instellingen" data-consent-open>Cookie-instellingen</a></li>}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: clamp(64px, 9vw, 120px); background: var(--wit); }
+  .site-footer :global(.bon) { width: 150px; height: auto; margin: 0 auto 22px; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(28px, 5vw, 64px); padding-block: clamp(36px, 5vw, 56px); }
+  h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
+  p, address { font-size: var(--step--1); }
+  address { font-style: normal; line-height: 1.8; margin-bottom: 10px; }
+  .site-footer :global(.status) { font-size: var(--step--1); }
+  .social { display: flex; gap: 14px; list-style: none; margin: 14px 0 0; padding: 0; }
+  .social :global(img) { height: 26px; width: auto; filter: brightness(0) saturate(100%) invert(14%) sepia(77%) saturate(4057%) hue-rotate(337deg) brightness(88%) contrast(95%); }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #e8e1dc; padding-block: 18px calc(18px + env(safe-area-inset-bottom, 0px)); font-size: var(--step--1); }
+  .legal p { margin: 0; }
+  .legal ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .grid > section:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+</style>

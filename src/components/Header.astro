@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Wordmark from './Wordmark.astro';
+import { allLocations } from '../data/locations';
+import ig from '../assets/brand/Instagram-drawn.webp';
+import fb from '../assets/brand/Facebook-drawn.webp';
+import ta from '../assets/brand/TripAdvisor-drawn.webp';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="home" aria-label="’t Pannekoekenhuisje, naar de homepage"><Wordmark /></a>
+    <nav aria-label="Hoofdmenu" class="nav nav-text">
+      <ul>
+        {allLocations.map((l) => <li><a href={`${l.url}/`}>{l.shortName}</a></li>)}
+        <li><a href="/verhalen/" aria-current={path.startsWith('/verhalen/') ? 'page' : undefined}>De Pannenkoeken Blog</a></li>
+      </ul>
+    </nav>
+    <div class="right">
+      <ul class="social" aria-label="Social media">
+        <li><a href="https://www.instagram.com/pannekoekenhuisje/" rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={26} /></a></li>
+        <li><a href="https://www.facebook.com/pannekoekenhuisjescheveningen/" rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={24} /></a></li>
+        <li><a href={allLocations[0].social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={32} /></a></li>
+      </ul>
+      <a class="btn btn--white book" href="/#vestigingen" data-reserveer>Reserveren</a>
+    </div>
+  </div>
+  <nav aria-label="Hoofdmenu" class="nav-m nav-text">
+    <ul class="wrap">
+      {allLocations.map((l) => <li><a href={`${l.url}/`}>{l.shortName}</a></li>)}
+      <li><a href="/verhalen/" aria-current={path.startsWith('/verhalen/') ? 'page' : undefined}>Blog</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--rood); color: var(--wit); }
+  .bar { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); min-height: 76px; }
+  .home { text-decoration: none; padding-top: 4px; }
+  .nav { flex: 1; }
+  .nav ul { display: flex; gap: clamp(16px, 2.2vw, 30px); list-style: none; margin: 0; padding: 0; }
+  .site-header a:not(.btn) { color: var(--wit); text-decoration: none; }
+  .nav a, .nav-m a { font-size: 0.95rem; padding-block: 4px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a[aria-current='page'], .nav-m a[aria-current='page'] { border-bottom-color: var(--wit); }
+  .right { display: flex; align-items: center; gap: 22px; }
+  .social { display: flex; align-items: center; gap: 14px; list-style: none; margin: 0; padding: 0; }
+  .social img { height: 26px; width: auto; }
+  .book { min-height: 40px; padding: 8px 16px; font-size: 0.95rem; }
+  .nav-m { display: none; }
+  @media (max-width: 1000px) {
+    .nav, .social { display: none; }
+    .bar { justify-content: space-between; }
+    .nav-m { display: block; border-top: 1px solid rgb(255 255 255 / 0.25); }
+    .nav-m ul { display: flex; gap: 22px; list-style: none; margin: 0; overflow-x: auto; scrollbar-width: none; }
+    .nav-m a { display: block; padding-block: 9px; white-space: nowrap; }
+  }
+  @media (max-width: 480px) { .bar { min-height: 64px; } }
+</style>
