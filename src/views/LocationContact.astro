@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import { locations, restaurantJsonLd } from '../data/locations';
+import kompas from '../assets/brand/kompas-1.svg';
+import telefoon from '../assets/brand/telefoon-1.svg';
+import post from '../assets/brand/post-1.svg';
+import klokje from '../assets/brand/klokje-1.svg';
+
+interface Props { k: 'scheveningen' | 'noordwijk' }
+const { k } = Astro.props;
+const l = locations[k];
+const q = encodeURIComponent(`${l.name}, ${l.street}, ${l.postalCode} ${l.placeLabel}`);
+---
+<Base
+  title={`Contact en reserveren | ’t Pannekoekenhuisje ${l.shortName}`}
+  description={`Reserveer bij ’t Pannekoekenhuisje ${l.shortName}. ${l.street}, ${l.placeLabel}. Bel ${l.phone.display}. Elke dag open van 10:00 tot 20:00 uur.`}
+  jsonLd={[restaurantJsonLd(l)]}
+>
+  <div class="wrap page">
+    <header class="head">
+      <p class="eyebrow kicker">’t Pannekoekenhuisje {l.shortName}</p>
+      <h1 class="script">Contact en reserveren</h1>
+    </header>
+
+    <div class="grid">
+      <div class="frame book">
+        <h2 class="script">Reserveer een tafel</h2>
+        <p>Reserveer online, het kost een minuut. Liever bellen? Dat kan ook.</p>
+        <div class="actions">
+          <a class="btn" href={`tel:${l.phone.e164}`} data-reserveer={k}>Reserveer online</a>
+          <a class="btn btn--line" href={`tel:${l.phone.e164}`}>Bel {l.phone.display}</a>
+        </div>
+        <p class="caption">Voor groepen en feesten: mail naar <a href={`mailto:${l.email}`}>{l.email}</a>.</p>
+      </div>
+
+      <ul class="info">
+        <li><Image src={kompas} alt="" width={40} /><span><strong>Adres</strong><br /><a href={l.mapsUrl} rel="noopener">{l.street}<br />{l.postalCode} {l.placeLabel}</a></span></li>
+        <li><Image src={klokje} alt="" width={40} /><span><strong>Openingstijden</strong><br />Elke dag 10:00 – 20:00 uur<br />Keuken tot 19:30 uur<br /><OpenStatus location={l} /></span></li>
+        <li><Image src={telefoon} alt="" width={40} /><span><strong>Telefoon</strong><br /><a href={`tel:${l.phone.e164}`}>{l.phone.display}</a></span></li>
+        <li><Image src={post} alt="" width={40} /><span><strong>E-mail</strong><br /><a href={`mailto:${l.email}`}>{l.email}</a></span></li>
+      </ul>
+    </div>
+
+    <div class="map">
+      <iframe title={`Kaart: ${l.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${q}&output=embed`}></iframe>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: clamp(32px, 5vw, 72px); }
+  .head { text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+  .kicker { color: var(--rood); margin: 0 0 8px; }
+  h1 { font-size: var(--step-4); color: var(--rood); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .book h2 { font-size: var(--step-2); color: var(--rood); margin-bottom: 12px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 14px; }
+  .info { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .info li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+  .info :global(img) { width: 40px; height: 40px; object-fit: contain; }
+  .info strong { font-family: var(--f-sans); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.9rem; }
+  .info a { overflow-wrap: anywhere; }
+  .map { margin-top: clamp(40px, 6vw, 72px); border: 1px solid #eadbd1; }
+  .map iframe { display: block; width: 100%; height: clamp(300px, 40vw, 460px); border: 0; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Pagina niet gevonden | ’t Pannekoekenhuisje" description="Deze pagina bestaat niet (meer). Ga naar de homepage of kies direct je restaurant in Scheveningen of Noordwijk." noindex>
+  <div class="wrap page">
+    <p class="eyebrow kicker">404</p>
+    <h1 class="script">Deze pannenkoek is op</h1>
+    <p class="lede">De pagina die je zoekt bestaat niet (meer).</p>
+    <div class="actions">
+      <a class="btn" href="/">Naar de homepage</a>
+      <a class="btn btn--line" href="/menu/">Menukaart</a>
+      <a class="btn btn--line" href="https://hetpannekoekenhuisjescheveningen.nl/">Scheveningen</a>
+      <a class="btn btn--line" href="https://hetpannekoekenhuisjenoordwijk.nl/">Noordwijk</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: clamp(56px, 10vw, 140px) 0; }
+  .kicker { color: var(--rood); margin: 0 0 14px; }
+  h1 { font-size: var(--step-4); max-width: 12ch; }
+  .lede { margin-top: 24px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+</style>

@@ -5,8 +5,8 @@ One codebase for three domains:
 | SITE | Domain | Status |
 |---|---|---|
 | `pannekoekenhuisje` | hetpannekoekenhuisje.nl | built |
-| `scheveningen` | hetpannekoekenhuisjescheveningen.nl | to do |
-| `noordwijk` | hetpannekoekenhuisjenoordwijk.nl | to do |
+| `scheveningen` | hetpannekoekenhuisjescheveningen.nl | built |
+| `noordwijk` | hetpannekoekenhuisjenoordwijk.nl | built |
 
 Stack: Astro 5 (static pages) + Express (`server.mjs`) for Hostinger Node.js hosting.
 The server handles 301 redirects from old WordPress URLs, www → apex, trailing slashes,

@@ -1,0 +1,145 @@
+---
+import { Picture, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import { locations, restaurantJsonLd } from '../data/locations';
+import { locationPages } from '../data/locationPages';
+import { vacature } from '../data/vacature';
+import hartje from '../assets/brand/hartje.webp';
+import kompas from '../assets/brand/kompas-1.svg';
+import telefoon from '../assets/brand/telefoon-1.svg';
+import post from '../assets/brand/post-1.svg';
+import klokje from '../assets/brand/klokje-1.svg';
+
+interface Props { k: 'scheveningen' | 'noordwijk' }
+const { k } = Astro.props;
+const l = locations[k];
+const c = locationPages[k];
+const jsonLd = [
+  restaurantJsonLd(l, c.hero.src),
+  { '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={c.title} description={c.description} image={c.hero.src} imageAlt={c.hero.alt} jsonLd={jsonLd}>
+  <section class="hero">
+    <Picture class="hero-bg" src={c.hero.src} alt="" widths={[640, 1024, 1440, 1920]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
+    <div class="wrap hero-inner">
+      <p class="script hero-kicker">’t Pannekoekenhuisje</p>
+      <h1 class="script">{c.h1}</h1>
+      <p class="eyebrow">{l.tagline}</p>
+      <div class="hero-actions">
+        <a class="btn btn--white" href="/contact/" data-reserveer={k}>Reserveer een tafel</a>
+        <a class="btn btn--ghost" href="/menu/">Bekijk de menukaart</a>
+      </div>
+    </div>
+  </section>
+  <div class="gingham-band" aria-hidden="true"></div>
+
+  <section class="wrap section info-wrap" aria-label="Adres en openingstijden">
+    <ul class="info">
+      <li><Image src={kompas} alt="" width={40} /><a href={l.mapsUrl} rel="noopener">{l.street}<br />{l.postalCode} {l.placeLabel}</a></li>
+      <li><Image src={klokje} alt="" width={40} /><OpenStatus location={l} /></li>
+      <li><Image src={telefoon} alt="" width={40} /><a href={`tel:${l.phone.e164}`}>{l.phone.display}</a></li>
+      <li><Image src={post} alt="" width={40} /><a href={`mailto:${l.email}`}>Mail ons</a></li>
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="welkom">
+    <div class="frame welcome">
+      <Image class="doodle doodle--heart" src={hartje} alt="" width={110} />
+      <h2 id="welkom" class="script">Welkom aan de boulevard</h2>
+      {c.intro.map((p) => <p>{p}</p>)}
+    </div>
+    <ul class="photos" aria-label="Foto’s">
+      {c.photos.map((f) => (
+        <li><Picture src={f.src} alt={f.alt} widths={[360, 560, 800]} sizes="(min-width: 900px) 25vw, 50vw" formats={['avif', 'webp']} fallbackFormat="jpg" /></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="bij-ons">
+    <h2 id="bij-ons" class="script section-title">Bij ons in {l.shortName}</h2>
+    <ul class="highlights">
+      {c.highlights.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
+    </ul>
+    <div class="center"><a class="btn" href="/menu/">Bekijk de menukaart</a></div>
+  </section>
+
+  {vacature.active && (
+    <section class="wrap section">
+      <div class="werk">
+        <div>
+          <p class="script werk-kicker">Werken bij ons</p>
+          <h2 class="werk-title">Wij zoeken jou!</h2>
+          <p>Bediening, keuken en afwas in {l.shortName}. Parttime, fulltime of als bijbaan.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--white" href={vacature.mailto}>Mail je sollicitatie</a>
+          <a class="btn btn--ghost" href="https://hetpannekoekenhuisje.nl/werken-bij/">Bekijk de vacatures</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section" aria-labelledby="faq-titel">
+    <h2 id="faq-titel" class="script section-title">Veel gestelde vragen</h2>
+    <div class="faq">
+      {c.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-top: clamp(48px, 7vw, 96px); }
+  .section-title { font-size: var(--step-3); color: var(--rood); text-align: center; margin-bottom: clamp(24px, 4vw, 44px); }
+  .center { text-align: center; margin-top: 32px; }
+
+  .hero { position: relative; isolation: isolate; color: var(--wit); }
+  .hero :global(img.hero-bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.55)); }
+  .hero-inner { text-align: center; padding-block: clamp(80px, 13vw, 168px) clamp(64px, 10vw, 120px); }
+  .hero-kicker { margin: 0 0 4px; font-size: var(--step-1); color: var(--wit); }
+  .hero h1 { color: var(--wit); font-size: var(--step-4); max-width: 14ch; margin-inline: auto; text-shadow: 0 2px 18px rgb(0 0 0 / 0.35); }
+  .hero .eyebrow { margin: 18px auto 30px; color: var(--wit); max-width: 40ch; letter-spacing: 0.2em; line-height: 1.6; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn--ghost { background: transparent; color: var(--wit); border-color: var(--wit); }
+  .btn--ghost:hover { background: var(--wit); color: var(--rood); border-color: var(--wit); }
+
+  .info-wrap { padding-top: clamp(32px, 5vw, 56px); }
+  .info { list-style: none; margin: 0; padding: 22px clamp(16px, 3vw, 32px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; background: var(--perzik); border: 1px solid #eadbd1; }
+  .info li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .info :global(img) { width: 40px; height: 40px; object-fit: contain; }
+  .info a { color: var(--tekst); text-decoration: none; }
+  .info a:hover { color: var(--rood); text-decoration: underline; }
+  .info :global(.status) { font-weight: 400; font-size: var(--step-0); color: var(--tekst); }
+  @media (max-width: 960px) { .info { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .info { grid-template-columns: 1fr; } }
+
+  .welcome { max-width: 880px; margin-inline: auto; }
+  .welcome h2 { font-size: var(--step-2); color: var(--rood); margin-bottom: 16px; }
+  .photos { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .photos li { min-width: 0; }
+  .photos :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (max-width: 760px) { .photos { grid-template-columns: 1fr 1fr; } .photos :global(img) { aspect-ratio: 1; } }
+
+  .highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 24px); }
+  .highlights li { padding: clamp(20px, 3vw, 28px); border: 1px solid #eadbd1; background: var(--wit); }
+  .highlights h3 { font-family: var(--f-script); color: var(--rood); font-size: var(--step-2); margin-bottom: 8px; }
+  .highlights p { margin: 0; }
+  @media (max-width: 900px) { .highlights { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .highlights { grid-template-columns: 1fr; } }
+
+  .werk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: clamp(24px, 4vw, 44px); background: var(--rood); color: var(--wit); }
+  .werk-kicker { font-size: var(--step-1); margin: 0; }
+  .werk-title { color: var(--wit); font-family: var(--f-sans); text-transform: uppercase; font-size: var(--step-3); line-height: 1; margin: 4px 0 12px; }
+  .werk p { margin: 0; color: rgb(255 255 255 / 0.92); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .faq { max-width: 860px; margin-inline: auto; border-top: 1px solid #e8e1dc; }
+  details { border-bottom: 1px solid #e8e1dc; }
+  summary { cursor: pointer; list-style: none; padding: 18px 44px 18px 0; position: relative; font-weight: 700; color: var(--tekst); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 6px; top: 50%; translate: 0 -50%; color: var(--rood); font-size: 1.5rem; font-weight: 400; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0 0 20px; }
+</style>

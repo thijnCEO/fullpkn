@@ -10,11 +10,21 @@ import ta from '../assets/brand/TripAdvisor-drawn.webp';
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisje.nl';
 const path = Astro.url.pathname;
+const isMain = siteKey === 'pannekoekenhuisje';
+const here = isMain ? null : allLocations.find((l) => l.key === siteKey)!;
+const other = allLocations.filter((l) => l.key !== siteKey);
 const links = [
-  ...allLocations.map((l) => ({ href: `${l.url}/`, label: l.shortName, current: false })),
+  ...(isMain
+    ? allLocations.map((l) => ({ href: `${l.url}/`, label: l.shortName, current: false }))
+    : [
+        { href: '/menu/', label: 'Menukaart', current: path.startsWith('/menu/') },
+        { href: '/contact/', label: 'Contact', current: path.startsWith('/contact/') },
+        ...other.map((l) => ({ href: `${l.url}/`, label: l.shortName, current: false })),
+      ]),
   { href: `${MAIN}/verhalen/`, label: 'Blog', current: path.startsWith('/verhalen/') },
   ...(vacature.active ? [{ href: `${MAIN}/werken-bij/`, label: 'Werken bij', current: path.startsWith('/werken-bij/') }] : []),
 ];
+const social = here ? here.social : { instagram: 'https://www.instagram.com/pannekoekenhuisje/', facebook: 'https://www.facebook.com/pannekoekenhuisjescheveningen/', tripadvisor: allLocations[0].social.tripadvisor };
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -25,11 +35,11 @@ const links = [
       </ul>
     </nav>
     <ul class="social" aria-label="Social media">
-      <li><a href="https://www.instagram.com/pannekoekenhuisje/" rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={26} /></a></li>
-      <li><a href="https://www.facebook.com/pannekoekenhuisjescheveningen/" rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={24} /></a></li>
-      <li><a href={allLocations[0].social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={32} /></a></li>
+      <li><a href={social.instagram} rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={26} /></a></li>
+      <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={24} /></a></li>
+      <li><a href={social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={32} /></a></li>
     </ul>
-    <a class="btn btn--white book" href="/#vestigingen" data-reserveer>Reserveren</a>
+    <a class="btn btn--white book" href={isMain ? '/#vestigingen' : '/contact/'} data-reserveer>Reserveren</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu-m" data-menu-toggle>
       <span class="burger-lines" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
     </button>
@@ -39,9 +49,9 @@ const links = [
       {links.map((l) => <li><a class="script" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
     <ul class="wrap social social--m" aria-label="Social media">
-      <li><a href="https://www.instagram.com/pannekoekenhuisje/" rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={26} /></a></li>
-      <li><a href="https://www.facebook.com/pannekoekenhuisjescheveningen/" rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={24} /></a></li>
-      <li><a href={allLocations[0].social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={32} /></a></li>
+      <li><a href={social.instagram} rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={26} /></a></li>
+      <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={24} /></a></li>
+      <li><a href={social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={32} /></a></li>
     </ul>
   </nav>
 </header>

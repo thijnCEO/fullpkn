@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import { locations } from '../data/locations';
+import menu from '../data/menu.json';
+
+interface Props { k: 'scheveningen' | 'noordwijk' }
+const { k } = Astro.props;
+const l = locations[k];
+type Item = { name: string; desc?: string | null; prices?: number[]; price?: string | null };
+type Group = { title: string | null; items: Item[] };
+type Section = { title: string; note?: string | null; groups: Group[] };
+const sections = (menu as Record<string, Section[]>)[k];
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
+const eur = (n: number) => n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const clean = (s: string) => s.replace(/^"|"$/g, '').replace(/^"(.*)"$/, '$1');
+const site = `${l.url}`;
+const jsonLd = [{
+  '@type': 'Menu', '@id': `${site}/menu/#menu`, name: `Menukaart ${l.name}`, inLanguage: 'nl-NL',
+  hasMenuSection: sections.map((s) => ({
+    '@type': 'MenuSection', name: s.title,
+    hasMenuItem: s.groups.flatMap((g) => g.items).map((i) => ({
+      '@type': 'MenuItem', name: clean(i.name), ...(i.desc ? { description: i.desc } : {}),
+      ...(i.prices?.length ? { offers: { '@type': 'Offer', price: i.prices[0].toFixed(2), priceCurrency: 'EUR' } } : {}),
+    })),
+  })),
+}];
+---
+<Base
+  title={`Menukaart ${l.shortName} | ’t Pannekoekenhuisje`}
+  description={`De menukaart van ’t Pannekoekenhuisje ${l.shortName}: ontbijt, lunch, zoete en hartige pannenkoeken, poffertjes, kindermenu, desserts en drankjes.`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap page">
+    <header class="head">
+      <p class="eyebrow kicker">’t Pannekoekenhuisje {l.shortName}</p>
+      <h1 class="script">Menukaart</h1>
+      <p class="lede">Elke pannenkoek is ook in kinderformaat en glutenvrij te bestellen. Allergieën of dieetwensen? Meld het bij het bestellen.</p>
+      <a class="btn" href="/contact/" data-reserveer={k}>Reserveer een tafel</a>
+    </header>
+
+    <nav class="toc" aria-label="Onderdelen van de menukaart">
+      <ul>{sections.map((s) => <li><a href={`#${slug(s.title)}`}>{s.title}</a></li>)}</ul>
+    </nav>
+
+    <div class="menu">
+      {sections.map((s) => (
+        <section id={slug(s.title)} class="sec" aria-labelledby={`h-${slug(s.title)}`}>
+          <h2 id={`h-${slug(s.title)}`} class="script">{s.title}</h2>
+          {s.note && <p class="note">{s.note}</p>}
+          {s.groups.map((g) => (
+            <>
+              {g.title && <h3 class="group">{g.title}</h3>}
+              <ul class="items">
+                {g.items.map((i) => (
+                  <li>
+                    <span class="name">{clean(i.name)}</span>
+                    {i.prices?.length ? <span class="price">{i.prices.map(eur).join(' / ')}</span> : null}
+                    {i.desc && <span class="desc">{i.desc}</span>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </section>
+      ))}
+    </div>
+    <p class="caption foot">Prijzen in euro’s, inclusief btw. Wijzigingen voorbehouden.</p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: clamp(32px, 5vw, 72px); }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+  .kicker { color: var(--rood); margin: 0 0 8px; }
+  h1 { font-size: var(--step-4); color: var(--rood); }
+  .lede { margin: 16px 0 22px; }
+  .toc { position: sticky; top: 76px; z-index: 5; background: var(--wit); border-block: 1px solid #eadbd1; margin-bottom: 32px; }
+  .toc ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .toc a { display: block; white-space: nowrap; padding: 6px 12px; border: 1px solid #eadbd1; border-radius: 3px; text-decoration: none; font-size: var(--step--1); color: var(--tekst); }
+  .toc a:hover { border-color: var(--rood); color: var(--rood); }
+  .menu { columns: 2; column-gap: clamp(32px, 6vw, 80px); }
+  .sec { break-inside: avoid; margin-bottom: 40px; scroll-margin-top: 150px; }
+  .sec h2 { font-size: var(--step-2); color: var(--rood); }
+  .note { margin: 4px 0 0; font-size: var(--step--1); color: var(--grijs); font-style: italic; }
+  .group { font-family: var(--f-sans); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.9rem; margin: 18px 0 0; }
+  .items { list-style: none; margin: 12px 0 0; padding: 0; }
+  .items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 10px 0; border-bottom: 1px dashed #e0cfc4; }
+  .name { font-weight: 600; color: var(--tekst); }
+  .price { font-weight: 600; color: var(--rood); font-variant-numeric: tabular-nums; }
+  .desc { grid-column: 1 / -1; font-size: var(--step--1); color: var(--grijs); line-height: 1.5; }
+  .foot { margin-top: 24px; text-align: center; }
+  @media (max-width: 860px) { .menu { columns: 1; } }
+  @media (max-width: 480px) { .toc { top: 64px; } }
+</style>
