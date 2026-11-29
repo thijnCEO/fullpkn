@@ -8,7 +8,6 @@ const { location } = Astro.props;
 const h = location.hours[0];
 ---
 <p class="status" data-open-status data-opens={h.opens} data-closes={h.closes} data-kitchen={h.kitchenCloses}>
-  <span class="dot" aria-hidden="true"></span>
   <span class="txt">{hoursLabel(location)}{h.kitchenCloses && `, keuken tot ${h.kitchenCloses}`}</span>
 </p>
 
@@ -29,7 +28,5 @@ const h = location.hours[0];
 </script>
 
 <style>
-  .status { display: inline-flex; align-items: center; gap: 0.6em; margin: 0; font-weight: 600; font-size: var(--step--1); }
-  .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--grijs); background: transparent; flex: none; }
-  .status.is-open .dot { background: #3a9d5d; border-color: #3a9d5d; }
+  .status { margin: 0; font-weight: 600; font-size: var(--step--1); }
 </style>

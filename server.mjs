@@ -1,5 +1,5 @@
 // Production server for Hostinger Node.js hosting.
-// Start: SITE=hub node server.mjs   (Hostinger sets PORT)
+// Start: SITE=pannekoekenhuisje node server.mjs   (Hostinger sets PORT)
 // Order: canonical host -> redirects -> trailing slash -> static files -> Astro handler -> 404.
 import express from 'express';
 import compression from 'compression';
@@ -7,7 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const SITE = process.env.SITE || 'hub';
+const SITE = process.env.SITE || 'pannekoekenhuisje';
 const PORT = Number(process.env.PORT || 3000);
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist', SITE);

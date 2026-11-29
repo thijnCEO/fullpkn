@@ -1,4 +1,4 @@
-// One codebase, three sites. SITE=hub|scheveningen|noordwijk picks the domain,
+// One codebase, three sites. SITE=pannekoekenhuisje|scheveningen|noordwijk picks the domain,
 // the route set (src/routes/<site>) and the output folder (dist/<site>).
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { readdirSync, statSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const SITE = process.env.SITE || 'hub';
+const SITE = process.env.SITE || 'pannekoekenhuisje';
 const SITES = JSON.parse(readFileSync(new URL('./src/config/sites.json', import.meta.url)));
 if (!SITES[SITE]) throw new Error(`Unknown SITE "${SITE}". Use one of: ${Object.keys(SITES).join(', ')}`);
 

@@ -10,21 +10,21 @@ export async function getStaticPaths() {
 }
 const { entry, others } = Astro.props;
 const { Content } = await render(entry);
-const HUB = 'https://hetpannekoekenhuisje.nl';
-const url = `${HUB}/verhalen/${entry.id}/`;
+const MAIN = 'https://hetpannekoekenhuisje.nl';
+const url = `${MAIN}/verhalen/${entry.id}/`;
 const d = entry.data;
 const fmt = (x: Date) => x.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 const jsonLd = [
   {
     '@type': 'Article', '@id': `${url}#article`, headline: d.title, description: d.description, inLanguage: 'nl-NL',
     mainEntityOfPage: url, datePublished: d.published.toISOString(), dateModified: (d.updated ?? d.published).toISOString(),
-    author: { '@id': `${HUB}/#org` }, publisher: { '@id': `${HUB}/#org` },
+    author: { '@id': `${MAIN}/#org` }, publisher: { '@id': `${MAIN}/#org` },
   },
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${HUB}/` },
-      { '@type': 'ListItem', position: 2, name: 'Verhalen', item: `${HUB}/verhalen/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${MAIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Verhalen', item: `${MAIN}/verhalen/` },
       { '@type': 'ListItem', position: 3, name: d.title, item: url },
     ],
   },

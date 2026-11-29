@@ -3,13 +3,14 @@ import { Image } from 'astro:assets';
 import OpenStatus from './OpenStatus.astro';
 import { allLocations } from '../data/locations';
 import sites from '../config/sites.json';
+import { vacature } from '../data/vacature';
 import bonAppetit from '../assets/brand/bon-appetit-1.svg';
 import ig from '../assets/brand/Instagram-drawn.webp';
 import fb from '../assets/brand/Facebook-drawn.webp';
 import ta from '../assets/brand/TripAdvisor-drawn.webp';
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const hasTracking = Boolean((sites[siteKey] as any).tracking);
-const HUB = siteKey === 'hub' ? '' : 'https://hetpannekoekenhuisje.nl';
+const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisje.nl';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -40,9 +41,10 @@ const year = new Date().getFullYear();
   <div class="wrap legal">
     <p>© {year} ’t Pannekoekenhuisje</p>
     <ul>
-      <li><a href={`${HUB}/privacy/`}>Privacy</a></li>
-      <li><a href={`${HUB}/cookies/`}>Cookies</a></li>
-      <li><a href={`${HUB}/algemene-voorwaarden/`}>Algemene voorwaarden</a></li>
+      {vacature.active && <li><a href={`${MAIN}/werken-bij/`}>Werken bij</a></li>}
+      <li><a href={`${MAIN}/privacy/`}>Privacy</a></li>
+      <li><a href={`${MAIN}/cookies/`}>Cookies</a></li>
+      <li><a href={`${MAIN}/algemene-voorwaarden/`}>Algemene voorwaarden</a></li>
       {hasTracking && <li><a href="#cookie-instellingen" data-consent-open>Cookie-instellingen</a></li>}
     </ul>
   </div>

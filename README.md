@@ -4,7 +4,7 @@ One codebase for three domains:
 
 | SITE | Domain | Status |
 |---|---|---|
-| `hub` | hetpannekoekenhuisje.nl | built |
+| `pannekoekenhuisje` | hetpannekoekenhuisje.nl | built |
 | `scheveningen` | hetpannekoekenhuisjescheveningen.nl | to do |
 | `noordwijk` | hetpannekoekenhuisjenoordwijk.nl | to do |
 
@@ -16,15 +16,15 @@ caching and security headers.
 
 ```bash
 npm install
-SITE=hub npm run build
-SITE=hub PORT=4321 npm start
+SITE=pannekoekenhuisje npm run build
+SITE=pannekoekenhuisje PORT=4321 npm start
 ```
 
 ## Hostinger (Node.js app), per domain
 
 1. Create a Node.js app for the domain and connect this repository.
 2. Node version: 20 or higher.
-3. Environment variable: `SITE=hub` (or `scheveningen` / `noordwijk`).
+3. Environment variable: `SITE=pannekoekenhuisje` (or `scheveningen` / `noordwijk`).
 4. Build command: `npm ci && npm run build`
 5. Start command: `npm start` (runs `server.mjs`, listens on `PORT`).
 
@@ -55,3 +55,8 @@ SITE=hub PORT=4321 npm start
 - Correct WhatsApp number for Noordwijk (current site points to the Scheveningen number). Hidden until confirmed.
 - Logo as vector (SVG) and original high-res photos (current site photos are 600×400).
 - Privacy/cookie texts were corrected (Vrodex instead of Tebi, analytics with consent): legal review.
+
+## Hiring pop-up ("Wij zoeken jou!")
+
+- New sites: `src/components/Vacature.astro`, switched by `src/data/vacature.ts` (`active`). Also `/werken-bij/` and a block on the homepage.
+- Current WordPress sites: paste `wordpress-snippet/vacature-popup.html` into WPCode (HTML snippet, Site Wide Footer) or Elementor Custom Code (body end) on all 3 sites.

@@ -17,5 +17,9 @@
   "/noordwijk/arrangementen": "https://hetpannekoekenhuisjenoordwijk.nl/arrangementen/",
   "/scheveningen": "https://hetpannekoekenhuisjescheveningen.nl/",
   "/scheveningen/menukaart": "https://hetpannekoekenhuisjescheveningen.nl/menu/",
-  "410": []
+  "410": [],
+  "/vacatures": "/werken-bij/",
+  "/vacature": "/werken-bij/",
+  "/werken-bij-ons": "/werken-bij/",
+  "/jobs": "/werken-bij/"
 }

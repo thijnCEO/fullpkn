@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:hub": "SITE=hub astro build",
+    "build:pannekoekenhuisje": "SITE=pannekoekenhuisje astro build",
     "build:scheveningen": "SITE=scheveningen astro build",
     "build:noordwijk": "SITE=noordwijk astro build",
     "start": "node server.mjs",

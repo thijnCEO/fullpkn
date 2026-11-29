@@ -1,0 +1,57 @@
+<!-- ’t Pannekoekenhuisje: "Wij zoeken jou!" pop-up voor de huidige WordPress-sites.
+     Plak dit hele blok in WPCode (Code Snippets > Add Snippet > HTML Snippet, Location: Site Wide Footer)
+     of in Elementor > Custom Code (Location: </body> - End). Werkt los, zonder plugins of jQuery.
+     Toont 1x na 2,5 seconden en daarna pas weer na 7 dagen. Uitzetten: snippet deactiveren. -->
+<div id="pkh-vac" class="pkh-vac" role="dialog" aria-modal="true" aria-labelledby="pkh-vac-t" hidden>
+  <div class="pkh-vac__box">
+    <button type="button" class="pkh-vac__x" aria-label="Sluiten" data-pkh-close>&#x2715;</button>
+    <div class="pkh-vac__img"></div>
+    <div class="pkh-vac__body">
+      <p class="pkh-vac__kicker">’t Pannekoekenhuisje</p>
+      <h2 id="pkh-vac-t" class="pkh-vac__title">Wij zoeken jou!</h2>
+      <p>We zoeken personeel in Scheveningen en Noordwijk. Kom jij ons team versterken?</p>
+      <p>Stuur je sollicitatie per mail of via een DM op Instagram.</p>
+      <div class="pkh-vac__btns">
+        <a class="pkh-vac__btn pkh-vac__btn--wit" href="mailto:info@hetpannekoekenhuisje.nl?subject=Sollicitatie%20%E2%80%99t%20Pannekoekenhuisje">Mail je sollicitatie</a>
+        <a class="pkh-vac__btn" href="https://www.instagram.com/pannekoekenhuisje/" target="_blank" rel="noopener">Stuur een DM</a>
+      </div>
+      <p class="pkh-vac__small">info@hetpannekoekenhuisje.nl</p>
+    </div>
+    <div class="pkh-vac__ruit" aria-hidden="true"></div>
+  </div>
+</div>
+<style>
+  .pkh-vac{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:16px;background:rgba(40,35,35,.6)}
+  .pkh-vac[hidden]{display:none}
+  .pkh-vac__box{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#a81c34;color:#fff;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;font-family:'Roboto Slab',Georgia,serif}
+  .pkh-vac__img{height:180px;background:linear-gradient(rgba(168,28,52,.35),rgba(168,28,52,.35)),url('https://hetpannekoekenhuisjescheveningen.nl/wp-content/uploads/2024/12/PKS-Koe-1.jpg') center 12%/cover}
+  .pkh-vac__body{padding:20px 28px 24px}
+  .pkh-vac__kicker{margin:0;font-family:'Cosmopolitan','cosmopolitanscript',cursive;font-size:28px;color:#fff}
+  .pkh-vac__title{margin:2px 0 14px;color:#fff;font-family:Roboto,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(30px,8vw,44px);line-height:1}
+  .pkh-vac__body p{margin:0 0 10px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.92)}
+  .pkh-vac__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 12px}
+  .pkh-vac__btn{display:inline-block;padding:12px 22px;border:2px solid #fff;border-radius:3px;color:#fff!important;text-decoration:none!important;font-weight:500;font-size:16px}
+  .pkh-vac__btn--wit{background:#fff;color:#a81c34!important}
+  .pkh-vac__btn:hover{background:#fff;color:#a81c34!important}
+  .pkh-vac__small{font-size:14px!important}
+  .pkh-vac__ruit{height:28px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 14px,transparent 14px 28px),#e22658}
+  .pkh-vac__x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#a81c34;font-size:18px;cursor:pointer;line-height:40px;padding:0}
+  @media (max-width:480px),(max-height:720px){.pkh-vac__img{height:120px}.pkh-vac__body{padding:14px 20px 18px}}
+</style>
+<script>
+(function () {
+  var KEY = 'pkh-vacature', WEEK = 6048e5, el = document.getElementById('pkh-vac');
+  if (!el) return;
+  try { if (Date.now() - Number(localStorage.getItem(KEY) || 0) < WEEK) return; } catch (e) {}
+  function close() {
+    el.hidden = true; document.documentElement.style.overflow = '';
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  el.addEventListener('click', function (e) { if (e.target === el || e.target.closest('[data-pkh-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) close(); });
+  setTimeout(function () {
+    el.hidden = false; document.documentElement.style.overflow = 'hidden';
+    var x = el.querySelector('[data-pkh-close]'); if (x) x.focus();
+  }, 2500);
+})();
+</script>

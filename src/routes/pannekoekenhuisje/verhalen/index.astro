@@ -2,20 +2,20 @@
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-const HUB = 'https://hetpannekoekenhuisje.nl';
+const MAIN = 'https://hetpannekoekenhuisje.nl';
 const verhalen = (await getCollection('verhalen')).sort((a, b) => a.data.order - b.data.order);
 const [lead, ...rest] = verhalen;
 const jsonLd = [
   {
-    '@type': 'CollectionPage', '@id': `${HUB}/verhalen/#page`, url: `${HUB}/verhalen/`, name: 'Verhalen', inLanguage: 'nl-NL',
-    isPartOf: { '@id': `${HUB}/#website` },
-    hasPart: verhalen.map((v) => ({ '@type': 'Article', headline: v.data.title, url: `${HUB}/verhalen/${v.id}/` })),
+    '@type': 'CollectionPage', '@id': `${MAIN}/verhalen/#page`, url: `${MAIN}/verhalen/`, name: 'Verhalen', inLanguage: 'nl-NL',
+    isPartOf: { '@id': `${MAIN}/#website` },
+    hasPart: verhalen.map((v) => ({ '@type': 'Article', headline: v.data.title, url: `${MAIN}/verhalen/${v.id}/` })),
   },
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${HUB}/` },
-      { '@type': 'ListItem', position: 2, name: 'Verhalen', item: `${HUB}/verhalen/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${MAIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Verhalen', item: `${MAIN}/verhalen/` },
     ],
   },
 ];

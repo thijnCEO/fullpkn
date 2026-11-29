@@ -1,0 +1,91 @@
+---
+// Hiring pop-up on all 3 sites. Shows once after a few seconds, then stays away for 7 days
+// after "Sluiten". Waits for the cookie banner on the location sites. Never on /werken-bij/.
+import { Picture } from 'astro:assets';
+import gevel from '../assets/photos/scheveningen-gevel-koe.jpg';
+import { vacature } from '../data/vacature';
+import sites from '../config/sites.json';
+const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
+const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisje.nl';
+---
+<dialog id="vacature" class="vac" aria-labelledby="vac-titel">
+  <div class="vac-photo">
+    <Picture src={gevel} alt="" widths={[480, 720]} sizes="480px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
+  </div>
+  <div class="vac-body">
+    <p class="script vac-kicker">’t Pannekoekenhuisje</p>
+    <h2 id="vac-titel" class="vac-title">Wij zoeken jou!</h2>
+    <p>We zoeken personeel in Scheveningen en Noordwijk. Kom jij ons team versterken?</p>
+    <p>Stuur je sollicitatie per mail of via een DM op Instagram.</p>
+    <div class="vac-actions">
+      <a class="btn btn--white" href={vacature.mailto}>Mail je sollicitatie</a>
+      <a class="btn btn--ghost" href={vacature.instagram} rel="noopener">Stuur een DM</a>
+    </div>
+    <p class="vac-small"><a href={`${MAIN}/werken-bij/`}>Meer over werken bij ons</a> · {vacature.email}</p>
+  </div>
+  <div class="gingham-band" aria-hidden="true"></div>
+  <form method="dialog"><button class="vac-close" aria-label="Sluiten" autofocus>✕</button></form>
+</dialog>
+
+<script>
+  const KEY = 'pkh-vacature';
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  const dlg = document.getElementById('vacature') as HTMLDialogElement | null;
+  const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const set = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
+
+  function due() {
+    if (!dlg || location.pathname.startsWith('/werken-bij')) return false;
+    const last = Number(get(KEY) || 0);
+    return Date.now() - last > WEEK;
+  }
+  function blocked() {
+    // Cookie banner still open, or the booking dialog is open.
+    const banner = document.querySelector<HTMLElement>('[data-consent]');
+    if (banner && !banner.hidden && getComputedStyle(banner).display !== 'none') return true;
+    return Boolean(document.querySelector('dialog[open]'));
+  }
+  function show() {
+    if (!dlg || !due()) return;
+    if (blocked()) { setTimeout(show, 1500); return; }
+    dlg.showModal();
+  }
+  dlg?.addEventListener('close', () => set(KEY, String(Date.now())));
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  if (due()) setTimeout(show, 2500);
+</script>
+
+<style>
+  .vac {
+    width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 3px;
+    background: var(--rood); color: var(--wit); overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  }
+  .vac::backdrop { background: rgb(40 35 35 / 0.6); }
+  .vac-photo { position: relative; }
+  .vac-photo :global(img) { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 12%; }
+  .vac-photo::after { content: ''; position: absolute; inset: 0; background: rgb(168 28 52 / 0.35); }
+  .vac-body { padding: 22px clamp(20px, 5vw, 36px) 26px; text-align: center; }
+  .vac-kicker { margin: 0; font-size: 1.6rem; color: var(--wit); }
+  .vac-title {
+    margin: 2px 0 14px; color: var(--wit); font-family: var(--f-sans); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(2rem, 1.4rem + 3vw, 2.9rem); line-height: 1; letter-spacing: 0.01em;
+  }
+  .vac-body p { margin: 0 0 10px; color: rgb(255 255 255 / 0.92); }
+  .vac-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 14px; }
+  .btn--ghost { background: transparent; color: var(--wit); border-color: var(--wit); }
+  .btn--ghost:hover { background: var(--wit); color: var(--rood); border-color: var(--wit); }
+  .vac-small { font-size: var(--step--1); }
+  .vac-small a { color: var(--wit); }
+  .vac .gingham-band { height: 28px; }
+  .vac-close {
+    position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: var(--wit); color: var(--rood); font-size: 1.1rem; cursor: pointer; z-index: 2;
+  }
+  @media (max-height: 720px), (max-width: 480px) {
+    .vac-photo :global(img) { aspect-ratio: 16 / 5; }
+    .vac-body { padding-top: 14px; padding-bottom: 18px; }
+    .vac-actions { margin: 12px 0 10px; }
+    .vac-body p { font-size: 0.95rem; }
+  }
+  .vac-close:hover { background: var(--perzik); }
+</style>
