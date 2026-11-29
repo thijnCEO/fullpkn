@@ -1,0 +1,106 @@
+---
+// One page per job, with JobPosting data for Google Jobs (salary is optional there).
+import Base from '../../../layouts/Base.astro';
+import { allLocations } from '../../../data/locations';
+import { vacature, functies, type Functie } from '../../../data/vacature';
+import gevel from '../../../assets/photos/scheveningen-gevel-koe.jpg';
+
+export function getStaticPaths() {
+  return functies.map((f) => ({ params: { functie: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: Functie };
+const MAIN = 'https://hetpannekoekenhuisje.nl';
+const url = `${MAIN}/werken-bij/${f.slug}/`;
+const andere = functies.filter((x) => x.slug !== f.slug);
+
+const description = [
+  `<p>’t Pannekoekenhuisje zoekt een ${f.jobTitle.toLowerCase()} voor onze restaurants aan de boulevard in Scheveningen en Noordwijk. ${f.typeLabel}.</p>`,
+  `<p><strong>Wat ga je doen</strong></p><ul>${f.taken.map((t) => `<li>${t}</li>`).join('')}</ul>`,
+  `<p><strong>Wie ben jij</strong></p><ul>${f.jij.map((t) => `<li>${t}</li>`).join('')}</ul>`,
+  `<p>Solliciteren: mail naar ${vacature.email} of stuur een DM op Instagram.</p>`,
+].join('');
+
+const jsonLd = [
+  {
+    '@type': 'JobPosting',
+    title: f.jobTitle,
+    description,
+    datePosted: vacature.datePosted,
+    validThrough: `${vacature.validThrough}T23:59`,
+    employmentType: f.types,
+    directApply: false,
+    hiringOrganization: { '@type': 'Organization', name: '’t Pannekoekenhuisje', sameAs: `${MAIN}/`, logo: `${MAIN}/apple-touch-icon.png` },
+    jobLocation: allLocations.map((l) => ({
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress', streetAddress: l.street, postalCode: l.postalCode,
+        addressLocality: l.locality, addressRegion: 'Zuid-Holland', addressCountry: 'NL',
+      },
+    })),
+    url,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${MAIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Werken bij', item: `${MAIN}/werken-bij/` },
+      { '@type': 'ListItem', position: 3, name: f.titel, item: url },
+    ],
+  },
+];
+---
+<Base
+  title={`Vacature ${f.titel.toLowerCase()} | Werken bij ’t Pannekoekenhuisje`}
+  description={`${f.jobTitle} gezocht in Scheveningen en Noordwijk. ${f.typeLabel}. ${f.kort} Solliciteer per mail of DM.`.slice(0, 158)}
+  image={gevel}
+  jsonLd={jsonLd}
+>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Kruimelpad"><a href="/werken-bij/">Werken bij</a> / {f.titel}</nav>
+    <header class="head">
+      <p class="eyebrow type">{f.typeLabel}</p>
+      <h1 class="script">Vacature {f.titel.toLowerCase()}</h1>
+      <p class="lede">{f.kort} In Scheveningen en Noordwijk.</p>
+    </header>
+
+    <div class="cols">
+      <div>
+        <h2>Wat ga je doen</h2>
+        <ul>{f.taken.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Wie ben jij</h2>
+        <ul>{f.jij.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="frame apply">
+      <h2 class="script">Solliciteer</h2>
+      <p>Stuur een mail met wie je bent, in welk restaurant je wilt werken en wanneer je kunt. Een DM op Instagram mag ook.</p>
+      <div class="actions">
+        <a class="btn" href={vacature.mailtoFor(f)}>Mail je sollicitatie</a>
+        <a class="btn btn--line" href={vacature.instagram} rel="noopener">Stuur een DM</a>
+      </div>
+      <p class="caption">{vacature.email}</p>
+    </div>
+
+    <p class="other">Ook vacatures voor {andere.map((x, i) => <>{i > 0 && ' en '}<a href={`/werken-bij/${x.slug}/`}>{x.titel.toLowerCase()}</a></>)}.</p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: clamp(32px, 5vw, 64px); max-width: 960px; }
+  .crumbs { font-size: var(--step--1); margin-bottom: 28px; }
+  .type { color: var(--rood); margin: 0 0 12px; }
+  h1 { font-size: var(--step-4); color: var(--rood); }
+  .lede { font-size: var(--step-1); margin-top: 16px; max-width: 46ch; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); margin: clamp(32px, 5vw, 56px) 0; }
+  .cols h2 { font-family: var(--f-sans); text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.05rem; margin-bottom: 12px; }
+  .cols ul { margin: 0; padding-left: 1.2em; }
+  .cols li { margin-block: 0.4em; }
+  .cols li::marker { color: var(--rood); }
+  .apply h2.script { font-size: var(--step-3); color: var(--rood); margin-bottom: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 12px; }
+  .other { margin-top: 36px; }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+</style>

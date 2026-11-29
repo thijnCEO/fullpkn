@@ -15,13 +15,13 @@ const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisj
   <div class="vac-body">
     <p class="script vac-kicker">’t Pannekoekenhuisje</p>
     <h2 id="vac-titel" class="vac-title">Wij zoeken jou!</h2>
-    <p>We zoeken personeel in Scheveningen en Noordwijk. Kom jij ons team versterken?</p>
+    <p>We zoeken personeel in Scheveningen en Noordwijk: <strong>bediening, keuken en afwas</strong>. Ook als bijbaan.</p>
     <p>Stuur je sollicitatie per mail of via een DM op Instagram.</p>
     <div class="vac-actions">
       <a class="btn btn--white" href={vacature.mailto}>Mail je sollicitatie</a>
       <a class="btn btn--ghost" href={vacature.instagram} rel="noopener">Stuur een DM</a>
     </div>
-    <p class="vac-small"><a href={`${MAIN}/werken-bij/`}>Meer over werken bij ons</a> · {vacature.email}</p>
+    <p class="vac-small"><a href={`${MAIN}/werken-bij/`}>Bekijk de vacatures</a> · {vacature.email}</p>
   </div>
   <div class="gingham-band" aria-hidden="true"></div>
   <form method="dialog"><button class="vac-close" aria-label="Sluiten" autofocus>✕</button></form>
@@ -65,12 +65,13 @@ const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisj
   .vac-photo :global(img) { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 12%; }
   .vac-photo::after { content: ''; position: absolute; inset: 0; background: rgb(168 28 52 / 0.35); }
   .vac-body { padding: 22px clamp(20px, 5vw, 36px) 26px; text-align: center; }
-  .vac-kicker { margin: 0; font-size: 1.6rem; color: var(--wit); }
+  .vac-body .vac-kicker { margin: 0 0 4px; font-size: clamp(2.2rem, 1.8rem + 2vw, 2.8rem); line-height: 1.1; color: var(--wit); }
   .vac-title {
     margin: 2px 0 14px; color: var(--wit); font-family: var(--f-sans); font-weight: 700; text-transform: uppercase;
     font-size: clamp(2rem, 1.4rem + 3vw, 2.9rem); line-height: 1; letter-spacing: 0.01em;
   }
   .vac-body p { margin: 0 0 10px; color: rgb(255 255 255 / 0.92); }
+  .vac-body strong { color: var(--wit); }
   .vac-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 14px; }
   .btn--ghost { background: transparent; color: var(--wit); border-color: var(--wit); }
   .btn--ghost:hover { background: var(--wit); color: var(--rood); border-color: var(--wit); }
