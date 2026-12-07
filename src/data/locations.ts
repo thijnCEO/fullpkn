@@ -88,7 +88,7 @@ export const locations: Record<Location['key'], Location> = {
     },
     facts: [
       'Aan de boulevard, terras met zicht op duinen en zee',
-      'Ontbijtbuffet',
+      'Ontbijt tot 12:00 uur',
       'Kinderhoek, kleurplaten en een cadeautje bij elk kindermenu',
       'Parkeren voor de deur en in de parkeergarage',
     ],

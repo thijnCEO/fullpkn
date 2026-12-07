@@ -6,9 +6,7 @@ import aardbeien from '../assets/photos/pannenkoek-aardbeien.jpg';
 import terras from '../assets/photos/terras-zomer.jpg';
 import stoelen from '../assets/photos/gingham-stoelen.jpg';
 import gingham from '../assets/photos/interieur-gingham-breed.jpg';
-import buffet from '../assets/photos/ontbijtbuffet.jpg';
-import macarons from '../assets/photos/macarons-buffet.jpg';
-import nwBuffet from '../assets/photos/noordwijk-buffet.webp';
+import terrasNw from '../assets/photos/terras-gingham.jpg';
 import roerei from '../assets/photos/noordwijk-roerei.webp';
 
 type Photo = { src: ImageMetadata; alt: string };
@@ -64,7 +62,7 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
   },
   noordwijk: {
     title: 'Pannenkoeken eten in Noordwijk | ’t Pannekoekenhuisje',
-    description: 'Pannenkoekenrestaurant aan de boulevard van Noordwijk aan Zee. Ontbijtbuffet, lunch en diner, terras met zicht op de duinen. Elke dag open. Reserveer online.',
+    description: 'Pannenkoekenrestaurant aan de boulevard van Noordwijk aan Zee. Ontbijt, lunch en diner, terras met zicht op de duinen. Elke dag open. Reserveer online.',
     h1: 'Pannenkoeken eten in Noordwijk',
     hero: { src: interieur, alt: 'Interieur van ’t Pannekoekenhuisje Noordwijk met houten tafels, cognackleurige stoelen en grote ramen' },
     intro: [
@@ -72,7 +70,7 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
       'Ons terras kijkt uit op de duinen en is het hele jaar open, indien nodig overdekt en verwarmd. Parkeren kan voor de deur en in de parkeergarage.',
     ],
     highlights: [
-      { title: 'Ontbijtbuffet', text: 'Broodjes, croissants, roerei, beleg en zoetigheid. Ontbijt tot 12:00 uur.' },
+      { title: 'Ontbijt', text: 'Tot 12:00 uur. Van roerei met toast tot “The Hangover” pannenkoek.' },
       { title: 'Lunch en diner', text: 'Vanaf 12:00 uur. Pannenkoeken, poffertjes, broodjes en hoofdgerechten.' },
       { title: 'Kinderen', text: 'Kinderhoek, kleurplaten en een cadeautje bij elk kindermenu.' },
       { title: 'Terras', text: 'Met zicht op de duinen. Overdekt en verwarmd als het nodig is.' },
@@ -80,10 +78,10 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
       { title: 'Feesten en groepen', text: 'Kinderfeestjes, verjaardagen en uitjes. Neem contact op voor de mogelijkheden.' },
     ],
     photos: [
-      { src: buffet, alt: 'Ontbijtbuffet met broodjes, croissants, donuts, macarons en beleg' },
-      { src: nwBuffet, alt: 'Buffet met verse broodjes, komkommer en tomaat' },
       { src: roerei, alt: 'Bord met roerei en toast bij het ontbijt' },
-      { src: macarons, alt: 'Schaal met kleurige macarons en brownies' },
+      { src: aardbeien, alt: 'Pannenkoek met verse aardbeien en poedersuiker' },
+      { src: terrasNw, alt: 'Terras met rieten stoelen en rood-wit geruite kussens' },
+      { src: interieur, alt: 'Eetzaal met houten tafels, cognackleurige stoelen en grote ramen' },
     ],
     faq: [
       { q: 'Waar zitten jullie?', a: 'Op Koningin Wilhelmina Boulevard 15A/B, 2202 GT Noordwijk aan Zee. Aan de boulevard, vlak bij het strand.' },

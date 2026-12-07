@@ -3,8 +3,8 @@ title: Nederlandse pannenkoeken en Amerikaanse pancakes
 seoTitle: "Pannenkoek of pancake: het verschil"
 description: Groot en dun of klein en dik? Het verschil tussen de Nederlandse pannenkoek en de Amerikaanse pancake, en hoe andere landen hun pannenkoek eten.
 kicker: Verschil
-image: ../../assets/photos/ontbijtbuffet.jpg
-imageAlt: Ontbijtbuffet met broodjes, croissants, donuts, macarons en beleg op een houten tafel
+image: ../../assets/photos/noordwijk-roerei.webp
+imageAlt: Bord met roerei en toast bij het ontbijt
 published: 2025-02-18
 updated: 2026-11-24
 order: 3

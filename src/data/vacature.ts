@@ -27,7 +27,6 @@ export const functies: Functie[] = [
       'Gasten ontvangen en een plek geven, binnen en op het terras',
       'Bestellingen opnemen en uitserveren',
       'Afrekenen en tafels klaarmaken voor de volgende gasten',
-      'Helpen bij het ontbijtbuffet',
     ],
     jij: ['Je bent gastvrij en houdt van mensen om je heen', 'Je blijft rustig als het druk is', 'Je werkt graag in een team'],
   },
