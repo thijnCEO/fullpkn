@@ -1,6 +1,6 @@
 ---
 title: Nederlandse pannenkoeken en Amerikaanse pancakes
-seoTitle: "Pannenkoek of pancake: wat is het verschil?"
+seoTitle: "Pannenkoek of pancake: het verschil"
 description: Groot en dun of klein en dik? Het verschil tussen de Nederlandse pannenkoek en de Amerikaanse pancake, en hoe andere landen hun pannenkoek eten.
 kicker: Verschil
 image: ../../assets/photos/ontbijtbuffet.jpg

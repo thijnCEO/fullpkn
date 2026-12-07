@@ -31,9 +31,9 @@ const year = new Date().getFullYear();
         </address>
         <OpenStatus location={l} />
         <ul class="social" aria-label={`Social media ${l.shortName}`}>
-          {l.social.instagram && <li><a href={l.social.instagram} rel="noopener" aria-label={`Instagram ${l.shortName}`}><Image src={ig} alt="" width={26} /></a></li>}
-          {l.social.facebook && <li><a href={l.social.facebook} rel="noopener" aria-label={`Facebook ${l.shortName}`}><Image src={fb} alt="" width={24} /></a></li>}
-          {l.social.tripadvisor && <li><a href={l.social.tripadvisor} rel="noopener" aria-label={`Tripadvisor ${l.shortName}`}><Image src={ta} alt="" width={32} /></a></li>}
+          {l.social.instagram && <li><a href={l.social.instagram} rel="noopener" aria-label={`Instagram ${l.shortName}`}><Image src={ig} alt="" width={64} /></a></li>}
+          {l.social.facebook && <li><a href={l.social.facebook} rel="noopener" aria-label={`Facebook ${l.shortName}`}><Image src={fb} alt="" width={64} /></a></li>}
+          {l.social.tripadvisor && <li><a href={l.social.tripadvisor} rel="noopener" aria-label={`Tripadvisor ${l.shortName}`}><Image src={ta} alt="" width={64} /></a></li>}
         </ul>
       </section>
     ))}

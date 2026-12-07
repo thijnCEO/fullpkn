@@ -14,7 +14,7 @@
 }
 @font-face {
   font-family: 'Cosmopolitan';
-  src: url('/fonts/cosmopolitanscript-bold-webfont-1.woff') format('woff');
+  src: url('/fonts/cosmopolitanscript-bold-webfont.woff2') format('woff2'), url('/fonts/cosmopolitanscript-bold-webfont-1.woff') format('woff');
   font-weight: 700 900;
   font-style: normal;
   font-display: swap;

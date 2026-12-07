@@ -73,7 +73,8 @@ app.use(express.static(join(dist, 'client'), {
   extensions: ['html'],
   setHeaders(res, path) {
     if (path.endsWith('.html')) res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-    else res.setHeader('Cache-Control', 'public, max-age=86400');
+    else if (path.includes('/fonts/')) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    else res.setHeader('Cache-Control', 'public, max-age=2592000');
   },
 }));
 app.use((req, res, next) => (req.path === '/404/' ? res.status(404).type('html').send(notFound) : next()));

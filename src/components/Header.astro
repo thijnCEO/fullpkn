@@ -35,9 +35,9 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
       </ul>
     </nav>
     <ul class="social" aria-label="Social media">
-      <li><a href={social.instagram} rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={26} /></a></li>
-      <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={24} /></a></li>
-      <li><a href={social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={32} /></a></li>
+      <li><a href={social.instagram} rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={64} /></a></li>
+      <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={64} /></a></li>
+      <li><a href={social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={64} /></a></li>
     </ul>
     <a class="btn btn--white book" href={isMain ? '/#vestigingen' : '/contact/'} data-reserveer>Reserveren</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu-m" data-menu-toggle>
@@ -49,9 +49,9 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
       {links.map((l) => <li><a class="script" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
     <ul class="wrap social social--m" aria-label="Social media">
-      <li><a href={social.instagram} rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={26} /></a></li>
-      <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={24} /></a></li>
-      <li><a href={social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={32} /></a></li>
+      <li><a href={social.instagram} rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={64} /></a></li>
+      <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={64} /></a></li>
+      <li><a href={social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={64} /></a></li>
     </ul>
   </nav>
 </header>

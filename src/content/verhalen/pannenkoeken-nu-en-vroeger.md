@@ -1,6 +1,6 @@
 ---
 title: Pannenkoeken, nu en vroeger
-seoTitle: "Pannenkoeken nu en vroeger: de geschiedenis"
+seoTitle: "De geschiedenis van de pannenkoek"
 description: Van boerenkost in de Middeleeuwen tot Dubai-pannenkoek. Hoe de Nederlandse pannenkoek door de eeuwen heen veranderde, en wat er hetzelfde bleef.
 kicker: Geschiedenis
 image: ../../assets/photos/terras-gingham.jpg

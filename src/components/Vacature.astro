@@ -13,7 +13,7 @@ const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisj
     <Picture src={gevel} alt="" widths={[480, 720]} sizes="480px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
   </div>
   <div class="vac-body">
-    <p class="script vac-kicker">’t Pannekoekenhuisje</p>
+    <img class="vac-logo" src="/brand/logo-wit.svg" width="362" height="59" alt="’t Pannekoekenhuisje" />
     <h2 id="vac-titel" class="vac-title">Wij zoeken jou!</h2>
     <p>We zoeken personeel in Scheveningen en Noordwijk: <strong>bediening, keuken en afwas</strong>. Ook als bijbaan.</p>
     <p>Stuur je sollicitatie per mail of via een DM op Instagram.</p>
@@ -65,7 +65,7 @@ const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisj
   .vac-photo :global(img) { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 12%; }
   .vac-photo::after { content: ''; position: absolute; inset: 0; background: rgb(168 28 52 / 0.35); }
   .vac-body { padding: 22px clamp(20px, 5vw, 36px) 26px; text-align: center; }
-  .vac-body .vac-kicker { margin: 0 0 4px; font-size: clamp(2.2rem, 1.8rem + 2vw, 2.8rem); line-height: 1.1; color: var(--wit); }
+  .vac-logo { display: block; width: min(100%, 300px); height: auto; margin: 0 auto 14px; }
   .vac-title {
     margin: 2px 0 14px; color: var(--wit); font-family: var(--f-sans); font-weight: 700; text-transform: uppercase;
     font-size: clamp(2rem, 1.4rem + 3vw, 2.9rem); line-height: 1; letter-spacing: 0.01em;
