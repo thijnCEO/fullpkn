@@ -28,7 +28,8 @@ Repo: `thijnCEO/fullpkn`, branch `main`. Read `README.md`, `CHANGELOG.md` and th
   - main: https://claude.ai/artifact/9N61KyBDsX6uYocGMthgm3
   - Scheveningen: https://claude.ai/artifact/H6EcPHRj8R9QhCmhBriLRG
   - Noordwijk: https://claude.ai/artifact/8x4vfBqmMfTM7p5A6usuzJ
-  - These previews do NOT yet include the buffet removal.
+  - The previews include the buffet removal (republished 2026-12-07).
+- Keep `CHANGELOG.md` up to date with every change.
 
 **Open items**
 1. Deploy to Hostinger: 3 Node.js apps, env `SITE=…`, build `npm ci && npm run build`, start `npm start`. The Hostinger connector needs authorization.

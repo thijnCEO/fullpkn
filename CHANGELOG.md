@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07 (later)
+
+### Done
+- Previews republished with the buffet removal (main v5, Scheveningen v3, Noordwijk v2). Checked: no page mentions the buffet.
+
+### Blocked
+- Deploy to Hostinger: the Hostinger connector is not authorized in this account (claude.ai connector settings).
+- Photos: paused by the owner.
+
 ## 2026-12-07
 
 ### Done
