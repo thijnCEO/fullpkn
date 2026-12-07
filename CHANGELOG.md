@@ -3,6 +3,8 @@
 ## 2026-12-07 (later)
 
 ### Done
+- Removed the scrambled egg photo (`noordwijk-roerei.webp`). Replaced by a new crop of the old main-site photo `pannekoekenhuisje-noordwijk-06.jpg` (cutlery in the branded kraft sleeve on wood): `src/assets/photos/bestek-zakje.jpg`. Used in the main photo grid, the Noordwijk photo grid and as the image of the blog "Nederlandse pannenkoeken en Amerikaanse pancakes".
+- Checked the WordPress media libraries of all 3 old sites through the REST API (79 + 91 + 55 = 225 images). All were already in the source download, so no own photos were missed. More own photos can only come from the owner, or from their Instagram, Google Business Profile or TripAdvisor.
 - Previews republished with the buffet removal (main v5, Scheveningen v3, Noordwijk v2). Checked: no page mentions the buffet.
 
 ### Blocked

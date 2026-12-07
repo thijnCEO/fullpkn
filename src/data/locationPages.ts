@@ -7,7 +7,7 @@ import terras from '../assets/photos/terras-zomer.jpg';
 import stoelen from '../assets/photos/gingham-stoelen.jpg';
 import gingham from '../assets/photos/interieur-gingham-breed.jpg';
 import terrasNw from '../assets/photos/terras-gingham.jpg';
-import roerei from '../assets/photos/noordwijk-roerei.webp';
+import bestek from '../assets/photos/bestek-zakje.jpg';
 
 type Photo = { src: ImageMetadata; alt: string };
 export interface LocationPage {
@@ -78,7 +78,7 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
       { title: 'Feesten en groepen', text: 'Kinderfeestjes, verjaardagen en uitjes. Neem contact op voor de mogelijkheden.' },
     ],
     photos: [
-      { src: roerei, alt: 'Bord met roerei en toast bij het ontbijt' },
+      { src: bestek, alt: 'Bestek in een kraftpapieren zakje met het logo van ’t Pannekoekenhuisje op een houten tafel' },
       { src: aardbeien, alt: 'Pannenkoek met verse aardbeien en poedersuiker' },
       { src: terrasNw, alt: 'Terras met rieten stoelen en rood-wit geruite kussens' },
       { src: interieur, alt: 'Eetzaal met houten tafels, cognackleurige stoelen en grote ramen' },
