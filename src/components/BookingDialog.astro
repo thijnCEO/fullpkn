@@ -42,7 +42,7 @@ const phones = Object.fromEntries(locs.map((l) => [l.key, l.phone.e164]));
     s.id = 'vrodex-booking-script';
     s.src = 'https://bookingwidget.vrodex.app/js/index.js';
     s.dataset.token = tokens[key];
-    // Vrodex: nl/en/de confirmed in use by other restaurants; French falls back to English.
+    // Vrodex supports nl/en/de/fr (also es/it/pl). Follow the page language.
     const pl = document.documentElement.lang;
     s.dataset.language = ['nl', 'en', 'de', 'fr'].includes(pl) ? pl : 'nl';
     s.async = true;
