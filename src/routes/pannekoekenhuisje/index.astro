@@ -37,7 +37,7 @@ const vestigingen = [
     l: sch,
     photo: gevel,
     alt: 'Gevel van ’t Pannekoekenhuisje Scheveningen met het rode neonbord, rode terrasbanken en de rood-wit gevlekte koe',
-    text: 'Op de boulevard van Scheveningen, direct onder het Kurhaus. Binnen met uitzicht op zee, buiten op het terras aan de boulevard. Volledig rolstoeltoegankelijk, met een speelhoek voor de kinderen en een theatermenu voor wie daarna naar het theater of de bioscoop gaat.',
+    text: 'Op de boulevard van Scheveningen, direct onder het Kurhaus. Binnen met uitzicht op zee, buiten op het terras aan de boulevard. Rolstoeltoegankelijk en met een speelhoek voor de kinderen. Het Circustheater en Pathé liggen op loopafstand.',
   },
   {
     l: nw,
@@ -53,7 +53,7 @@ const faq = [
   { q: 'Moet ik reserveren?', a: 'Reserveren is niet altijd nodig, maar wel slim in het weekend, in de vakanties en op mooie dagen. Je reserveert online per restaurant, of je belt Scheveningen (070 354 78 74) of Noordwijk (071 361 68 50).' },
   { q: 'Houden jullie rekening met allergieën en dieetwensen?', a: 'Ja. We bakken pannenkoeken zonder melk, zonder ei, glutenvrij en vegan. Onze à-la-carte-pannenkoeken kun je ook glutenvrij en in kinderformaat bestellen. Meld je wensen bij het bestellen.' },
   { q: 'Zijn honden welkom?', a: 'Ja, binnen en op het terras, zolang ze aangelijnd zijn. Er staat altijd een bak water klaar.' },
-  { q: 'Zijn de restaurants rolstoeltoegankelijk?', a: 'Ja. Scheveningen is volledig rolstoeltoegankelijk, zonder drempels. In Noordwijk is het restaurant rolstoelvriendelijk en is het toilet met een rolstoel bereikbaar. Dat toilet is geen aangepast invalidentoilet.' },
+  { q: 'Zijn de restaurants rolstoeltoegankelijk?', a: 'Ja. Beide restaurants zijn rolstoelvriendelijk en in beide is het toilet met een rolstoel bereikbaar. Het is geen aangepast invalidentoilet. Hulp nodig? Ons team helpt je graag.' },
 ];
 
 const title = 'Pannenkoeken in Scheveningen & Noordwijk | Pannekoekenhuisje';
@@ -61,7 +61,9 @@ const description = 'Ambachtelijke pannenkoeken aan de boulevard van Scheveninge
 
 const jsonLd = [
   {
-    '@type': 'Organization', '@id': `${MAIN}/#org`, name: '’t Pannekoekenhuisje', url: `${MAIN}/`,
+    '@type': 'Organization', '@id': `${MAIN}/#org`, name: '’t Pannekoekenhuisje', url: `${MAIN}/`, logo: `${MAIN}/apple-touch-icon.png`,
+    description: 'Twee pannenkoekenrestaurants aan zee, in Scheveningen en Noordwijk aan Zee.',
+    sameAs: [...Object.values(sch.social), ...Object.values(nw.social)].filter(Boolean),
     subOrganization: [{ '@id': `${sch.url}/#restaurant` }, { '@id': `${nw.url}/#restaurant` }],
   },
   { '@type': 'WebSite', '@id': `${MAIN}/#website`, url: `${MAIN}/`, name: '’t Pannekoekenhuisje', inLanguage: 'nl-NL', publisher: { '@id': `${MAIN}/#org` } },
@@ -188,7 +190,7 @@ const jsonLd = [
     <h2 id="faq-titel" class="script section-title">Veel gestelde vragen</h2>
     <div class="faq">
       {faq.map((f) => (
-        <details>
+        <details name="faq">
           <summary>{f.q}</summary>
           <p>{f.a}</p>
         </details>

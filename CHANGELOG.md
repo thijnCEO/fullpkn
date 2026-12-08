@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-08 (evening): AI search, blog design, owner answers
+
+### Done
+- **AI search (ChatGPT, Claude, Gemini, Perplexity, Copilot):**
+  - `/llms.txt` on all 3 sites. `/llms-full.txt` on the location sites, with the full menu and prices as text. Built from the same data as the pages (`src/lib/llms.ts`).
+  - Restaurant schema: `hasMenu`, `amenityFeature` (terrace, play corner, dogs, wheelchair-friendly, gluten-free/vegan), `ReserveAction`, description.
+  - Organization schema: logo, description, `sameAs` (Instagram, Facebook, TripAdvisor).
+  - IndexNow: key file in `public/`, script `npm run indexnow` after each deploy. Bing feeds ChatGPT search and Copilot.
+  - robots.txt already allows all crawlers, AI bots included.
+- **Blog design** (`src/views/Story.astro`):
+  - Section headings in bold Roboto Slab with a gingham mark. The script font stays for the h1.
+  - Recipe card with yield, times and an ingredient checklist (from the recipe data). The duplicate ingredient list in the markdown is removed.
+  - Table of contents ("In dit verhaal") when a post has 3 or more sections.
+  - Numbered step cards, gingham bullets, styled tables and quotes, reading time.
+- **FAQ:** opening one question closes the others (`<details name="faq">`), on all pages.
+- **Vrodex:** the widget supports French (also es/it/pl). French pages now open the booking widget in French.
+- **Theatermenu removed** (owner: no longer offered): the menu block on `/theater-en-bioscoop/`, the location fact and the main-site card text. The page stays for "eten voor het theater".
+- **Wheelchair copy** made consistent: "rolstoelvriendelijk", toilet reachable but not an adapted toilet.
+- Previews republished (main v9, Scheveningen v6, Noordwijk v6).
+
+### Owner confirmed
+- Opening hours are correct.
+- Arrangements from 15 persons are still current.
+- Theatermenu: no longer offered.
+
+### Owner to confirm
+- `menu.json` still has the "Harry Potter Magic Menu" (€ 24,50 p.p.) under Hoofdgerechten in Scheveningen. Is this still on the menu? The menu was not changed.
+
 ## 2026-12-08 (later): SEO, languages, blog
 
 ### Done
@@ -27,11 +55,6 @@
   - Lighthouse mobile: main 97, Scheveningen 97, Noordwijk 96, landing 98. Accessibility, Best Practices, SEO 100. LCP 2.4–2.7 s.
 - Crawl: every page has 1 h1, canonical, title ≤60, description ≤160. 0 broken internal links.
 - Previews republished (main v8, Scheveningen v5, Noordwijk v5). Auto-detect does not work in the static previews; the flags do.
-
-### Owner to confirm
-- Theatermenu: described as the Harry Potter Magic Menu. Still current?
-- Arrangements (from 15 persons, price on request): still current?
-- Vrodex: does the widget support French?
 
 ### Notes
 - The CDN in front of Hostinger must respect `Vary: Accept-Language`, or visitors get the wrong language from cache.

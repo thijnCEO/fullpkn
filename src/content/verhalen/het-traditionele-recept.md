@@ -40,14 +40,6 @@ recipe:
 
 Een goede Nederlandse pannenkoek begint bij een eenvoudig beslag. Dit is het basisrecept dat we thuis en in onze keuken gebruiken: vijf ingrediënten en vier stappen. Zoet of hartig, met dit beslag zit je altijd goed.
 
-## Ingrediënten voor ongeveer 8 pannenkoeken
-
-- 250 g bloem
-- 500 ml melk
-- 2 eieren
-- een snufje zout
-- boter om in te bakken
-
 De verhouding is simpel om te onthouden: twee keer zoveel melk als bloem. Wil je meer of minder pannenkoeken, dan reken je zo eenvoudig om.
 
 ## Zo bak je een goede pannenkoek

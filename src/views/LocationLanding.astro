@@ -85,7 +85,7 @@ const jsonLd: Record<string, unknown>[] = [
     {p.faq && (
       <section class="faq-wrap" aria-labelledby="faq-h">
         <h2 id="faq-h" class="script">{u.faq}</h2>
-        <div class="faq">{p.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        <div class="faq">{p.faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
       </section>
     )}
 

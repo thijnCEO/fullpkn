@@ -57,9 +57,9 @@ export const locations: Record<Location['key'], Location> = {
     },
     facts: [
       'Op de boulevard, onder het Kurhaus',
-      'Volledig rolstoeltoegankelijk, geen drempels',
+      'Rolstoeltoegankelijk, geen trappen of opstapjes',
       'Speelhoek voor kinderen',
-      'Theatermenu en bioscoop-combinatie',
+      'Circustheater en Pathé op loopafstand',
     ],
     tagline: 'Op de boulevard, onder het Kurhaus. Terras met zicht op zee.',
   },
@@ -108,6 +108,12 @@ export function hoursLabel(l: Location): string {
   return `${all ? 'Elke dag' : h.days} ${h.opens}–${h.closes}`;
 }
 
+// Shown on the sites; used for schema.org amenityFeature.
+const AMENITIES: Record<Location['key'], string[]> = {
+  scheveningen: ['Terras met zeezicht', 'Overdekt en verwarmd terras', 'Speelhoek voor kinderen', 'Kindermenu', 'Honden welkom', 'Rolstoelvriendelijk', 'Glutenvrije en veganistische opties'],
+  noordwijk: ['Terras met zicht op duinen en zee', 'Kinderhoek', 'Kindermenu', 'Honden welkom', 'Rolstoelvriendelijk', 'Parkeren voor de deur', 'Glutenvrije en veganistische opties'],
+};
+
 export function restaurantJsonLd(l: Location, image?: string) {
   return {
     '@type': 'Restaurant',
@@ -121,6 +127,11 @@ export function restaurantJsonLd(l: Location, image?: string) {
     priceRange: '€€',
     acceptsReservations: true,
     menu: `${l.url}/menu/`,
+    hasMenu: { '@id': `${l.url}/menu/#menu` },
+    description: l.tagline,
+    currenciesAccepted: 'EUR',
+    amenityFeature: AMENITIES[l.key].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: `${l.url}/contact/`, inLanguage: 'nl-NL' }, result: { '@type': 'FoodEstablishmentReservation', name: 'Tafel reserveren' } },
     hasMap: l.mapsUrl,
     address: {
       '@type': 'PostalAddress',

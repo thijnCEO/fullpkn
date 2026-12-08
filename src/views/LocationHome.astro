@@ -80,7 +80,7 @@ const jsonLd = [
   <section class="wrap section" aria-labelledby="faq-titel">
     <h2 id="faq-titel" class="script section-title">Veel gestelde vragen</h2>
     <div class="faq">
-      {c.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {c.faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>
 </Base>

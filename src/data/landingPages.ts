@@ -197,7 +197,6 @@ export const landings: Record<'scheveningen' | 'noordwijk', Landing[]> = {
           ],
         },
       ],
-      menu: { h2: 'Harry Potter Magic Menu', intro: 'Ons menu voor de avond uit. Natuurlijk kun je ook gewoon van de kaart bestellen.', refs: [{ section: 'Hoofdgerechten', group: 'Harry Potter Magic Menu' }] },
       faq: [
         { q: 'Hoe ver is het naar het AFAS Circustheater?', a: 'Het theater ligt op loopafstand van ons restaurant op de boulevard.' },
         { q: 'Halen we het op tijd?', a: 'Zeg bij het reserveren of bestellen hoe laat je voorstelling begint. Dan houden we daar rekening mee.' },

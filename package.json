@@ -12,7 +12,8 @@
     "build:scheveningen": "SITE=scheveningen astro build",
     "build:noordwijk": "SITE=noordwijk astro build",
     "start": "node server.mjs",
-    "check": "node scripts/check-dist.mjs"
+    "check": "node scripts/check-dist.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",

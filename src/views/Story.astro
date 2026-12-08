@@ -10,7 +10,10 @@ import { landings } from '../data/landingPages';
 // One article. Main site: /verhalen/<id>/. Location sites: /tips/<id>/.
 interface Props { entry: CollectionEntry<'verhalen'>; others: CollectionEntry<'verhalen'>[] }
 const { entry, others } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const minutes = Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 200));
+const dur = (iso?: string) => { const m = iso?.match(/PT(?:(\d+)H)?(?:(\d+)M)?/); if (!m) return ''; const h = +(m[1] ?? 0), mi = +(m[2] ?? 0); return h ? `${h} u${mi ? ` ${mi} min` : ''}` : `${mi} min`; };
 const d = entry.data;
 const isMain = d.site === 'main';
 const SITE = (sites as any)[isMain ? 'pannekoekenhuisje' : d.site].url as string;
@@ -52,18 +55,36 @@ const jsonLd = [
       <nav aria-label="Kruimelpad" class="crumbs label"><a href="/">Home</a> / {isMain ? <a href={base}>{section}</a> : section}</nav>
       <p class="eyebrow kicker">{d.kicker}</p>
       <h1 class="script">{d.title}</h1>
-      <p class="caption">Bijgewerkt op <time datetime={(d.updated ?? d.published).toISOString()}>{fmt(d.updated ?? d.published)}</time></p>
+      <p class="caption meta"><span>Bijgewerkt op <time datetime={(d.updated ?? d.published).toISOString()}>{fmt(d.updated ?? d.published)}</time></span><span aria-hidden="true">·</span><span>{minutes} min lezen</span></p>
     </header>
     <figure class="hero wrap">
       <Picture src={d.image} alt={d.imageAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1320px) 1280px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
     </figure>
     <div class="wrap body">
       <div class="prose">
-        <Content />
+        {d.recipe && (
+          <section class="recipe" aria-labelledby="recipe-h">
+            <h2 id="recipe-h" class="recipe-title">Wat heb je nodig</h2>
+            <dl class="recipe-stats">
+              <div><dt>Voor</dt><dd>{d.recipe.yield}</dd></div>
+              {d.recipe.prepTime && <div><dt>Voorbereiden</dt><dd>{dur(d.recipe.prepTime)}</dd></div>}
+              {d.recipe.cookTime && <div><dt>Bakken</dt><dd>{dur(d.recipe.cookTime)}</dd></div>}
+              {d.recipe.totalTime && <div><dt>Totaal</dt><dd>{dur(d.recipe.totalTime)}</dd></div>}
+            </dl>
+            <ul class="ingredients">{d.recipe.ingredients.map((i) => <li>{i}</li>)}</ul>
+          </section>
+        )}
+        {toc.length >= 3 && (
+          <nav class="toc" aria-labelledby="toc-h">
+            <p id="toc-h" class="eyebrow">In dit verhaal</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}{d.faq && <li><a href="#faq-h">Veelgestelde vragen</a></li>}</ol>
+          </nav>
+        )}
+        <div class="md"><Content /></div>
         {d.faq && (
           <section class="faq" aria-labelledby="faq-h">
             <h2 id="faq-h">Veelgestelde vragen</h2>
-            {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            {d.faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </section>
         )}
       </div>
@@ -101,14 +122,64 @@ const jsonLd = [
   .hero :global(img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 3px; }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(32px, 6vw, 96px); align-items: start; }
   .prose { font-size: var(--step-0); }
-  .prose :global(p:first-child) { font-size: var(--step-1); line-height: 1.45; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .md > :global(p:first-child) { font-size: var(--step-1); line-height: 1.5; color: var(--tekst); }
+
+  /* Headings: bold script with a small gingham mark above */
+  .md :global(h2), .faq h2 { font-family: var(--f-slab); font-weight: 700; font-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.3rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--tekst); margin: 1.9em 0 0.55em; scroll-margin-top: 110px; }
+  .md :global(h2)::before, .faq h2::before { content: ''; display: block; width: 64px; height: 14px; margin-bottom: 16px; background: url('/brand/gingham.webp') left center / 56px 56px; border-radius: 2px; }
+  .md :global(h3) { font-family: var(--f-slab); font-size: var(--step-1); color: var(--tekst); margin: 1.6em 0 0.4em; }
+  .md :global(strong) { font-family: var(--f-slab); font-weight: 600; }
+  .md :global(a) { color: var(--rood); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .md :global(a:hover) { text-decoration-thickness: 2px; }
+
+  /* Numbered steps */
+  .md :global(ol) { list-style: none; counter-reset: step; padding: 0; margin: 0 0 1.6em; display: grid; gap: 14px; }
+  .md :global(ol > li) { counter-increment: step; position: relative; padding: 18px 20px 18px 74px; margin: 0; background: var(--perzik); border-radius: 4px; }
+  .md :global(ol > li)::before { content: counter(step); position: absolute; left: 18px; top: 16px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--rood); color: var(--wit); font-family: var(--f-slab); font-weight: 700; font-size: 1.15rem; }
+  .md :global(ol > li strong) { display: block; color: var(--rood); font-size: var(--step-1); margin-bottom: 2px; }
+
+  /* Bullet lists: tips */
+  .md :global(ul) { list-style: none; padding: 0; margin: 0 0 1.6em; }
+  .md :global(ul > li) { position: relative; padding: 0 0 0 30px; margin-block: 0.7em; }
+  .md :global(ul > li)::before { content: ''; position: absolute; left: 4px; top: 0.62em; width: 11px; height: 11px; border-radius: 2px; background: url('/brand/gingham.webp') center / 22px 22px; box-shadow: 0 0 0 1px var(--rood); }
+
+  .md :global(blockquote) { margin: 1.6em 0; padding: 18px 24px; border-left: 4px solid var(--rood); background: var(--perzik); font-family: var(--f-slab); font-size: var(--step-1); }
+  .md :global(blockquote p:last-child) { margin: 0; }
+
+  /* Tables */
+  .md :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 1.6em; font-size: var(--step--1); display: block; overflow-x: auto; }
+  .md :global(th), .md :global(td) { text-align: left; padding: 12px 14px; border-bottom: 1px solid #eadbd1; vertical-align: top; }
+  .md :global(thead th) { background: var(--rood); color: var(--wit); font-family: var(--f-slab); }
+  .md :global(tbody th), .md :global(tbody td:first-child) { font-weight: 600; }
+  .md :global(tbody tr:nth-child(even)) { background: var(--perzik); }
+
+  /* Recipe card */
+  .recipe { border: 2px solid var(--rood); border-radius: 4px; padding: clamp(20px, 3vw, 32px); margin: 0 0 2em; }
+  .recipe-title { font-family: var(--f-script); font-weight: 700; font-size: var(--step-2); color: var(--rood); margin: 0 0 14px; }
+  .recipe-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 0 0 20px; }
+  .recipe-stats div { background: var(--perzik); border-radius: 3px; padding: 10px 12px; }
+  .recipe-stats dt { font-size: var(--step--1); color: var(--grijs); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .recipe-stats dd { margin: 2px 0 0; font-family: var(--f-slab); font-weight: 600; }
+  .ingredients { list-style: none; padding: 0; margin: 0; columns: 2 220px; column-gap: 28px; }
+  .ingredients li { break-inside: avoid; padding: 8px 0 8px 30px; position: relative; border-bottom: 1px dashed #eadbd1; margin: 0; }
+  .ingredients li::before { content: ''; position: absolute; left: 2px; top: 11px; width: 16px; height: 16px; border: 2px solid var(--rood); border-radius: 3px; }
+
+  /* Table of contents */
+  .toc { background: var(--perzik); border-radius: 4px; padding: 18px 22px; margin: 0 0 2em; }
+  .toc .eyebrow { margin: 0 0 8px; color: var(--rood); }
+  .toc ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+  .toc li::marker { color: var(--rood); font-weight: 700; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { color: var(--rood); text-decoration: underline; }
   .aside { position: sticky; top: 110px; display: grid; gap: 12px; background: var(--perzik); border-radius: 3px; padding: 20px; }
   .aside .eyebrow { margin: 0 0 6px; color: var(--rood); }
   .aside .btn { justify-content: center; }
   @media (max-width: 900px) { .body { grid-template-columns: 1fr; } .aside { position: static; } .hero :global(img) { aspect-ratio: 3 / 2; } }
-  .faq { margin-top: 2em; }
+  .faq { margin-top: 2.4em; }
   .faq details { border-bottom: 1px solid #eadbd1; padding-block: 12px; }
-  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq summary { cursor: pointer; font-family: var(--f-slab); font-weight: 600; font-size: var(--step-1); padding-block: 4px; }
+  .faq summary:hover { color: var(--rood); }
   .faq p { margin: 8px 0 0; font-size: var(--step-0); }
   .more { margin-top: clamp(56px, 8vw, 112px); }
   .more h2 { color: var(--rood); margin-bottom: 12px; }
