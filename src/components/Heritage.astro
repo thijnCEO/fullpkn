@@ -1,0 +1,62 @@
+---
+// "Sinds 1973" brand story band: big year, short story, 4 proof points.
+// Used on the main homepage and both location homepages. Facts come from src/data/brand.ts.
+import { SINCE, YEARS_ROUND, VEP, pancakeCount } from '../data/brand';
+
+interface Props { k?: 'scheveningen' | 'noordwijk' }
+const { k } = Astro.props;
+const n = pancakeCount(k ?? 'scheveningen');
+const where = k === 'scheveningen' ? 'Op de boulevard van Scheveningen, onder het Kurhaus,' : k === 'noordwijk' ? 'Aan de boulevard van Noordwijk aan Zee' : 'In Scheveningen en Noordwijk aan Zee';
+const stats = [
+  { big: '7/7', small: 'Elke dag open, 10:00–20:00' },
+  { big: `${YEARS_ROUND}+`, small: 'Jaar pannenkoeken bakken' },
+  { big: `${n}+`, small: 'Pannenkoeken op de kaart' },
+  { big: VEP.short, small: 'Aangesloten erkend pannenkoekenrestaurant', href: VEP.url },
+];
+---
+<section class="heritage" aria-labelledby="sinds-titel">
+  <div class="gingham-band" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <div class="year" aria-hidden="true">
+      <span class="script sinds">Sinds</span>
+      <span class="num">{SINCE}</span>
+    </div>
+    <div class="story">
+      <p class="eyebrow">Ons verhaal</p>
+      <h2 id="sinds-titel" class="script">Al ruim {YEARS_ROUND} jaar pannenkoeken aan zee</h2>
+      <p>’t Pannekoekenhuisje bestaat sinds {SINCE}. {where} bakken we elke dag pannenkoeken voor badgasten, gezinnen en vaste gasten uit de buurt. Groot en dun, met het beleg meegebakken in de pan. Zoals het hoort.</p>
+      <p>Veel gasten kwamen hier als kind en komen nu terug met hun eigen kinderen. Daar zijn we trots op.</p>
+    </div>
+  </div>
+  <ul class="wrap stats">
+    {stats.map((s) => (
+      <li>
+        {s.href ? <a href={s.href} rel="noopener"><strong>{s.big}</strong><span>{s.small}</span></a> : <><strong>{s.big}</strong><span>{s.small}</span></>}
+      </li>
+    ))}
+  </ul>
+  <div class="gingham-band" aria-hidden="true"></div>
+</section>
+
+<style>
+  .heritage { margin-top: clamp(56px, 8vw, 112px); background: var(--rood); color: var(--wit); }
+  .inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(44px, 7vw, 96px) clamp(28px, 4vw, 48px); }
+  .year { display: grid; justify-items: start; line-height: 0.8; }
+  .sinds { font-size: clamp(3rem, 2rem + 4vw, 5.5rem); margin-left: 0.1em; transform: rotate(-6deg); transform-origin: left bottom; }
+  .num { font-family: var(--f-slab); font-weight: 800; font-size: clamp(6.5rem, 3rem + 14vw, 15rem); letter-spacing: -0.04em; line-height: 0.85; color: var(--wit); text-shadow: 6px 6px 0 var(--rood-donker); }
+  .story .eyebrow { color: rgb(255 255 255 / 0.85); margin: 0 0 10px; }
+  .story h2 { color: var(--wit); font-size: var(--step-3); line-height: 1.05; margin-bottom: 18px; }
+  .story p { color: rgb(255 255 255 / 0.93); font-size: var(--step-1); line-height: 1.5; max-width: 52ch; }
+  .story p:last-child { margin: 0; }
+  .stats { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-bottom: clamp(40px, 6vw, 72px); }
+  .stats li { display: grid; align-content: start; gap: 4px; padding: 18px 20px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 4px; }
+  .stats li:has(a) { padding: 0; }
+  .stats a { display: grid; align-content: start; gap: 4px; padding: 18px 20px; height: 100%; color: var(--wit); text-decoration: none; }
+  .stats a:hover { background: rgb(255 255 255 / 0.1); }
+  .stats strong { font-family: var(--f-slab); font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem); line-height: 1; color: var(--wit); }
+  .stats span { font-size: var(--step--1); letter-spacing: 0.04em; opacity: 0.92; }
+  @media (max-width: 860px) {
+    .inner { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>

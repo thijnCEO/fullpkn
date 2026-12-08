@@ -1,4 +1,5 @@
 ---
+import { bestFaq, sinceFaq } from '../data/brand';
 // Landing page on a location site: one search intent (ontbijt, kinderen, groepen, ...) or one language (en/de/fr).
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -14,6 +15,7 @@ const { k, slug } = Astro.props;
 const l = locations[k];
 const all = landings[k];
 const p = all.find((x) => x.slug === slug)!;
+const faq = p.slug === p.lang ? [bestFaq(k, p.lang), sinceFaq(p.lang), ...(p.faq ?? [])] : p.faq;
 const u = ui[p.lang];
 const url = `${l.url}/${p.slug}/`;
 
@@ -49,7 +51,7 @@ const jsonLd: Record<string, unknown>[] = [
     ],
   },
   ...(isLangPage ? [restaurantJsonLd(l, p.hero.src as unknown as string)] : []),
-  ...(p.faq?.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+  ...(faq?.length ? [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
 ];
 ---
 <Base title={p.title} description={p.description} image={p.hero.src} imageAlt={p.hero.alt} jsonLd={jsonLd} lang={p.lang} alternates={alternates}>
@@ -82,10 +84,10 @@ const jsonLd: Record<string, unknown>[] = [
       </section>
     )}
 
-    {p.faq && (
+    {faq && (
       <section class="faq-wrap" aria-labelledby="faq-h">
         <h2 id="faq-h" class="script">{u.faq}</h2>
-        <div class="faq">{p.faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        <div class="faq">{faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
       </section>
     )}
 

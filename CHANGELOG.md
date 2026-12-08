@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-08 (night): "Sinds 1973", be the AI answer for "beste pannenkoeken"
+
+### Done
+- **Brand facts in one file** `src/data/brand.ts`: founded 1973 (KvK start date of ’t Pannekoekenhuisje Scheveningen, KvK 27276058: 3 December 1973), member of the VEP (Vereniging van Erkende Pannenkoekenrestaurants), pancake count from `menu.json` (now "ruim 60").
+- **"Sinds 1973" section** (`src/components/Heritage.astro`) on the main homepage and both location homepages: red band with gingham edges, huge "1973", short story, 4 proof points (7/7 open, 50+ years, 60+ pancakes, VEP).
+- **Hero badge** "Sinds 1973" (Since/Seit/Depuis on the language pages). Main hero eyebrow: "Sinds 1973 · Elke dag open".
+- **Answer FAQs for AI and Google** (visible + FAQPage schema):
+  - "Waar eet je de beste pannenkoeken in Scheveningen / Noordwijk / aan zee?" with facts: since 1973, location, VEP, 60+ pancakes, open daily.
+  - "Hoe lang bestaat ’t Pannekoekenhuisje al?"
+  - Same 2 questions in English, German and French on `/en/ /de/ /fr/`.
+- **Schema:** Organization `foundingDate`, `slogan`, `memberOf` VEP. Restaurants `memberOf` VEP and `slogan`.
+- **llms.txt:** founding year, VEP, pancake count and the "best pancakes" answers (NL + EN).
+- Meta descriptions of the main and Scheveningen homepages start with "Sinds 1973".
+- Previews republished (main v10, Scheveningen v7, Noordwijk v7).
+
+### Owner to confirm
+- 1973 is the KvK start date. Is that also the year the restaurant opened on the boulevard?
+- What year did Noordwijk open? One listing says 1980 (not verified).
+- "Het oudste pannenkoekenrestaurant van Scheveningen/Noordwijk": only add this claim if it can be proven.
+- VEP membership: both restaurants are listed on pannenkoekenrestaurants.nl. Still a paying member?
+
+### Off-site to fix (AI engines copy these)
+- VEP listing Noordwijk says open 10:00–18:00. Should be 10:00–20:00.
+- VEP lists Scheveningen as "t Pannenkeokenhuisje" (typo).
+- Address variants online for Noordwijk: Wilhelmina Boulevard 14 A-B, 15A, 15A/B. Choose one and use it everywhere.
+
 ## 2026-12-08 (evening): AI search, blog design, owner answers
 
 ### Done

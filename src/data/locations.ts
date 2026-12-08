@@ -150,5 +150,7 @@ export function restaurantJsonLd(l: Location, image?: string) {
     })),
     sameAs: Object.values(l.social).filter(Boolean),
     parentOrganization: { '@id': 'https://hetpannekoekenhuisje.nl/#org' },
+    memberOf: { '@type': 'Organization', name: 'Vereniging van Erkende Pannenkoekenrestaurants', url: 'https://www.pannenkoekenrestaurants.nl/' },
+    slogan: 'Pannenkoeken aan zee, sinds 1973',
   };
 }

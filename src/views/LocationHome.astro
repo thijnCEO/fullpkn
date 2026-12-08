@@ -3,6 +3,8 @@ import { Picture, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import OpenStatus from '../components/OpenStatus.astro';
 import Hero from '../components/Hero.astro';
+import Heritage from '../components/Heritage.astro';
+import { bestFaq, sinceFaq } from '../data/brand';
 import { landings } from '../data/landingPages';
 import { getCollection } from 'astro:content';
 import { LANGS, langPath } from '../i18n';
@@ -19,11 +21,12 @@ interface Props { k: 'scheveningen' | 'noordwijk' }
 const { k } = Astro.props;
 const l = locations[k];
 const c = locationPages[k];
+const faq = [bestFaq(k, 'nl'), ...c.faq, sinceFaq('nl')];
 const tips = await getCollection('verhalen', (e) => e.data.site === k);
 const alternates = Object.fromEntries(LANGS.filter((x) => x === 'nl' || landings[k].some((a) => a.slug === x)).map((x) => [x, `${l.url}${langPath(x)}`]));
 const jsonLd = [
   restaurantJsonLd(l, c.hero.src),
-  { '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
 <Base title={c.title} description={c.description} image={c.hero.src} imageAlt={c.hero.alt} jsonLd={jsonLd} alternates={alternates}>
@@ -51,6 +54,8 @@ const jsonLd = [
       ))}
     </ul>
   </section>
+
+  <Heritage k={k} />
 
   <section class="wrap section" aria-labelledby="bij-ons">
     <h2 id="bij-ons" class="script section-title">Bij ons in {l.shortName}</h2>
@@ -80,7 +85,7 @@ const jsonLd = [
   <section class="wrap section" aria-labelledby="faq-titel">
     <h2 id="faq-titel" class="script section-title">Veel gestelde vragen</h2>
     <div class="faq">
-      {c.faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>
 </Base>

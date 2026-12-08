@@ -30,7 +30,7 @@ const common = {
 export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> = {
   scheveningen: {
     title: 'Pannenkoeken eten in Scheveningen | ’t Pannekoekenhuisje',
-    description: 'Pannenkoekenrestaurant op de boulevard van Scheveningen, onder het Kurhaus. Elke dag open voor ontbijt, lunch en diner. Terras aan zee. Reserveer online.',
+    description: 'Sinds 1973 pannenkoeken op de boulevard van Scheveningen, onder het Kurhaus. Elke dag open voor ontbijt, lunch en diner. Terras aan zee. Reserveer online.',
     h1: 'Pannenkoeken eten in Scheveningen',
     hero: { src: gevel, alt: 'Gevel van ’t Pannekoekenhuisje Scheveningen met het rode neonbord en de rood-wit gevlekte koe' },
     intro: [

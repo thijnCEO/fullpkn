@@ -5,6 +5,7 @@ import { locations, allLocations, type Location } from '../data/locations';
 import { locationPages } from '../data/locationPages';
 import { landings } from '../data/landingPages';
 import menu from '../data/menu.json';
+import { SINCE, YEARS_ROUND, VEP, pancakeCount, bestFaq, sinceFaq } from '../data/brand';
 
 type Key = Location['key'];
 type Item = { name: string; desc?: string | null; prices?: number[] };
@@ -16,6 +17,9 @@ const clean = (s: string) => s.replace(/^"(.*)"$/, '$1');
 function facts(l: Location) {
   const h = l.hours[0];
   return [
+    `- Bestaat sinds ${SINCE} (’t Pannekoekenhuisje), al ruim ${YEARS_ROUND} jaar pannenkoeken aan zee`,
+    `- Aangesloten bij de ${VEP.name} (${VEP.url})`,
+    `- Ruim ${pancakeCount(l.key)} pannenkoeken op de kaart, zoet en hartig, ook kinderformaat, glutenvrij en vegan`,
     `- Adres: ${l.street}, ${l.postalCode} ${l.placeLabel} (gemeente ${l.locality})`,
     `- Telefoon: ${l.phone.display} (${l.phone.e164})`,
     `- E-mail: ${l.email}`,
@@ -45,7 +49,7 @@ export async function locationLlms(k: Key, full = false) {
   const pages = landings[k];
   const tips = await getCollection('verhalen', (e) => e.data.site === k);
   const other = allLocations.find((x) => x.key !== k)!;
-  const faq = [...p.faq, ...pages.filter((x) => x.lang === 'nl').flatMap((x) => x.faq ?? [])];
+  const faq = [bestFaq(k, 'nl'), bestFaq(k, 'en'), sinceFaq('nl'), ...p.faq, ...pages.filter((x) => x.lang === 'nl').flatMap((x) => x.faq ?? [])];
   return `# ${l.name}
 
 > ${p.description}
@@ -79,7 +83,7 @@ export async function mainLlms() {
   const posts = (await getCollection('verhalen', (e) => e.data.site === 'main')).sort((a, b) => a.data.order - b.data.order);
   return `# ’t Pannekoekenhuisje
 
-> Twee pannenkoekenrestaurants aan zee: op de boulevard van Scheveningen (onder het Kurhaus) en aan de boulevard van Noordwijk aan Zee. Elke dag open voor ontbijt, lunch en diner.
+> Sinds ${SINCE} pannenkoeken aan zee. Twee pannenkoekenrestaurants: op de boulevard van Scheveningen (onder het Kurhaus) en aan de boulevard van Noordwijk aan Zee. Elke dag open voor ontbijt, lunch en diner.
 
 We bakken ambachtelijke Nederlandse pannenkoeken, zoet en hartig, in kinderformaat, glutenvrij en vegan. Ook poffertjes, ontbijt, broodjes en hoofdgerechten. Honden zijn welkom. Groepen en kinderfeestjes vanaf 15 personen met een arrangement op aanvraag.
 
@@ -88,6 +92,10 @@ ${allLocations.map((l) => `## ${l.name}
 ${facts(l)}
 - Website: ${l.url}/
 - Meer voor AI-assistenten: ${l.url}/llms.txt`).join('\n\n')}
+
+## Veelgestelde vragen
+
+${(['scheveningen', 'noordwijk'] as const).flatMap((k) => [bestFaq(k, 'nl'), bestFaq(k, 'en')]).concat([sinceFaq('nl')]).map((f) => `**${f.q}**\n${f.a}`).join('\n\n')}
 
 ## Verhalen en recepten
 

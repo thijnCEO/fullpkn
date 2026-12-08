@@ -4,6 +4,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import OpenStatus from './OpenStatus.astro';
+import { SINCE } from '../data/brand';
 import type { Location } from '../data/locations';
 
 interface Props {
@@ -25,7 +26,10 @@ const { image, location: l, pre, place, tagline, primary, secondary, call = 'Bel
 <section class={`hero hero--${size}`}>
   <Picture class="hero-bg" src={image} alt="" widths={[480, 720, 960, 1280, 1800]} quality={50} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" style={`object-position:${position}`} />
   <div class="wrap hero-inner">
-    {status && <div class="hero-status"><OpenStatus location={l} lang={lang} /></div>}
+    <div class="hero-badges">
+      <span class="hero-since">{{ nl: 'Sinds', en: 'Since', de: 'Seit', fr: 'Depuis' }[lang]} {SINCE}</span>
+      {status && <div class="hero-status"><OpenStatus location={l} lang={lang} /></div>}
+    </div>
     <h1><span class="h1-pre">{pre}</span> <span class="h1-place script">{place}</span></h1>
     <p class="tagline">{tagline}</p>
     <div class="hero-actions">
@@ -44,7 +48,9 @@ const { image, location: l, pre, place, tagline, primary, secondary, call = 'Bel
   .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.45) 55%, rgb(0 0 0 / 0.2)), linear-gradient(to right, rgb(0 0 0 / 0.45), transparent 70%); }
   .hero-inner { width: 100%; padding-block: clamp(120px, 16vw, 200px) clamp(44px, 7vw, 88px); text-shadow: 0 2px 16px rgb(0 0 0 / 0.35); }
   .hero--compact .hero-inner { padding-top: clamp(96px, 12vw, 150px); }
-  .hero-status { display: inline-block; margin-bottom: 18px; padding: 7px 14px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 3px; background: rgb(0 0 0 / 0.25); text-shadow: none; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .hero-since { padding: 7px 14px; border-radius: 3px; background: var(--wit); color: var(--rood); font-family: var(--f-slab); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; text-shadow: none; }
+  .hero-status { display: inline-block; padding: 7px 14px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 3px; background: rgb(0 0 0 / 0.25); text-shadow: none; }
   .hero-status :global(.status) { font-family: var(--f-slab); font-weight: 500; font-size: 0.95rem; letter-spacing: 0.02em; }
   .hero h1 { color: var(--wit); margin: 0; line-height: 0.95; }
   .h1-pre { display: block; font-family: var(--f-sans); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--step-1); margin-bottom: 6px; }
