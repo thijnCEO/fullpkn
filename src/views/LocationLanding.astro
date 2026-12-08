@@ -1,0 +1,148 @@
+---
+// Landing page on a location site: one search intent (ontbijt, kinderen, groepen, ...) or one language (en/de/fr).
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { locations, restaurantJsonLd } from '../data/locations';
+import { landings, ui } from '../data/landingPages';
+import menu from '../data/menu.json';
+import { LANGS, langPath } from '../i18n';
+import { getCollection } from 'astro:content';
+
+interface Props { k: 'scheveningen' | 'noordwijk'; slug: string }
+const { k, slug } = Astro.props;
+const l = locations[k];
+const all = landings[k];
+const p = all.find((x) => x.slug === slug)!;
+const u = ui[p.lang];
+const url = `${l.url}/${p.slug}/`;
+
+type Item = { name: string; desc?: string | null; price?: string | null };
+type Group = { title: string | null; items: Item[] };
+type Section = { title: string; note?: string | null; groups: Group[] };
+const sections = (menu as Record<string, Section[]>)[k];
+const clean = (s: string) => s.replace(/^"(.*)"$/, '$1');
+const menuItems = (p.menu?.refs ?? []).flatMap((r) => {
+  const s = sections.find((x) => x.title === r.section);
+  if (!s) throw new Error(`Menu section "${r.section}" not found for ${k}`);
+  const groups = r.group ? s.groups.filter((g) => g.title === r.group) : s.groups;
+  if (!groups.length) throw new Error(`Menu group "${r.group}" not found for ${k}`);
+  return groups.flatMap((g) => g.items);
+});
+const eur = (v: string) => v.replace(/^(\d+)\.(\d{2})/, '$1,$2');
+
+// Language pages link to each other (hreflang); Dutch intent pages link to the other Dutch pages.
+const isLangPage = p.lang !== 'nl';
+const alternates = isLangPage
+  ? Object.fromEntries(LANGS.filter((x) => x === 'nl' || all.some((a) => a.slug === x)).map((x) => [x, `${l.url}${langPath(x)}`]))
+  : undefined;
+const related = all.filter((x) => x.lang === 'nl' && x.slug !== p.slug);
+const tips = await getCollection('verhalen', (e) => e.data.site === k);
+
+const jsonLd: Record<string, unknown>[] = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: p.title, description: p.description, inLanguage: u.inLang, about: { '@id': `${l.url}/#restaurant` } },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: u.home, item: `${l.url}/` },
+      { '@type': 'ListItem', position: 2, name: p.nav, item: url },
+    ],
+  },
+  ...(isLangPage ? [restaurantJsonLd(l, p.hero.src as unknown as string)] : []),
+  ...(p.faq?.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+];
+---
+<Base title={p.title} description={p.description} image={p.hero.src} imageAlt={p.hero.alt} jsonLd={jsonLd} lang={p.lang} alternates={alternates}>
+  <Hero size="compact" image={p.hero.src} position={p.hero.position} location={l} pre={p.pre} place={l.shortName} tagline={p.tagline} call={u.call} lang={p.lang}
+    primary={{ label: u.book, href: '/contact/' }} secondary={{ label: u.menu, href: '/menu/' }} />
+
+  <div class="wrap section body">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={langPath(p.lang)}>{u.home}</a> <span aria-hidden="true">/</span> <span>{p.nav}</span></nav>
+    {p.blocks.map((b) => (
+      <section class={b.photo ? 'block block--photo' : 'block'}>
+        <div>
+          <h2 class="script">{b.h2}</h2>
+          {b.p.map((t) => <p>{t}</p>)}
+          {b.list && <ul class="list">{b.list.map((t) => <li>{t}</li>)}</ul>}
+        </div>
+        {b.photo && <Picture class="block-photo" src={b.photo.src} alt={b.photo.alt} widths={[400, 600]} sizes="(min-width: 900px) 40vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" />}
+      </section>
+    ))}
+
+    {p.menu && (
+      <section class="menu frame" aria-labelledby="menu-h">
+        <h2 id="menu-h" class="script">{p.menu.h2}</h2>
+        {p.menu.intro && <p class="menu-intro">{p.menu.intro}</p>}
+        <ul>
+          {menuItems.map((i) => (
+            <li><div class="mi-head"><strong>{clean(i.name)}</strong>{i.price && <span class="price">€ {eur(i.price)}</span>}</div>{i.desc && <p>{i.desc}</p>}</li>
+          ))}
+        </ul>
+        <a class="btn btn--line" href="/menu/">{u.menu}</a>
+      </section>
+    )}
+
+    {p.faq && (
+      <section class="faq-wrap" aria-labelledby="faq-h">
+        <h2 id="faq-h" class="script">{u.faq}</h2>
+        <div class="faq">{p.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </section>
+    )}
+
+    <section class="cta">
+      <h2 class="script">{p.cta.h2}</h2>
+      <p>{p.cta.text}</p>
+      <div class="cta-actions">
+        <a class="btn btn--white" href="/contact/" data-reserveer={k}>{u.book}</a>
+        <a class="btn btn--ghost" href={`tel:${l.phone.e164}`}>{u.call} {l.phone.display}</a>
+      </div>
+    </section>
+
+    {!isLangPage && (
+      <nav class="related" aria-labelledby="rel-h">
+        <h2 id="rel-h" class="eyebrow">{u.more}</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/menu/">Menukaart</a></li>
+          {related.map((x) => <li><a href={`/${x.slug}/`}>{x.nav}</a></li>)}
+          {tips.map((x) => <li><a href={`/tips/${x.id}/`}>{x.data.title}</a></li>)}
+          <li><a href="https://hetpannekoekenhuisje.nl/verhalen/">Blog</a></li>
+        </ul>
+      </nav>
+    )}
+  </div>
+</Base>
+
+<style>
+  .body { max-width: 860px; }
+  .crumbs { font-size: var(--step--1); margin-bottom: clamp(20px, 3vw, 32px); }
+  .crumbs a { color: var(--rood); }
+  .block { margin-bottom: clamp(28px, 4vw, 44px); }
+  .block--photo { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(20px, 3vw, 36px); align-items: center; }
+  .block :global(img.block-photo) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .block h2, .menu h2, .faq-wrap h2 { color: var(--rood); font-size: var(--step-3); margin-bottom: 10px; }
+  .list { padding-left: 1.2em; }
+  .list li { margin-bottom: 8px; }
+  .menu { margin-block: clamp(28px, 4vw, 48px); }
+  .menu ul { list-style: none; margin: 0 0 24px; padding: 0; }
+  .menu li { padding-block: 12px; border-bottom: 1px dashed #e2cfc3; }
+  .menu li p { margin: 4px 0 0; font-size: var(--step--1); }
+  .mi-head { display: flex; justify-content: space-between; gap: 16px; }
+  .price { white-space: nowrap; font-weight: 600; color: var(--rood); }
+  .menu-intro { margin-top: 0; }
+  .faq-wrap { margin-block: clamp(28px, 4vw, 48px); }
+  .faq details { border-bottom: 1px solid #eadbd1; padding-block: 14px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { margin: 10px 0 0; }
+  .cta { background: var(--rood); color: var(--wit); padding: clamp(28px, 5vw, 52px); text-align: center; margin-block: clamp(28px, 4vw, 48px); }
+  .cta h2 { color: var(--wit); font-size: var(--step-3); }
+  .cta p { margin: 8px auto 22px; max-width: 46ch; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn--ghost { background: transparent; color: var(--wit); border-color: var(--wit); }
+  .btn--ghost:hover { background: var(--wit); color: var(--rood); }
+  .related h2 { color: var(--rood); margin-bottom: 12px; }
+  .related ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .related a { display: inline-block; padding: 9px 16px; border: 1px solid var(--rood); border-radius: 3px; color: var(--rood); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .related a:hover { background: var(--rood); color: var(--wit); }
+  @media (max-width: 760px) { .block--photo { grid-template-columns: 1fr; } }
+</style>

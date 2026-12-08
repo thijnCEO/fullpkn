@@ -1,0 +1,8 @@
+---
+import LocationLanding from '../../views/LocationLanding.astro';
+import { landings } from '../../data/landingPages';
+export function getStaticPaths() {
+  return landings.noordwijk.map((p) => ({ params: { landing: p.slug } }));
+}
+---
+<LocationLanding k="noordwijk" slug={Astro.params.landing!} />

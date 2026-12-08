@@ -13,6 +13,7 @@ import Tracking from '../components/Tracking.astro';
 import Vacature from '../components/Vacature.astro';
 import { vacature } from '../data/vacature';
 import sites from '../config/sites.json';
+import type { Lang } from '../i18n';
 import defaultOg from '../assets/photos/pannenkoek-aardbeien.jpg';
 
 interface Props {
@@ -25,18 +26,31 @@ interface Props {
   noindex?: boolean;
   published?: Date;
   updated?: Date;
+  lang?: Lang;
+  /** hreflang alternates: language -> absolute URL. Include the page itself. */
+  alternates?: Partial<Record<Lang, string>>;
 }
 
-const { title, description, image = defaultOg, imageAlt = 'Pannenkoek met verse aardbeien en poedersuiker', type = 'website', jsonLd = [], noindex = false, published, updated } = Astro.props;
+const { title, description, image = defaultOg, imageAlt = 'Pannenkoek met verse aardbeien en poedersuiker', type = 'website', jsonLd = [], noindex = false, published, updated, lang = 'nl', alternates } = Astro.props;
+const ogLocale = { nl: 'nl_NL', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' }[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const site = sites[siteKey];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
 const ogUrl = new URL(og.src, Astro.site).href;
-const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': jsonLd } : null;
+// JSON-LD images must be absolute URL strings (ImageMetadata objects are invalid). Articles get the OG image.
+const fixImages = (n: any): any => {
+  if (Array.isArray(n)) return n.map(fixImages);
+  if (!n || typeof n !== 'object') return n;
+  const out: any = {};
+  for (const [k, v] of Object.entries(n)) out[k] = k === 'image' && v && typeof v === 'object' && 'src' in (v as any) ? new URL((v as any).src, Astro.site).href : fixImages(v);
+  if ((out['@type'] === 'Article' || out['@type'] === 'BlogPosting') && !out.image) out.image = ogUrl;
+  return out;
+};
+const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': fixImages(jsonLd) } : null;
 ---
 <!doctype html>
-<html lang="nl">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -54,7 +68,9 @@ const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': jsonLd 
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:locale" content={ogLocale} />
+    {alternates && Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
+    {alternates?.nl && <link rel="alternate" hreflang="x-default" href={alternates.nl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -69,14 +85,14 @@ const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': jsonLd 
     <Tracking position="head" />
   </head>
   <body>
-    <a class="skip" href="#inhoud">Naar de inhoud</a>
-    <Header />
+    <a class="skip" href="#inhoud">{{ nl: 'Naar de inhoud', en: 'Skip to content', de: 'Zum Inhalt', fr: 'Aller au contenu' }[lang]}</a>
+    <Header lang={lang} />
     <main id="inhoud">
       <slot />
     </main>
-    <Footer />
-    <BookingDialog />
+    <Footer lang={lang} />
+    <BookingDialog lang={lang} />
     {vacature.active && <Vacature />}
-    <Tracking position="body" />
+    <Tracking position="body" lang={lang} />
   </body>
 </html>

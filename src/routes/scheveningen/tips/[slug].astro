@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Story from '../../../views/Story.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('verhalen', (e) => e.data.site === 'scheveningen')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, others: all.filter((x) => x.id !== entry.id) } }));
+}
+---
+<Story {...Astro.props} />

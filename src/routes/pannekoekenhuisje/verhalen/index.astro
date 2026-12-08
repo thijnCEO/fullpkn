@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 const MAIN = 'https://hetpannekoekenhuisje.nl';
-const verhalen = (await getCollection('verhalen')).sort((a, b) => a.data.order - b.data.order);
+const verhalen = (await getCollection('verhalen', (e) => e.data.site === 'main')).sort((a, b) => a.data.order - b.data.order);
 const [lead, ...rest] = verhalen;
 const jsonLd = [
   {
@@ -20,12 +20,12 @@ const jsonLd = [
   },
 ];
 ---
-<Base title="Verhalen over pannenkoeken | ’t Pannekoekenhuisje" description="Over het beslag, de geschiedenis van de pannenkoek en het verschil met de Amerikaanse pancake. Verhalen van ’t Pannekoekenhuisje in Scheveningen en Noordwijk." image={lead.data.image} imageAlt={lead.data.imageAlt} jsonLd={jsonLd}>
+<Base title="Verhalen over pannenkoeken | ’t Pannekoekenhuisje" description="Recepten, poffertjes, de lekkerste combinaties, glutenvrij en vegan, en de geschiedenis van de pannenkoek. Verhalen van ’t Pannekoekenhuisje aan zee." image={lead.data.image} imageAlt={lead.data.imageAlt} jsonLd={jsonLd}>
   <div class="wrap page">
     <header class="head">
       <p class="eyebrow kicker">’t Pannekoekenhuisje</p>
       <h1 class="script">Verhalen</h1>
-      <p class="lede">Over het beslag, de pan en de geschiedenis van de pannenkoek.</p>
+      <p class="lede">Over het beslag, de pan, het beleg en de geschiedenis van de pannenkoek.</p>
     </header>
 
     <a class="lead" href={`/verhalen/${lead.id}/`}>

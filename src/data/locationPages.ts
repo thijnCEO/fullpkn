@@ -16,7 +16,7 @@ export interface LocationPage {
   h1: string;
   hero: Photo;
   intro: string[];
-  highlights: { title: string; text: string }[];
+  highlights: { title: string; text: string; href?: string }[];
   photos: Photo[];
   faq: { q: string; a: string }[];
 }
@@ -38,12 +38,12 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
       'Binnen zit je met uitzicht op zee, buiten op ons terras aan de boulevard. Het hele jaar, indien nodig overdekt en verwarmd.',
     ],
     highlights: [
-      { title: 'Ontbijt', text: 'Tot 12:00 uur. Van een Engels ontbijt tot “The Hangover” pannenkoek.' },
-      { title: 'Lunch en diner', text: 'Vanaf 12:00 uur. Pannenkoeken, poffertjes, broodjes en hoofdgerechten.' },
-      { title: 'Kinderen', text: 'Kindermenu, elke pannenkoek in kinderformaat en een speelhoek.' },
-      { title: 'Theater en bioscoop', text: 'Eerst eten, dan naar het theater of de film. Vraag naar ons theatermenu.' },
-      { title: 'Toegankelijk', text: 'Volledig rolstoeltoegankelijk, zonder drempels.' },
-      { title: 'Feesten en groepen', text: 'Kinderfeestjes, verjaardagen en uitjes. Neem contact op voor de mogelijkheden.' },
+      { title: 'Ontbijt', text: 'Tot 12:00 uur. Van een Engels ontbijt tot “The Hangover” pannenkoek.', href: '/ontbijt/' },
+      { title: 'Lunch en diner', text: 'Vanaf 12:00 uur. Pannenkoeken, poffertjes, broodjes en hoofdgerechten.', href: '/menu/' },
+      { title: 'Kinderen', text: 'Kindermenu, elke pannenkoek in kinderformaat en een speelhoek.', href: '/kinderen/' },
+      { title: 'Theater en bioscoop', text: 'Eerst eten, dan naar het Circustheater of de film. Wij zorgen dat je op tijd bent.', href: '/theater-en-bioscoop/' },
+      { title: 'Terras aan zee', text: 'Het hele jaar open, overdekt en verwarmd als het nodig is. Honden welkom.', href: '/terras/' },
+      { title: 'Feesten en groepen', text: 'Kinderfeestjes, verjaardagen en uitjes. Arrangementen vanaf 15 personen.', href: '/groepen/' },
     ],
     photos: [
       { src: aardbeien, alt: 'Pannenkoek met verse aardbeien en poedersuiker' },
@@ -57,7 +57,7 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
       { q: 'Moet ik reserveren?', a: 'Niet altijd, maar wel slim in het weekend, in de vakanties en op mooie dagen. Reserveer online of bel 070 354 78 74.' },
       common.dieet,
       common.hond,
-      { q: 'Is het restaurant rolstoeltoegankelijk?', a: 'Ja, volledig. Er zijn geen drempels.' },
+      { q: 'Is het restaurant rolstoeltoegankelijk?', a: 'Ja. Ruime doorgangen, geen trappen of opstapjes en genoeg ruimte tussen de tafels. Het toilet is bereikbaar met een rolstoel, maar is geen aangepast invalidentoilet.' },
     ],
   },
   noordwijk: {
@@ -70,12 +70,12 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
       'Ons terras kijkt uit op de duinen en is het hele jaar open, indien nodig overdekt en verwarmd. Parkeren kan voor de deur en in de parkeergarage.',
     ],
     highlights: [
-      { title: 'Ontbijt', text: 'Tot 12:00 uur. Van roerei met toast tot “The Hangover” pannenkoek.' },
-      { title: 'Lunch en diner', text: 'Vanaf 12:00 uur. Pannenkoeken, poffertjes, broodjes en hoofdgerechten.' },
-      { title: 'Kinderen', text: 'Kinderhoek, kleurplaten en een cadeautje bij elk kindermenu.' },
-      { title: 'Terras', text: 'Met zicht op de duinen. Overdekt en verwarmd als het nodig is.' },
+      { title: 'Ontbijt', text: 'Tot 12:00 uur. Van roerei met toast tot “The Hangover” pannenkoek.', href: '/ontbijt/' },
+      { title: 'Lunch en diner', text: 'Vanaf 12:00 uur. Pannenkoeken, poffertjes, broodjes en hoofdgerechten.', href: '/menu/' },
+      { title: 'Kinderen', text: 'Kinderhoek, kleurplaten en een cadeautje bij elk kindermenu.', href: '/kinderen/' },
+      { title: 'Terras', text: 'Met zicht op de duinen. Overdekt en verwarmd als het nodig is. Honden welkom.', href: '/terras/' },
       { title: 'Parkeren', text: 'Voor de deur en in de parkeergarage.' },
-      { title: 'Feesten en groepen', text: 'Kinderfeestjes, verjaardagen en uitjes. Neem contact op voor de mogelijkheden.' },
+      { title: 'Feesten en groepen', text: 'Kinderfeestjes, verjaardagen en uitjes. Arrangementen vanaf 15 personen.', href: '/groepen/' },
     ],
     photos: [
       { src: bestek, alt: 'Bestek in een kraftpapieren zakje met het logo van ’t Pannekoekenhuisje op een houten tafel' },

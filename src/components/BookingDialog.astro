@@ -4,14 +4,17 @@
 // The Vrodex widget (≈3 MB, websocket, Sentry) loads only after a click.
 import sites from '../config/sites.json';
 import { locations } from '../data/locations';
+import { t, type Lang } from '../i18n';
+const { lang = 'nl' } = Astro.props as { lang?: Lang };
+const tr = t[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const locs = sites[siteKey].locations.map((k) => locations[k as keyof typeof locations]);
 const tokens = Object.fromEntries(locs.map((l) => [l.key, l.vrodexToken]));
 const phones = Object.fromEntries(locs.map((l) => [l.key, l.phone.e164]));
 ---
 <dialog id="reserveer" class="booking" aria-labelledby="reserveer-titel">
-  <form method="dialog" class="close-row"><button class="close" aria-label="Sluiten">Sluiten ✕</button></form>
-  <h2 id="reserveer-titel" class="script">Waar wil je eten?</h2>
+  <form method="dialog" class="close-row"><button class="close" aria-label={tr.close}>{tr.close} ✕</button></form>
+  <h2 id="reserveer-titel" class="script">{tr.where}</h2>
   <div class="choices">
     {locs.map((l) => (
       <button type="button" class="choice" data-book={l.key}>
@@ -39,7 +42,9 @@ const phones = Object.fromEntries(locs.map((l) => [l.key, l.phone.e164]));
     s.id = 'vrodex-booking-script';
     s.src = 'https://bookingwidget.vrodex.app/js/index.js';
     s.dataset.token = tokens[key];
-    s.dataset.language = 'nl';
+    // Vrodex: nl/en/de confirmed in use by other restaurants; French falls back to English.
+    const pl = document.documentElement.lang;
+    s.dataset.language = pl === 'de' || pl === 'en' ? pl : pl === 'fr' ? 'en' : 'nl';
     s.async = true;
     document.body.appendChild(s);
     current = key;

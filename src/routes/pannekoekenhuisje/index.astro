@@ -17,9 +17,10 @@ import bestek from '../../assets/photos/bestek-zakje.jpg';
 import gingham from '../../assets/photos/interieur-gingham-breed.jpg';
 import stoelen from '../../assets/photos/gingham-stoelen.jpg';
 import { vacature } from '../../data/vacature';
+import { landings } from '../../data/landingPages';
 
 const MAIN = 'https://hetpannekoekenhuisje.nl';
-const verhalen = (await getCollection('verhalen')).sort((a, b) => a.data.order - b.data.order);
+const verhalen = (await getCollection('verhalen', (e) => e.data.site === 'main')).sort((a, b) => a.data.order - b.data.order);
 const sch = locations.scheveningen;
 const nw = locations.noordwijk;
 
@@ -55,7 +56,7 @@ const faq = [
   { q: 'Zijn de restaurants rolstoeltoegankelijk?', a: 'Ja. Scheveningen is volledig rolstoeltoegankelijk, zonder drempels. In Noordwijk is het restaurant rolstoelvriendelijk en is het toilet met een rolstoel bereikbaar. Dat toilet is geen aangepast invalidentoilet.' },
 ];
 
-const title = 'Pannenkoeken eten in Scheveningen & Noordwijk | Pannekoekenhuisje';
+const title = 'Pannenkoeken in Scheveningen & Noordwijk | Pannekoekenhuisje';
 const description = 'Ambachtelijke pannenkoeken aan de boulevard van Scheveningen en Noordwijk aan Zee. Elke dag open voor ontbijt, lunch en diner. Kies je restaurant en reserveer.';
 
 const jsonLd = [
@@ -71,7 +72,7 @@ const jsonLd = [
 ---
 <Base title={title} description={description} image={aardbeien} jsonLd={jsonLd}>
   <section class="hero">
-    <Picture class="hero-bg" src={aardbeien} alt="" widths={[480, 828, 1200, 1800]} quality={62} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
+    <Picture class="hero-bg" src={aardbeien} alt="" widths={[480, 720, 960, 1280, 1800]} quality={50} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
     <div class="wrap hero-inner">
       <p class="eyebrow">Elke dag open · 10:00 – 20:00</p>
       <h1><span class="h1-pre">Pannenkoeken eten in</span> <span class="h1-place script">Scheveningen <span class="amp">&amp;</span> <span class="nw">Noordwijk</span></span></h1>
@@ -100,6 +101,10 @@ const jsonLd = [
               <li><Image src={telefoon} alt="" width={36} /><a href={`tel:${v.l.phone.e164}`}>{v.l.phone.display}</a></li>
               <li><Image src={post} alt="" width={36} /><a href={`mailto:${v.l.email}`}>Mail ons</a></li>
               <li><Image src={klokje} alt="" width={36} /><OpenStatus location={v.l} /></li>
+            </ul>
+            <ul class="loc-links" aria-label={`Meer over ${v.l.shortName}`}>
+              <li><a href={`${v.l.url}/menu/`}>Menukaart</a></li>
+              {landings[v.l.key as 'scheveningen' | 'noordwijk'].filter((x) => x.lang === 'nl').map((x) => <li><a href={`${v.l.url}/${x.slug}/`}>{x.nav}</a></li>)}
             </ul>
             <div class="actions">
               <a class="btn" href={`${v.l.url}/contact/`} data-reserveer={v.l.key}>Reserveer in {v.l.shortName}</a>
@@ -221,6 +226,9 @@ const jsonLd = [
   .locs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); }
   .loc { display: flex; flex-direction: column; background: var(--perzik); border: 1px solid #eadbd1; scroll-margin-top: 90px; }
   .loc :global(img.loc-photo) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .loc-links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 22px; padding: 0; }
+  .loc-links a { display: inline-block; padding: 6px 12px; border: 1px solid #e2cfc3; border-radius: 3px; background: var(--wit); color: var(--rood); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+  .loc-links a:hover { border-color: var(--rood); }
   .loc-body { display: flex; flex-direction: column; flex: 1; padding: clamp(22px, 3.5vw, 40px); }
   .loc h3 { font-size: var(--step-3); color: var(--rood); margin-bottom: 12px; }
   .contact { list-style: none; margin: 8px 0 26px; padding: 0; display: grid; gap: 10px; }

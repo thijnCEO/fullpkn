@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-08 (later): SEO, languages, blog
+
+### Done
+- **Landing pages** on the location sites (`src/data/landingPages.ts`, view `src/views/LocationLanding.astro`):
+  - Scheveningen: `/ontbijt/`, `/kinderen/`, `/groepen/`, `/terras/`, `/theater-en-bioscoop/`.
+  - Noordwijk: `/ontbijt/`, `/kinderen/`, `/groepen/`, `/terras/`.
+  - Facts come from the old WordPress pages (arrangements from 15 persons, play corner, dogs allowed, theatre/cinema nearby). Menu items are pulled from `menu.json`. The menu itself is not changed.
+  - Each page has a compact hero, breadcrumbs, FAQ (FAQPage schema), CTA and related links.
+- **Language versions** `/en/`, `/de/`, `/fr/` on both location sites, with hreflang nl/en/de/fr + x-default and og:locale.
+- **Language auto-detect** (`server.mjs`, only on `/`):
+  - Cookie `pkh_lang` wins. Then the first supported language in Accept-Language. NL stays on `/`. EN/DE/FR get a 302 to their page. Other languages go to `/en/`. No header = Dutch.
+  - Bots, Lighthouse and link previews are never redirected. Sends `Vary: Accept-Language, Cookie`.
+- **Flag switcher** in the header (dropdown on desktop, list in the mobile menu). Sets the cookie.
+- **i18n** (`src/i18n.ts`): header, footer, open status, consent banner, booking dialog. Vrodex widget gets nl/en/de (fr falls back to en).
+- **Shared hero component** `src/components/Hero.astro` (homes and landing pages).
+- **Internal links**: homepage highlights link to the landing pages, main-site location cards have link chips, "Tip:" links under the menu button.
+- **Blog rewrite** (main site `/verhalen/`):
+  - Same 3 URLs, content rewritten and expanded. The recipe has Recipe schema (ingredients, steps, times). FAQ blocks with FAQPage schema.
+  - 5 new posts: poffertjes, beleg-combinaties, glutenvrij en vegan (main); "Dagje Scheveningen met kinderen" (`/tips/` on Scheveningen); "Dagje Noordwijk aan Zee" (`/tips/` on Noordwijk).
+  - Shared view `src/views/Story.astro`. Content schema gained `site`, `faq`, `recipe`.
+- **Schema fixes**: JSON-LD images are absolute URLs, Article gets the OG image, location articles point `about` to `#restaurant`.
+- **Redirects**: old WP SEO pages now go to the matching new landing page in place of `/` or `/menu/`.
+- **Fix**: wheelchair FAQ. The toilet is reachable with a wheelchair, but it is not an adapted toilet.
+- **Speed**: hero gets a 720w variant and quality 50.
+  - Lighthouse mobile: main 97, Scheveningen 97, Noordwijk 96, landing 98. Accessibility, Best Practices, SEO 100. LCP 2.4–2.7 s.
+- Crawl: every page has 1 h1, canonical, title ≤60, description ≤160. 0 broken internal links.
+- Previews republished (main v8, Scheveningen v5, Noordwijk v5). Auto-detect does not work in the static previews; the flags do.
+
+### Owner to confirm
+- Theatermenu: described as the Harry Potter Magic Menu. Still current?
+- Arrangements (from 15 persons, price on request): still current?
+- Vrodex: does the widget support French?
+
+### Notes
+- The CDN in front of Hostinger must respect `Vary: Accept-Language`, or visitors get the wrong language from cache.
+- The tips posts name nearby attractions without prices or times, so they do not go out of date.
+
 ## 2026-12-08
 
 ### Done

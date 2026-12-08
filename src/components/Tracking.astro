@@ -10,8 +10,10 @@
 // 4. Menu conversion only on links to the menu page, not on every URL containing "menu"
 //    (that also matched /theatermenu-.../ and kindermenu links).
 import sites from '../config/sites.json';
-interface Props { position: 'head' | 'body' }
-const { position } = Astro.props;
+import { t as i18n, type Lang } from '../i18n';
+interface Props { position: 'head' | 'body'; lang?: Lang }
+const { position, lang = 'nl' } = Astro.props;
+const tr = i18n[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const t = (sites[siteKey] as any).tracking as null | {
   gtm: string; legacyGtm?: string; adsId: string; labels: Record<string, string>; spendPerGuest: number;
@@ -87,10 +89,10 @@ const containers = t ? [t.gtm, t.legacyGtm].filter(Boolean) : [];
     </script>
 
     <div class="consent" role="dialog" aria-labelledby="consent-title" aria-live="polite" hidden data-consent>
-      <p id="consent-title"><strong>Cookies.</strong> We meten bezoek en advertenties met Google Analytics en Google Ads, alleen als je dat goed vindt. Lees het <a href="https://hetpannekoekenhuisje.nl/cookies/">cookiebeleid</a>.</p>
+      <p id="consent-title" set:html={tr.consent} />
       <div class="consent-actions">
-        <button type="button" class="btn" data-consent-choice="1">Accepteren</button>
-        <button type="button" class="btn btn--line" data-consent-choice="0">Alleen noodzakelijk</button>
+        <button type="button" class="btn" data-consent-choice="1">{tr.accept}</button>
+        <button type="button" class="btn btn--line" data-consent-choice="0">{tr.reject}</button>
       </div>
     </div>
     <script is:inline>

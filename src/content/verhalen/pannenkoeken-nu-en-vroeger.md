@@ -6,7 +6,7 @@ kicker: Geschiedenis
 image: ../../assets/photos/terras-gingham.jpg
 imageAlt: Terras met rieten stoelen, rood-wit geruite kussens en houten tafels
 published: 2025-02-18
-updated: 2026-11-24
+updated: 2026-12-08
 order: 2
 ---
 
@@ -24,10 +24,12 @@ Vroeger bestond een pannenkoek uit een paar ingrediënten. Tarwemeel, water of m
 
 Tegenwoordig eten we pannenkoeken in alle denkbare combinaties. Zoet met stroop en fruit, hartig met vlees, kaas en groenten, en specials zoals de Chef's Pancake, die steeds anders is. Op onze menukaart staan de klassiekers naast nieuwe combinaties.
 
+Trends gaan ook aan de pannenkoek niet voorbij. Toen de chocoladereep met pistache uit Dubai in 2024 viraal ging, kwam de Dubai-pannenkoek: met Nutella, pistachecrème, pistachenoten, vanille-ijs en slagroom. Meer van zulke combinaties staan in [de lekkerste pannenkoekcombinaties](/verhalen/pannenkoek-beleg-combinaties/).
+
 ## Invloeden van buiten
 
 De pannenkoek heeft zich ook aangepast aan smaken van elders. Van de dikke Japanse soufflé-pancake tot de dunne Franse crêpe: elk land heeft een eigen versie. Het verschil met de Amerikaanse pancake staat in [dit verhaal](/verhalen/nederlandse-pannenkoeken-en-amerikaanse-pancakes/).
 
 ## Wat hetzelfde bleef
 
-Van de eenvoudige pannenkoek van vroeger tot de uitgebreide versie van nu: het blijft een gerecht voor iedereen. Proef het zelf in [Scheveningen](https://hetpannekoekenhuisjescheveningen.nl/) of [Noordwijk](https://hetpannekoekenhuisjenoordwijk.nl/).
+Van de eenvoudige pannenkoek van vroeger tot de uitgebreide versie van nu: het blijft een gerecht voor iedereen. Proef het zelf in [Scheveningen](https://hetpannekoekenhuisjescheveningen.nl/) of [Noordwijk](https://hetpannekoekenhuisjenoordwijk.nl/). Met een grote groep? Bekijk de arrangementen in [Scheveningen](https://hetpannekoekenhuisjescheveningen.nl/groepen/) en [Noordwijk](https://hetpannekoekenhuisjenoordwijk.nl/groepen/).

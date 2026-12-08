@@ -1,4 +1,5 @@
 ---
+import { t, type Lang } from '../i18n';
 import { Image } from 'astro:assets';
 import OpenStatus from './OpenStatus.astro';
 import { allLocations } from '../data/locations';
@@ -12,14 +13,16 @@ const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const hasTracking = Boolean((sites[siteKey] as any).tracking);
 const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisje.nl';
 const year = new Date().getFullYear();
+const { lang = 'nl' } = Astro.props as { lang?: Lang };
+const tr = t[lang];
 ---
 <footer class="site-footer">
   <Image class="bon" src={bonAppetit} alt="Bon appétit" width={150} />
   <div class="gingham-band" aria-hidden="true"></div>
   <div class="wrap grid">
     <section aria-labelledby="f-over">
-      <h2 id="f-over" class="nav-text">Over ons</h2>
-      <p>’t Pannekoekenhuisje is sinds jaar en dag een begrip in Scheveningen en Noordwijk. Het hele jaar is het heerlijk vertoeven op ons terras (indien nodig overdekt en verwarmd) met uitzicht op de boulevard. Iedereen is bij ’t Pannekoekenhuisje meer dan welkom, voor ontbijt, lunch en diner.</p>
+      <h2 id="f-over" class="nav-text">{tr.about}</h2>
+      <p>{tr.aboutText}</p>
     </section>
     {allLocations.map((l) => (
       <section aria-labelledby={`f-${l.key}`}>
@@ -29,7 +32,7 @@ const year = new Date().getFullYear();
           <a href={`tel:${l.phone.e164}`}>{l.phone.display}</a><br />
           <a href={`mailto:${l.email}`}>{l.email}</a>
         </address>
-        <OpenStatus location={l} />
+        <OpenStatus location={l} lang={lang} />
         <ul class="social" aria-label={`Social media ${l.shortName}`}>
           {l.social.instagram && <li><a href={l.social.instagram} rel="noopener" aria-label={`Instagram ${l.shortName}`}><Image src={ig} alt="" width={64} /></a></li>}
           {l.social.facebook && <li><a href={l.social.facebook} rel="noopener" aria-label={`Facebook ${l.shortName}`}><Image src={fb} alt="" width={64} /></a></li>}

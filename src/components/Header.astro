@@ -7,6 +7,9 @@ import sites from '../config/sites.json';
 import ig from '../assets/brand/Instagram-drawn.webp';
 import fb from '../assets/brand/Facebook-drawn.webp';
 import ta from '../assets/brand/TripAdvisor-drawn.webp';
+import { t, LANGS, langPath, langName, type Lang } from '../i18n';
+const { lang = 'nl' } = Astro.props as { lang?: Lang };
+const tr = t[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisje.nl';
 const path = Astro.url.pathname;
@@ -17,19 +20,20 @@ const links = [
   ...(isMain
     ? allLocations.map((l) => ({ href: `${l.url}/`, label: l.shortName, current: false }))
     : [
-        { href: '/menu/', label: 'Menukaart', current: path.startsWith('/menu/') },
-        { href: '/contact/', label: 'Contact', current: path.startsWith('/contact/') },
-        ...other.map((l) => ({ href: `${l.url}/`, label: l.shortName, current: false })),
+        { href: '/menu/', label: tr.menu, current: path.startsWith('/menu/') },
+        { href: '/contact/', label: tr.contact, current: path.startsWith('/contact/') },
+        ...other.map((l) => ({ href: `${l.url}${langPath(lang)}`, label: l.shortName, current: false })),
       ]),
-  { href: `${MAIN}/verhalen/`, label: 'Blog', current: path.startsWith('/verhalen/') },
-  ...(vacature.active ? [{ href: `${MAIN}/werken-bij/`, label: 'Werken bij', current: path.startsWith('/werken-bij/') }] : []),
+  // Blog and jobs are Dutch only.
+  ...(lang === 'nl' ? [{ href: `${MAIN}/verhalen/`, label: 'Blog', current: path.startsWith('/verhalen/') }] : []),
+  ...(vacature.active && lang === 'nl' ? [{ href: `${MAIN}/werken-bij/`, label: 'Werken bij', current: path.startsWith('/werken-bij/') }] : []),
 ];
 const social = here ? here.social : { instagram: 'https://www.instagram.com/pannekoekenhuisje/', facebook: 'https://www.facebook.com/pannekoekenhuisjescheveningen/', tripadvisor: allLocations[0].social.tripadvisor };
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a href="/" class="home" aria-label="’t Pannekoekenhuisje, naar de homepage"><Wordmark /></a>
-    <nav aria-label="Hoofdmenu" class="nav nav-text">
+    <a href={langPath(lang)} class="home" aria-label={tr.home}><Wordmark /></a>
+    <nav aria-label={tr.nav} class="nav nav-text">
       <ul>
         {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
@@ -39,15 +43,28 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
       <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={64} /></a></li>
       <li><a href={social.tripadvisor} rel="noopener" aria-label="Tripadvisor"><Image src={ta} alt="" width={64} /></a></li>
     </ul>
-    <a class="btn btn--white book" href={isMain ? '/#vestigingen' : '/contact/'} data-reserveer>Reserveren</a>
+    {!isMain && (
+      <details class="lang" data-lang-switch>
+        <summary aria-label={`${tr.language}: ${langName[lang]}`}><img src={`/flags/${lang}.svg`} alt="" width="24" height="16" /><span class="lang-code">{lang.toUpperCase()}</span></summary>
+        <ul>
+          {LANGS.map((x) => <li><a href={langPath(x)} hreflang={x} lang={x} data-set-lang={x} aria-current={x === lang ? 'true' : undefined}><img src={`/flags/${x}.svg`} alt="" width="24" height="16" loading="lazy" />{langName[x]}</a></li>)}
+        </ul>
+      </details>
+    )}
+    <a class="btn btn--white book" href={isMain ? '/#vestigingen' : '/contact/'} data-reserveer>{tr.book}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu-m" data-menu-toggle>
       <span class="burger-lines" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
     </button>
   </div>
-  <nav id="menu-m" class="menu-m" aria-label="Hoofdmenu" hidden>
+  <nav id="menu-m" class="menu-m" aria-label={tr.nav} hidden>
     <ul class="wrap">
       {links.map((l) => <li><a class="script" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
+    {!isMain && (
+      <ul class="wrap lang-m" aria-label={tr.language}>
+        {LANGS.map((x) => <li><a href={langPath(x)} hreflang={x} lang={x} data-set-lang={x} aria-current={x === lang ? 'true' : undefined}><img src={`/flags/${x}.svg`} alt="" width="27" height="18" loading="lazy" />{langName[x]}</a></li>)}
+      </ul>
+    )}
     <ul class="wrap social social--m" aria-label="Social media">
       <li><a href={social.instagram} rel="noopener" aria-label="Instagram"><Image src={ig} alt="" width={64} /></a></li>
       <li><a href={social.facebook} rel="noopener" aria-label="Facebook"><Image src={fb} alt="" width={64} /></a></li>
@@ -68,6 +85,13 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
   btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   menu?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  // Remember an explicit language choice for a year; server.mjs then skips the auto-redirect on "/".
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-set-lang]');
+    if (a) document.cookie = `pkh_lang=${a.dataset.setLang}; path=/; max-age=31536000; SameSite=Lax`;
+    const open = document.querySelector<HTMLDetailsElement>('[data-lang-switch][open]');
+    if (open && !open.contains(e.target as Node)) open.open = false;
+  });
   matchMedia('(min-width: 1001px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 </script>
 
@@ -81,6 +105,17 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
   .nav a:hover, .nav a[aria-current='page'] { border-bottom-color: var(--wit); }
   .social { display: flex; align-items: center; gap: 14px; list-style: none; margin: 0; padding: 0; }
   .social img { height: 26px; width: auto; }
+  .lang { position: relative; }
+  .lang summary { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 4px; cursor: pointer; list-style: none; font-family: var(--f-sans); font-weight: 600; font-size: 0.9rem; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary::after { content: ''; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  .lang img, .lang-m img { display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); }
+  .lang ul { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; margin: 0; padding: 6px; list-style: none; background: var(--wit); border-radius: 3px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.22); }
+  .site-header .lang ul a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: var(--tekst); font-family: var(--f-sans); font-weight: 600; font-size: 0.95rem; border-radius: 2px; }
+  .site-header .lang ul a:hover, .site-header .lang ul a[aria-current] { background: var(--perzik); color: var(--rood); }
+  .lang-m { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin: 18px 0 0; }
+  .lang-m a { display: flex; align-items: center; gap: 8px; font-family: var(--f-sans); font-weight: 600; padding-block: 6px; }
+  .lang-m a[aria-current] { text-decoration: underline; text-underline-offset: 0.2em; }
   .book { min-height: 40px; padding: 8px 16px; font-size: 0.95rem; }
 
   .burger { display: none; width: 44px; height: 44px; margin-right: -8px; border: 0; background: none; color: var(--wit); cursor: pointer; place-items: center; }
@@ -100,7 +135,7 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
   .social--m { margin-top: 16px; gap: 22px; padding-inline: var(--gutter); }
 
   @media (max-width: 1000px) {
-    .nav, .bar > .social { display: none; }
+    .nav, .bar > .social, .bar > .lang { display: none; }
     .burger { display: grid; }
   }
   @media (min-width: 1001px) { .menu-m { display: none; } }
