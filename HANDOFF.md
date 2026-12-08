@@ -28,7 +28,7 @@ Repo: `thijnCEO/fullpkn`, branch `main`. Read `README.md`, `CHANGELOG.md` and th
   - main: https://claude.ai/artifact/9N61KyBDsX6uYocGMthgm3
   - Scheveningen: https://claude.ai/artifact/H6EcPHRj8R9QhCmhBriLRG
   - Noordwijk: https://claude.ai/artifact/8x4vfBqmMfTM7p5A6usuzJ
-  - The previews include the buffet removal (republished 2026-12-07).
+  - The previews include the new hero (republished 2026-12-08).
 - Keep `CHANGELOG.md` up to date with every change.
 
 **Open items**

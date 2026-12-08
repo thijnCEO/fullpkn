@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-08
+
+### Done
+- Hero redesign on all 3 homepages (more focus on the h1 and the call to action):
+  - The big logo in the hero is gone. The logo is already in the header.
+  - Taller hero (86svh, max 820px). Text is left-aligned at the bottom.
+  - h1 in 2 parts: "PANNENKOEKEN ETEN IN" in sans caps, then the place name very large in the script font.
+  - Location sites: live open status above the h1, larger "Reserveer een tafel" (white) and "Bekijk de menukaart" (outline) buttons, phone link and address under the buttons.
+  - Main site: "Elke dag open · 10:00 – 20:00", new line "Twee restaurants aan de boulevard. Kies je strand.", 2 large location buttons.
+  - Scheveningen hero zoom removed (only needed because of the logo).
+  - Mobile: full-width stacked buttons.
+- Photo overview made (8 photos in use, 5 unused in `src/assets/photos`).
+  - Notes: `terras-gingham.jpg` and `gingham-stoelen.jpg` show almost the same scene. The vacancy pop-up shows the Scheveningen facade on the Noordwijk site too.
+- Previews republished (main v7, Scheveningen v4, Noordwijk v4).
+
 ## 2026-12-07 (later)
 
 ### Done

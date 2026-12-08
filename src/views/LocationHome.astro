@@ -24,13 +24,14 @@ const jsonLd = [
   <section class={`hero hero--${k}`}>
     <Picture class="hero-bg" src={c.hero.src} alt="" widths={[480, 828, 1200, 1800]} quality={62} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
     <div class="wrap hero-inner">
-      <img class="logo" src="/brand/logo-wit.svg" width="362" height="59" alt="’t Pannekoekenhuisje" />
-      <h1>{c.h1}</h1>
+      <div class="hero-status"><OpenStatus location={l} /></div>
+      <h1><span class="h1-pre">{c.h1.slice(0, c.h1.lastIndexOf(' in ') + 3)}</span> <span class="h1-place script">{l.shortName}</span></h1>
       <p class="tagline">{l.tagline}</p>
       <div class="hero-actions">
-        <a class="btn btn--white" href="/contact/" data-reserveer={k}>Reserveer een tafel</a>
-        <a class="btn btn--ghost" href="/menu/">Bekijk de menukaart</a>
+        <a class="btn btn--white btn--hero" href="/contact/" data-reserveer={k}>Reserveer een tafel <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--hero" href="/menu/">Bekijk de menukaart</a>
       </div>
+      <p class="hero-meta"><a href={`tel:${l.phone.e164}`}>Bel {l.phone.display}</a><span aria-hidden="true"> · </span>{l.street}</p>
     </div>
   </section>
   <div class="gingham-band" aria-hidden="true"></div>
@@ -94,16 +95,28 @@ const jsonLd = [
   .section-title { font-size: var(--step-3); color: var(--rood); text-align: center; margin-bottom: clamp(24px, 4vw, 44px); }
   .center { text-align: center; margin-top: 32px; }
 
-  .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--wit); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--wit); display: flex; align-items: flex-end; min-height: min(86svh, 820px); }
   .hero :global(img.hero-bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  /* Scheveningen: zoom in from the bottom so the neon sign does not sit behind the logo. */
-  .hero--scheveningen :global(img.hero-bg) { transform: scale(1.32); transform-origin: 50% 100%; }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0.62)); }
-  .hero-inner { text-align: center; padding-block: clamp(80px, 13vw, 168px) clamp(64px, 10vw, 120px); }
-  .hero .logo { display: block; width: min(88%, 620px); height: auto; margin: 0 auto 22px; filter: drop-shadow(0 2px 14px rgb(0 0 0 / 0.4)); }
-  .hero h1 { color: var(--wit); font-family: var(--f-sans); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--step-1); line-height: 1.3; max-width: 30ch; margin-inline: auto; text-shadow: 0 1px 10px rgb(0 0 0 / 0.4); }
-  .tagline { margin: 10px auto 30px; color: var(--wit); max-width: 36ch; font-size: var(--step-1); line-height: 1.45; }
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.45) 55%, rgb(0 0 0 / 0.2)), linear-gradient(to right, rgb(0 0 0 / 0.45), transparent 70%); }
+  .hero-inner { width: 100%; padding-block: clamp(120px, 16vw, 200px) clamp(44px, 7vw, 88px); text-shadow: 0 2px 16px rgb(0 0 0 / 0.35); }
+  .hero-status { display: inline-block; margin-bottom: 18px; padding: 7px 14px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 3px; background: rgb(0 0 0 / 0.25); text-shadow: none; }
+  .hero-status :global(.status) { font-family: var(--f-slab); font-weight: 500; font-size: 0.95rem; letter-spacing: 0.02em; }
+  .hero h1 { color: var(--wit); margin: 0; line-height: 0.95; }
+  .h1-pre { display: block; font-family: var(--f-sans); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--step-1); margin-bottom: 6px; }
+  .h1-place { display: block; font-size: clamp(4.6rem, 2.6rem + 8vw, 8.5rem); line-height: 1; }
+  .tagline { margin: 18px 0 30px; color: var(--wit); max-width: 40ch; font-size: var(--step-1); line-height: 1.45; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; text-shadow: none; }
+  .btn--hero { font-size: 1.15rem; padding: 18px 32px; min-height: 60px; gap: 10px; }
+  .btn--white.btn--hero { box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+  .hero-meta { margin: 22px 0 0; font-size: var(--step-0); opacity: 0.92; }
+  .hero-meta a { color: var(--wit); font-weight: 600; }
+  @media (max-width: 560px) {
+    .hero { min-height: 82svh; }
+    .hero-actions { flex-direction: column; }
+    .btn--hero { width: 100%; }
+    .hero-meta span[aria-hidden] { display: none; }
+    .hero-meta a { display: block; margin-bottom: 4px; }
+  }
   .btn--ghost { background: transparent; color: var(--wit); border-color: var(--wit); }
   .btn--ghost:hover { background: var(--wit); color: var(--rood); border-color: var(--wit); }
 

@@ -73,11 +73,11 @@ const jsonLd = [
   <section class="hero">
     <Picture class="hero-bg" src={aardbeien} alt="" widths={[480, 828, 1200, 1800]} quality={62} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
     <div class="wrap hero-inner">
-      <img class="logo" src="/brand/logo-wit.svg" width="362" height="59" alt="’t Pannekoekenhuisje" />
-      <h1>Pannenkoeken eten in Scheveningen &amp; Noordwijk</h1>
-      <p class="eyebrow">Elke dag open</p>
+      <p class="eyebrow">Elke dag open · 10:00 – 20:00</p>
+      <h1><span class="h1-pre">Pannenkoeken eten in</span> <span class="h1-place script">Scheveningen <span class="amp">&amp;</span> <span class="nw">Noordwijk</span></span></h1>
+      <p class="tagline">Twee restaurants aan de boulevard. Kies je strand.</p>
       <div class="hero-actions">
-        {vestigingen.map((v) => <a class="btn btn--white" href={`#${v.l.key}`}>{v.l.shortName}</a>)}
+        {vestigingen.map((v) => <a class="btn btn--white btn--hero" href={`#${v.l.key}`}>{v.l.shortName} <span aria-hidden="true">→</span></a>)}
       </div>
     </div>
   </section>
@@ -197,15 +197,25 @@ const jsonLd = [
   .section-title { font-size: var(--step-3); color: var(--rood); text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
 
   /* Hero */
-  .hero { position: relative; isolation: isolate; color: var(--wit); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--wit); display: flex; align-items: flex-end; min-height: min(86svh, 820px); }
   .hero :global(img.hero-bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5)); }
-  .hero-inner { text-align: center; padding-block: clamp(80px, 13vw, 168px) clamp(64px, 10vw, 128px); }
-  .hero .logo { display: block; width: min(88%, 620px); height: auto; margin: 0 auto 22px; filter: drop-shadow(0 2px 14px rgb(0 0 0 / 0.4)); }
-  .hero h1 { color: var(--wit); font-family: var(--f-sans); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--step-1); line-height: 1.3; max-width: 30ch; margin-inline: auto; text-shadow: 0 1px 10px rgb(0 0 0 / 0.4); }
-  .hero .eyebrow { margin: 18px 0 32px; color: var(--wit); }
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .hero-actions .btn { min-width: 150px; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.35) 55%, rgb(0 0 0 / 0.12)), linear-gradient(to right, rgb(0 0 0 / 0.4), transparent 70%); }
+  .hero-inner { width: 100%; padding-block: clamp(120px, 16vw, 200px) clamp(44px, 7vw, 88px); text-shadow: 0 2px 16px rgb(0 0 0 / 0.35); }
+  .hero .eyebrow { margin: 0 0 16px; color: var(--wit); }
+  .hero h1 { color: var(--wit); margin: 0; line-height: 0.95; }
+  .h1-pre { display: block; font-family: var(--f-sans); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--step-1); margin-bottom: 6px; }
+  .h1-place { display: block; font-size: clamp(3rem, 1.6rem + 6.4vw, 7.25rem); line-height: 1.02; }
+  .amp { font-size: 0.8em; }
+  .tagline { margin: 18px 0 30px; color: var(--wit); max-width: 48ch; font-size: var(--step-1); line-height: 1.45; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; text-shadow: none; }
+  .btn--hero { font-size: 1.15rem; padding: 18px 32px; min-height: 60px; min-width: 220px; gap: 10px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+  @media (max-width: 560px) {
+    .hero { min-height: 82svh; }
+    .h1-place { font-size: 3.7rem; }
+    .h1-place .nw { display: inline-block; }
+    .hero-actions { flex-direction: column; }
+    .btn--hero { width: 100%; }
+  }
 
   /* Locations */
   .locs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); }
