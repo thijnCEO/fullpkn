@@ -1,7 +1,7 @@
 ---
 // Location hero: photo, live open status, h1 in two parts (small caps line + big script place name),
 // tagline, 2 large CTAs, phone + address. Used on the location homepages and their landing pages.
-import { getImage } from 'astro:assets';
+import HeroImage from './HeroImage.astro';
 import type { ImageMetadata } from 'astro';
 import OpenStatus from './OpenStatus.astro';
 import { SINCE } from '../data/brand';
@@ -23,34 +23,9 @@ interface Props {
 }
 const { image, location: l, pre, place, tagline, primary, secondary, call = 'Bel', size = 'full', status = true, position = '50% 50%', lang = 'nl' } = Astro.props;
 
-// Art direction. Phones show the hero portrait (about 412×700), so a 16:9 file wastes 2/3 of its pixels
-// and looks soft. Phones get a 3:5 crop from the full-resolution original; larger screens keep 16:9.
-// sharp only crops by gravity, so the x of `position` picks left/centre/right; object-position fine-tunes in CSS.
-const QUALITY = 50;
-const formats = ['avif', 'webp'] as const;
-const x = parseFloat(position) || 50;
-const gravity = x < 34 ? 'left' : x > 66 ? 'right' : 'centre';
-const mobileMax = Math.min(Math.floor(image.height * 0.6), 720);
-const mobileWidths = [...new Set([480, mobileMax].filter((w) => w <= mobileMax))];
-const deskWidths = [720, 960, 1280, 1800].filter((w) => w <= image.width);
-const srcset = async (widths: number[], format: string, crop: boolean) =>
-  (await Promise.all(widths.map(async (w) => {
-    const img = await getImage(crop
-      ? { src: image, width: w, height: Math.round(w / 0.6), fit: 'cover', position: gravity, format, quality: QUALITY }
-      : { src: image, width: w, format, quality: QUALITY });
-    return `${img.src} ${w}w`;
-  }))).join(', ');
-const mobile = await Promise.all(formats.map((f) => srcset(mobileWidths, f, true)));
-const desk = await Promise.all(formats.map((f) => srcset(deskWidths, f, false)));
-const deskJpg = await srcset(deskWidths, 'jpg', false);
-const fallback = await getImage({ src: image, width: Math.min(1280, image.width), format: 'jpg', quality: QUALITY });
 ---
 <section class={`hero hero--${size}`}>
-  <picture>
-    {formats.map((f, i) => <source media="(max-width: 560px)" type={`image/${f}`} srcset={mobile[i]} sizes="100vw" />)}
-    {formats.map((f, i) => <source type={`image/${f}`} srcset={desk[i]} sizes="100vw" />)}
-    <img class="hero-bg" src={fallback.src} srcset={deskJpg} sizes="100vw" alt="" width={image.width} height={image.height} loading="eager" fetchpriority="high" decoding="async" style={`object-position:${position}`} />
-  </picture>
+  <HeroImage image={image} position={position} />
   <div class="wrap hero-inner">
     <div class="hero-badges">
       <span class="hero-since">{{ nl: 'Sinds', en: 'Since', de: 'Seit', fr: 'Depuis' }[lang]} {SINCE}</span>

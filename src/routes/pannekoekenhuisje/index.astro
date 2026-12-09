@@ -1,5 +1,6 @@
 ---
 import { Picture, Image } from 'astro:assets';
+import HeroImage from '../../components/HeroImage.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import OpenStatus from '../../components/OpenStatus.astro';
@@ -79,7 +80,7 @@ const jsonLd = [
 ---
 <Base title={title} description={description} image={aardbeien} jsonLd={jsonLd}>
   <section class="hero">
-    <Picture class="hero-bg" src={aardbeien} alt="" widths={[480, 720, 960, 1280, 1800]} quality={50} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
+    <HeroImage image={aardbeien} position="40% 50%" />
     <div class="wrap hero-inner">
       <p class="eyebrow">Sinds {SINCE} · Elke dag open · 10:00 – 20:00</p>
       <h1><span class="h1-pre">Pannenkoeken eten in</span> <span class="h1-place script">Scheveningen <span class="amp">&amp;</span> <span class="nw">Noordwijk</span></span></h1>

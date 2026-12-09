@@ -11,6 +11,7 @@
 - **`npm run check`** works again (`scripts/check-dist.mjs` was missing): titles ≤ 60, descriptions 70–160, 1 h1, canonical, lang, alt, unique titles, no broken internal or cross-domain links.
 - **Menu in English, German and French** on both location sites: `/en/menu/`, `/de/menu/`, `/fr/menu/`. Same `menu.json` (unchanged), translations in `src/data/menuI18n.json`, keyed by the Dutch text; missing text falls back to Dutch. hreflang between the 4 menus, the flag switcher stays on the menu, the language landing pages link to their own menu, Menu schema per language.
 - **Hero on phones**: a 3:5 crop from the original photo instead of the 16:9 file. Phones showed only 1/3 of a 1280×720 image, so it was soft and heavy. Now sharper with fewer bytes. Desktop unchanged.
+- **LCP under 2.5 s on all 3 homes** (was 2.8 s on the main and Noordwijk homes): shared `src/components/HeroImage.astro` (art-directed hero) now also on the main home; phone crop max 640 wide at quality 40 (the dark overlay hides compression), desktop stays at quality 50. Lab LCP: main 2.8 → 2.2–2.3 s, Scheveningen 2.6 → 2.0 s, Noordwijk 2.8 → 2.3–2.4 s.
 - **Sitemap**: `lastmod` for blog posts and tips (from `published`/`updated`).
 - **"Den Haag"** in the Scheveningen intro and the "Waar zitten jullie?" answer (Scheveningen is part of Den Haag; people search "pannenkoeken Den Haag").
 - Redirect `/restaurant-rolstoeltoegankelijk` (Scheveningen) now goes to the homepage (wheelchair FAQ), not to `/terras/`.
