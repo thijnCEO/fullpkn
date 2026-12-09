@@ -34,7 +34,7 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
     h1: 'Pannenkoeken eten in Scheveningen',
     hero: { src: gevel, alt: 'Gevel van ’t Pannekoekenhuisje Scheveningen met het rode neonbord en de rood-wit gevlekte koe' },
     intro: [
-      'Op de boulevard van Scheveningen, direct onder het Kurhaus, bakken we elke dag ambachtelijke pannenkoeken. Zoet of hartig, klassiek of verrassend, in kinderformaat en ook glutenvrij.',
+      'Op de boulevard van Scheveningen in Den Haag, direct onder het Kurhaus, bakken we elke dag ambachtelijke pannenkoeken. Zoet of hartig, klassiek of verrassend, in kinderformaat en ook glutenvrij.',
       'Binnen zit je met uitzicht op zee, buiten op ons terras aan de boulevard. Het hele jaar, indien nodig overdekt en verwarmd.',
     ],
     highlights: [
@@ -52,7 +52,7 @@ export const locationPages: Record<'scheveningen' | 'noordwijk', LocationPage> =
       { src: gingham, alt: 'Ruime eetzaal met houten tafels en geruite kussens' },
     ],
     faq: [
-      { q: 'Waar zitten jullie?', a: 'Op Strandweg 17-17A, 2586 JK Scheveningen. Op de boulevard, direct onder het Kurhaus.' },
+      { q: 'Waar zitten jullie?', a: 'Op Strandweg 17-17A, 2586 JK Scheveningen (Den Haag). Op de boulevard, direct onder het Kurhaus.' },
       common.open,
       { q: 'Moet ik reserveren?', a: 'Niet altijd, maar wel slim in het weekend, in de vakanties en op mooie dagen. Reserveer online of bel 070 354 78 74.' },
       common.dieet,

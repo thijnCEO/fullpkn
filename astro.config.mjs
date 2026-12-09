@@ -32,6 +32,19 @@ function siteRoutes() {
   };
 }
 
+/** lastmod for blog posts in the sitemap: `updated` or `published` from the frontmatter (accurate dates only). */
+function postDates() {
+  const dir = new URL('./src/content/verhalen/', import.meta.url).pathname;
+  const dates = {};
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.md'))) {
+    const fm = readFileSync(join(dir, f), 'utf8').split('---')[1] || '';
+    const d = /^updated:\s*(\S+)/m.exec(fm)?.[1] || /^published:\s*(\S+)/m.exec(fm)?.[1];
+    if (d) dates[f.replace(/\.md$/, '')] = new Date(d).toISOString();
+  }
+  return dates;
+}
+const POST_DATES = postDates();
+
 export default defineConfig({
   site: SITES[SITE].url,
   outDir: `./dist/${SITE}`,
@@ -41,7 +54,14 @@ export default defineConfig({
   adapter: node({ mode: 'middleware' }),
   integrations: [
     siteRoutes(),
-    sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
+    sitemap({
+      filter: (page) => !/\/404\/?$/.test(page),
+      serialize(item) {
+        const slug = /\/(?:verhalen|tips)\/([^/]+)\/$/.exec(item.url)?.[1];
+        if (slug && POST_DATES[slug]) item.lastmod = POST_DATES[slug];
+        return item;
+      },
+    }),
   ],
   image: { responsiveStyles: false },
   vite: { define: { 'import.meta.env.SITE_KEY': JSON.stringify(SITE) } },

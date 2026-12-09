@@ -8,7 +8,10 @@ import ig from '../assets/brand/Instagram-drawn.webp';
 import fb from '../assets/brand/Facebook-drawn.webp';
 import ta from '../assets/brand/TripAdvisor-drawn.webp';
 import { t, LANGS, langPath, langName, type Lang } from '../i18n';
-const { lang = 'nl' } = Astro.props as { lang?: Lang };
+const { lang = 'nl', alternates } = Astro.props as { lang?: Lang; alternates?: Partial<Record<Lang, string>> };
+// Flags lead to the same page in the other language when it exists (e.g. /menu/ <-> /de/menu/), else to that language's home.
+const langHref = (x: Lang) => (alternates?.[x] ? new URL(alternates[x]!).pathname : langPath(x));
+const menuHref = lang === 'nl' ? '/menu/' : `/${lang}/menu/`;
 const tr = t[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisje.nl';
@@ -20,7 +23,7 @@ const links = [
   ...(isMain
     ? allLocations.map((l) => ({ href: `${l.url}/`, label: l.shortName, current: false }))
     : [
-        { href: '/menu/', label: tr.menu, current: path.startsWith('/menu/') },
+        { href: menuHref, label: tr.menu, current: path === menuHref },
         { href: '/contact/', label: tr.contact, current: path.startsWith('/contact/') },
         ...other.map((l) => ({ href: `${l.url}${langPath(lang)}`, label: l.shortName, current: false })),
       ]),
@@ -47,7 +50,7 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
       <details class="lang" data-lang-switch>
         <summary aria-label={`${tr.language}: ${langName[lang]}`}><img src={`/flags/${lang}.svg`} alt="" width="24" height="16" /><span class="lang-code">{lang.toUpperCase()}</span></summary>
         <ul>
-          {LANGS.map((x) => <li><a href={langPath(x)} hreflang={x} lang={x} data-set-lang={x} aria-current={x === lang ? 'true' : undefined}><img src={`/flags/${x}.svg`} alt="" width="24" height="16" loading="lazy" />{langName[x]}</a></li>)}
+          {LANGS.map((x) => <li><a href={langHref(x)} hreflang={x} lang={x} data-set-lang={x} aria-current={x === lang ? 'true' : undefined}><img src={`/flags/${x}.svg`} alt="" width="24" height="16" loading="lazy" />{langName[x]}</a></li>)}
         </ul>
       </details>
     )}
@@ -62,7 +65,7 @@ const social = here ? here.social : { instagram: 'https://www.instagram.com/pann
     </ul>
     {!isMain && (
       <ul class="wrap lang-m" aria-label={tr.language}>
-        {LANGS.map((x) => <li><a href={langPath(x)} hreflang={x} lang={x} data-set-lang={x} aria-current={x === lang ? 'true' : undefined}><img src={`/flags/${x}.svg`} alt="" width="27" height="18" loading="lazy" />{langName[x]}</a></li>)}
+        {LANGS.map((x) => <li><a href={langHref(x)} hreflang={x} lang={x} data-set-lang={x} aria-current={x === lang ? 'true' : undefined}><img src={`/flags/${x}.svg`} alt="" width="27" height="18" loading="lazy" />{langName[x]}</a></li>)}
       </ul>
     )}
     <ul class="wrap social social--m" aria-label="Social media">

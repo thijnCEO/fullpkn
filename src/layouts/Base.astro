@@ -86,7 +86,7 @@ const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': fixImag
   </head>
   <body>
     <a class="skip" href="#inhoud">{{ nl: 'Naar de inhoud', en: 'Skip to content', de: 'Zum Inhalt', fr: 'Aller au contenu' }[lang]}</a>
-    <Header lang={lang} />
+    <Header lang={lang} alternates={alternates} />
     <main id="inhoud">
       <slot />
     </main>

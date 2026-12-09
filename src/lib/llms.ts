@@ -64,6 +64,7 @@ ${facts(l)}
 
 - [Home](${l.url}/): ${p.description}
 - [Menukaart](${l.url}/menu/): alle gerechten met prijzen
+- [Menu (English)](${l.url}/en/menu/), [Speisekarte (Deutsch)](${l.url}/de/menu/), [Carte (Français)](${l.url}/fr/menu/): same menu and prices, translated
 - [Contact en reserveren](${l.url}/contact/): adres, route, parkeren, reserveren
 ${pages.map((x) => `- [${x.nav}](${l.url}/${x.slug}/): ${x.description}`).join('\n')}
 ${tips.map((t) => `- [${t.data.title}](${l.url}/tips/${t.id}/): ${t.data.description}`).join('\n')}

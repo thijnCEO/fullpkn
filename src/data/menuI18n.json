@@ -1,0 +1,1522 @@
+{
+  "sections": {
+    "Ontbijt": {
+      "en": "Breakfast",
+      "de": "Frühstück",
+      "fr": "Petit-déjeuner"
+    },
+    "Lunchbroodjes": {
+      "en": "Lunch Sandwiches",
+      "de": "Belegte Brötchen",
+      "fr": "Sandwichs"
+    },
+    "Lunch Specials": {
+      "en": "Lunch Specials",
+      "de": "Lunch Specials",
+      "fr": "Lunch Specials"
+    },
+    "Voorgerechten": {
+      "en": "Starters",
+      "de": "Vorspeisen",
+      "fr": "Entrées"
+    },
+    "Hoofdgerechten": {
+      "en": "Main Courses",
+      "de": "Hauptgerichte",
+      "fr": "Plats principaux"
+    },
+    "Borrelen": {
+      "en": "Bar Snacks",
+      "de": "Fingerfood",
+      "fr": "À grignoter"
+    },
+    "Zoetigheid": {
+      "en": "Sweets",
+      "de": "Süßes",
+      "fr": "Douceurs"
+    },
+    "Summer Specials": {
+      "en": "Summer Specials",
+      "de": "Summer Specials",
+      "fr": "Summer Specials"
+    },
+    "Poffertjes": {
+      "en": "Poffertjes",
+      "de": "Poffertjes",
+      "fr": "Poffertjes"
+    },
+    "Klassieke Pannenkoeken": {
+      "en": "Classic Pancakes",
+      "de": "Klassische Pfannkuchen",
+      "fr": "Crêpes hollandaises classiques"
+    },
+    "Zoet": {
+      "en": "Sweet",
+      "de": "Süß",
+      "fr": "Sucrées"
+    },
+    "Hartig": {
+      "en": "Savory",
+      "de": "Herzhaft",
+      "fr": "Salées"
+    },
+    "Kindermenu": {
+      "en": "Kids' Menu",
+      "de": "Kindermenü",
+      "fr": "Menu enfant"
+    },
+    "Desserts": {
+      "en": "Desserts",
+      "de": "Desserts",
+      "fr": "Desserts"
+    },
+    "Koffie & meer...": {
+      "en": "Coffee & more...",
+      "de": "Kaffee & mehr...",
+      "fr": "Café & plus..."
+    },
+    "Verse thee": {
+      "en": "Fresh Tea",
+      "de": "Frischer Tee",
+      "fr": "Thé frais"
+    },
+    "Frisdrank": {
+      "en": "Soft Drinks",
+      "de": "Erfrischungsgetränke",
+      "fr": "Boissons fraîches"
+    },
+    "Wijnen": {
+      "en": "Wines",
+      "de": "Weine",
+      "fr": "Vins"
+    },
+    "Spritz": {
+      "en": "Spritz",
+      "de": "Spritz",
+      "fr": "Spritz"
+    },
+    "Sangria": {
+      "en": "Sangria",
+      "de": "Sangria",
+      "fr": "Sangria"
+    },
+    "Bieren (Fles)": {
+      "en": "Beers (Bottle)",
+      "de": "Biere (Flasche)",
+      "fr": "Bières (Bouteille)"
+    },
+    "Alcoholvrij": {
+      "en": "Alcohol-Free",
+      "de": "Alkoholfrei",
+      "fr": "Sans alcool"
+    }
+  },
+  "notes": {
+    "tot 12:00 uur": {
+      "en": "until 12:00",
+      "de": "bis 12:00 Uhr",
+      "fr": "jusqu'à 12h00"
+    },
+    "12:00 - 17:00 uur | Wit of Bruin (Stok)brood": {
+      "en": "12:00 - 17:00 | White or Brown Bread or Baguette",
+      "de": "12:00 - 17:00 Uhr | Weißes oder Braunes Brot oder Baguette",
+      "fr": "12h00 - 17h00 | Pain ou Baguette, Blanc ou Brun"
+    },
+    "vanaf 12:00 uur": {
+      "en": "from 12:00",
+      "de": "ab 12:00 Uhr",
+      "fr": "à partir de 12h00"
+    },
+    "Tot 12 jaar": {
+      "en": "Up to 12 years",
+      "de": "Bis 12 Jahre",
+      "fr": "Jusqu'à 12 ans"
+    }
+  },
+  "groups": {
+    "Salades (vanaf 12:00)": {
+      "en": "Salads (from 12:00)",
+      "de": "Salate (ab 12:00 Uhr)",
+      "fr": "Salades (à partir de 12h00)"
+    },
+    "Harry Potter Magic Menu": {
+      "en": "Harry Potter Magic Menu",
+      "de": "Harry Potter Magic Menu",
+      "fr": "Harry Potter Magic Menu"
+    },
+    "Specials Normaal | Groot": {
+      "en": "Specials Regular | Large",
+      "de": "Specials Normal | Groß",
+      "fr": "Spécialités Normal | Grand"
+    },
+    "Specialiteiten": {
+      "en": "Specialties",
+      "de": "Spezialitäten",
+      "fr": "Spécialités"
+    },
+    "Klassiek": {
+      "en": "Classic",
+      "de": "Klassisch",
+      "fr": "Classiques"
+    },
+    "Klassiek - Hartig": {
+      "en": "Classic - Savory",
+      "de": "Klassisch - Herzhaft",
+      "fr": "Classiques - Salées"
+    },
+    "Happy Coffees": {
+      "en": "Happy Coffees",
+      "de": "Happy Coffees",
+      "fr": "Happy Coffees"
+    },
+    "Bubbels": {
+      "en": "Sparkling",
+      "de": "Schaumwein",
+      "fr": "Bulles"
+    },
+    "Wit": {
+      "en": "White",
+      "de": "Weiß",
+      "fr": "Blanc"
+    },
+    "Rosé": {
+      "en": "Rosé",
+      "de": "Rosé",
+      "fr": "Rosé"
+    },
+    "Rood": {
+      "en": "Red",
+      "de": "Rot",
+      "fr": "Rouge"
+    },
+    "Voorjaars Menu": {
+      "en": "Spring Menu",
+      "de": "Frühlingsmenü",
+      "fr": "Menu de printemps"
+    },
+    "Zoete Combinaties": {
+      "en": "Sweet Combinations",
+      "de": "Süße Kombinationen",
+      "fr": "Combinaisons sucrées"
+    },
+    "Hartige Combinaties": {
+      "en": "Savory Combinations",
+      "de": "Herzhafte Kombinationen",
+      "fr": "Combinaisons salées"
+    }
+  },
+  "names": {
+    "\"The Hangover\"": {
+      "en": "\"The Hangover\"",
+      "de": "\"The Hangover\"",
+      "fr": "\"The Hangover\""
+    },
+    "Engels": {
+      "en": "English",
+      "de": "Englisch",
+      "fr": "Anglais"
+    },
+    "Continentaal": {
+      "en": "Continental",
+      "de": "Kontinental",
+      "fr": "Continental"
+    },
+    "Roerei": {
+      "en": "Scrambled Eggs",
+      "de": "Rührei",
+      "fr": "Œufs brouillés"
+    },
+    "Crispy Chicken": {
+      "en": "Crispy Chicken",
+      "de": "Crispy Chicken",
+      "fr": "Crispy Chicken"
+    },
+    "Runder Carpaccio": {
+      "en": "Beef Carpaccio",
+      "de": "Rindercarpaccio",
+      "fr": "Carpaccio de bœuf"
+    },
+    "Tuna Classic": {
+      "en": "Tuna Classic",
+      "de": "Tuna Classic",
+      "fr": "Tuna Classic"
+    },
+    "Geitenkaas": {
+      "en": "Goat Cheese",
+      "de": "Ziegenkäse",
+      "fr": "Fromage de chèvre"
+    },
+    "Warme Beenham": {
+      "en": "Warm Ham",
+      "de": "Warmer Beinschinken",
+      "fr": "Jambon à l'os chaud"
+    },
+    "Kroketten (Twee stuks)": {
+      "en": "Croquettes (Two pieces)",
+      "de": "Kroketten (Zwei Stück)",
+      "fr": "Croquettes (Deux pièces)"
+    },
+    "Gezond": {
+      "en": "Healthy Sandwich",
+      "de": "Gesundes Brötchen",
+      "fr": "Sandwich crudités"
+    },
+    "Tosti Ham Kaas": {
+      "en": "Grilled Ham & Cheese",
+      "de": "Toast Schinken & Käse",
+      "fr": "Croque-monsieur"
+    },
+    "Menu Classic": {
+      "en": "Menu Classic",
+      "de": "Menu Classic",
+      "fr": "Menu Classic"
+    },
+    "Salade Gerookte Zalm": {
+      "en": "Smoked Salmon Salad",
+      "de": "Räucherlachs-Salat",
+      "fr": "Salade au saumon fumé"
+    },
+    "Salade Tuna": {
+      "en": "Tuna Salad",
+      "de": "Thunfischsalat",
+      "fr": "Salade de thon"
+    },
+    "Salade Krokante Kip": {
+      "en": "Crispy Chicken Salad",
+      "de": "Knuspriger Hähnchensalat",
+      "fr": "Salade de poulet croustillant"
+    },
+    "Salade Geit": {
+      "en": "Goat Cheese Salad",
+      "de": "Ziegenkäsesalat",
+      "fr": "Salade de chèvre"
+    },
+    "Tomatensoep": {
+      "en": "Tomato Soup",
+      "de": "Tomatensuppe",
+      "fr": "Soupe à la tomate"
+    },
+    "Uiensoep": {
+      "en": "Onion Soup",
+      "de": "Zwiebelsuppe",
+      "fr": "Soupe à l'oignon"
+    },
+    "Stokbrood": {
+      "en": "Baguette",
+      "de": "Baguette",
+      "fr": "Baguette"
+    },
+    "Saté van Kippendij": {
+      "en": "Chicken Satay",
+      "de": "Hähnchen-Satay",
+      "fr": "Satay de poulet"
+    },
+    "Fish & Chips": {
+      "en": "Fish & Chips",
+      "de": "Fish & Chips",
+      "fr": "Fish & Chips"
+    },
+    "Beefburger": {
+      "en": "Beefburger",
+      "de": "Beefburger",
+      "fr": "Beefburger"
+    },
+    "Menu per twee personen": {
+      "en": "Menu for two persons",
+      "de": "Menü für zwei Personen",
+      "fr": "Menu pour deux personnes"
+    },
+    "Bittergarni (12)": {
+      "en": "Mixed Fried Snacks (12)",
+      "de": "Gemischte Frittierte Snacks (12)",
+      "fr": "Assortiment de fritures (12)"
+    },
+    "Loaded Nachos": {
+      "en": "Loaded Nachos",
+      "de": "Loaded Nachos",
+      "fr": "Loaded Nachos"
+    },
+    "Nachos": {
+      "en": "Nachos",
+      "de": "Nachos",
+      "fr": "Nachos"
+    },
+    "Bitterballen (8)": {
+      "en": "Dutch Meatballs (8)",
+      "de": "Holländische Fleischbällchen (8)",
+      "fr": "Bitterballen (8)"
+    },
+    "Kaastengels (8)": {
+      "en": "Cheese Sticks (8)",
+      "de": "Käsestangen (8)",
+      "fr": "Bâtonnets au fromage (8)"
+    },
+    "Chicken Bites (8)": {
+      "en": "Chicken Bites (8)",
+      "de": "Chicken Bites (8)",
+      "fr": "Chicken Bites (8)"
+    },
+    "Tempura Garnalen (8)": {
+      "en": "Tempura Shrimp (8)",
+      "de": "Tempura-Garnelen (8)",
+      "fr": "Crevettes tempura (8)"
+    },
+    "Mini Frikandellen (8)": {
+      "en": "Mini Dutch Sausages (8)",
+      "de": "Mini Hollandische Würstchen (8)",
+      "fr": "Mini saucisses hollandaises (8)"
+    },
+    "Mini Loempias (8)": {
+      "en": "Mini Spring Rolls (8)",
+      "de": "Mini Frühlingsrollen (8)",
+      "fr": "Mini nems (8)"
+    },
+    "Stokbrood (Wit of bruin)": {
+      "en": "Baguette (White or brown)",
+      "de": "Baguette (Weiß oder braun)",
+      "fr": "Baguette (Blanche ou brune)"
+    },
+    "Appelgebak": {
+      "en": "Apple Pie",
+      "de": "Apfelkuchen",
+      "fr": "Tarte aux pommes"
+    },
+    "Brownie": {
+      "en": "Brownie",
+      "de": "Brownie",
+      "fr": "Brownie"
+    },
+    "Wafel met Poedersuiker": {
+      "en": "Waffle with Powdered Sugar",
+      "de": "Waffel mit Puderzucker",
+      "fr": "Gaufre au sucre glace"
+    },
+    "Pink grapefruit lemonade": {
+      "en": "Pink grapefruit lemonade",
+      "de": "Pink grapefruit lemonade",
+      "fr": "Pink grapefruit lemonade"
+    },
+    "Summer lemon breeze lemonade": {
+      "en": "Summer lemon breeze lemonade",
+      "de": "Summer lemon breeze lemonade",
+      "fr": "Summer lemon breeze lemonade"
+    },
+    "Homemade Iced tea": {
+      "en": "Homemade Iced tea",
+      "de": "Homemade Iced tea",
+      "fr": "Homemade Iced tea"
+    },
+    "Pure cucumber lemonade": {
+      "en": "Pure cucumber lemonade",
+      "de": "Pure cucumber lemonade",
+      "fr": "Pure cucumber lemonade"
+    },
+    "Tropical": {
+      "en": "Tropical",
+      "de": "Tropical",
+      "fr": "Tropical"
+    },
+    "Sunshine": {
+      "en": "Sunshine",
+      "de": "Sunshine",
+      "fr": "Sunshine"
+    },
+    "Paradise": {
+      "en": "Paradise",
+      "de": "Paradise",
+      "fr": "Paradise"
+    },
+    "Boter | Poedersuiker": {
+      "en": "Butter | Powdered Sugar",
+      "de": "Butter | Puderzucker",
+      "fr": "Beurre | Sucre glace"
+    },
+    "Nutella, Pistachecreme, Speculoos of Karamel": {
+      "en": "Nutella, Pistachio, Speculoos or Caramel",
+      "de": "Nutella, Pistazie, Spekulatius oder Karamell",
+      "fr": "Nutella, Crème de pistache, Spéculoos ou Caramel"
+    },
+    "Grand Marnier": {
+      "en": "Grand Marnier",
+      "de": "Grand Marnier",
+      "fr": "Grand Marnier"
+    },
+    "Aardbei | Banaan | Nutella": {
+      "en": "Strawberry | Banana | Nutella",
+      "de": "Erdbeere | Banane | Nutella",
+      "fr": "Fraise | Banane | Nutella"
+    },
+    "Aardbei | Vanille ijs | Slagroom": {
+      "en": "Strawberry | Vanilla Ice | Cream",
+      "de": "Erdbeere | Vanilleeis | Sahne",
+      "fr": "Fraise | Glace vanille | Chantilly"
+    },
+    "Warme Kersen | Vanille ijs | Slagroom": {
+      "en": "Warm Cherries | Vanilla Ice | Cream",
+      "de": "Heiße Kirschen | Vanilleeis | Sahne",
+      "fr": "Cerises chaudes | Glace vanille | Chantilly"
+    },
+    "Ananas": {
+      "en": "Pineapple",
+      "de": "Ananas",
+      "fr": "Ananas"
+    },
+    "Rozijnen Kaneel": {
+      "en": "Raisins (Cinnamon)",
+      "de": "Rosinen (Zimt)",
+      "fr": "Raisins secs (Cannelle)"
+    },
+    "Appel Kaneelsuiker": {
+      "en": "Apple (Cinnamon Sugar)",
+      "de": "Apfel (Zimt & Zucker)",
+      "fr": "Pomme (Sucre à la cannelle)"
+    },
+    "Gember Kaneel": {
+      "en": "Ginger (Cinnamon)",
+      "de": "Ingwer (Zimt)",
+      "fr": "Gingembre (Cannelle)"
+    },
+    "Spek": {
+      "en": "Bacon",
+      "de": "Speck",
+      "fr": "Lardons"
+    },
+    "Kaas": {
+      "en": "Cheese",
+      "de": "Käse",
+      "fr": "Fromage"
+    },
+    "Ham": {
+      "en": "Ham",
+      "de": "Schinken",
+      "fr": "Jambon"
+    },
+    "Nutella": {
+      "en": "Nutella",
+      "de": "Nutella",
+      "fr": "Nutella"
+    },
+    "Pistachecreme": {
+      "en": "Pistachio Cream",
+      "de": "Pistaziencreme",
+      "fr": "Crème de pistache"
+    },
+    "Speculoos": {
+      "en": "Speculoos",
+      "de": "Speculoos",
+      "fr": "Speculoos"
+    },
+    "Karamel": {
+      "en": "Caramel",
+      "de": "Karamell",
+      "fr": "Caramel"
+    },
+    "Bruine Suiker": {
+      "en": "Brown Sugar",
+      "de": "Brauner Zucker",
+      "fr": "Cassonade"
+    },
+    "Jam": {
+      "en": "Jam",
+      "de": "Jam",
+      "fr": "Jam"
+    },
+    "Naturel Boter": {
+      "en": "Plain (Butter)",
+      "de": "Natur (Butter)",
+      "fr": "Nature (Beurre)"
+    },
+    "Dubai": {
+      "en": "Dubai",
+      "de": "Dubai",
+      "fr": "Dubai"
+    },
+    "Apfelstrüdel": {
+      "en": "Apfelstrüdel",
+      "de": "Apfelstrüdel",
+      "fr": "Apfelstrüdel"
+    },
+    "Romanoff": {
+      "en": "Romanoff",
+      "de": "Romanoff",
+      "fr": "Romanoff"
+    },
+    "Victoria": {
+      "en": "Victoria",
+      "de": "Victoria",
+      "fr": "Victoria"
+    },
+    "Toffee Appel": {
+      "en": "Toffee Appel",
+      "de": "Toffee Appel",
+      "fr": "Toffee Appel"
+    },
+    "Choc A Block": {
+      "en": "Choc A Block",
+      "de": "Choc A Block",
+      "fr": "Choc A Block"
+    },
+    "Banana Toffee": {
+      "en": "Banana Toffee",
+      "de": "Banana Toffee",
+      "fr": "Banana Toffee"
+    },
+    "Niet Goed Snikker": {
+      "en": "Niet Goed Snikker",
+      "de": "Niet Goed Snikker",
+      "fr": "Niet Goed Snikker"
+    },
+    "Stroopwafel": {
+      "en": "Stroopwafel",
+      "de": "Stroopwafel",
+      "fr": "Stroopwafel"
+    },
+    "Speculaas": {
+      "en": "Speculaas",
+      "de": "Speculaas",
+      "fr": "Speculaas"
+    },
+    "Aardbeien, Banaan, Nutella": {
+      "en": "Strawberries, Banana, Nutella",
+      "de": "Erdbeeren, Banane, Nutella",
+      "fr": "Fraises, Banane, Nutella"
+    },
+    "Aardbeien, Nutella": {
+      "en": "Strawberries, Nutella",
+      "de": "Erdbeeren, Nutella",
+      "fr": "Fraises, Nutella"
+    },
+    "Banaan, Nutella": {
+      "en": "Banana, Nutella",
+      "de": "Banane, Nutella",
+      "fr": "Banane, Nutella"
+    },
+    "Appel, Rozijnen, Spek, Kaneel": {
+      "en": "Apple, Raisins, Bacon, Cinnamon",
+      "de": "Apfel, Rosinen, Speck, Zimt",
+      "fr": "Pomme, Raisins secs, Lardons, Cannelle"
+    },
+    "Ananas, Spek, Kaas": {
+      "en": "Pineapple, Bacon, Cheese",
+      "de": "Ananas, Speck, Käse",
+      "fr": "Ananas, Lardons, Fromage"
+    },
+    "Gember, Ananas, Kaas, Kaneel": {
+      "en": "Ginger, Pineapple, Cheese, Cinnamon",
+      "de": "Ingwer, Ananas, Käse, Zimt",
+      "fr": "Gingembre, Ananas, Fromage, Cannelle"
+    },
+    "Aardbeien, Vanille ijs, Slagroom": {
+      "en": "Strawberries, Vanilla Ice, Cream",
+      "de": "Erdbeeren, Vanilleeis, Sahne",
+      "fr": "Fraises, Glace vanille, Chantilly"
+    },
+    "Banaan, Vanille ijs, Slagroom": {
+      "en": "Banana, Vanilla Ice, Cream",
+      "de": "Banane, Vanilleeis, Sahne",
+      "fr": "Banane, Glace vanille, Chantilly"
+    },
+    "Advocaat / Grand Marnier": {
+      "en": "Advocaat / Grand Marnier",
+      "de": "Advocaat / Grand Marnier",
+      "fr": "Advocaat / Grand Marnier"
+    },
+    "Appel, Rozijnen, Kaneelsuiker": {
+      "en": "Apple, Raisins, Cinnamon",
+      "de": "Apfel, Rosinen, Zimt",
+      "fr": "Pomme, Raisins secs, Sucre à la cannelle"
+    },
+    "Appel, Spek, Kaneelsuiker": {
+      "en": "Apple, Bacon, Cinnamon",
+      "de": "Apfel, Speck, Zimt",
+      "fr": "Pomme, Lardons, Sucre à la cannelle"
+    },
+    "Smokey Salmon": {
+      "en": "Smokey Salmon",
+      "de": "Smokey Salmon",
+      "fr": "Smokey Salmon"
+    },
+    "Indonesisch": {
+      "en": "Indonesian",
+      "de": "Indonesisch",
+      "fr": "Indonésienne"
+    },
+    "Shoarma": {
+      "en": "Shoarma",
+      "de": "Shoarma",
+      "fr": "Shoarma"
+    },
+    "Veggie": {
+      "en": "Veggie",
+      "de": "Veggie",
+      "fr": "Veggie"
+    },
+    "Mexicano": {
+      "en": "Mexicano",
+      "de": "Mexicano",
+      "fr": "Mexicano"
+    },
+    "Melted Tuna": {
+      "en": "Melted Tuna",
+      "de": "Melted Tuna",
+      "fr": "Melted Tuna"
+    },
+    "Geitebreier": {
+      "en": "Geitebreier",
+      "de": "Geitebreier",
+      "fr": "Geitebreier"
+    },
+    "Milano": {
+      "en": "Milano",
+      "de": "Milano",
+      "fr": "Milano"
+    },
+    "Caprese": {
+      "en": "Caprese",
+      "de": "Caprese",
+      "fr": "Caprese"
+    },
+    "Chef's Pancake": {
+      "en": "Chef's Pancake",
+      "de": "Pfannkuchen des Küchenchefs",
+      "fr": "Crêpe du Chef"
+    },
+    "Spek, Ham, Kaas, Champignons, Ui, Paprika": {
+      "en": "Bacon, Ham, Cheese, Mushrooms, Onion, Bell Pepper",
+      "de": "Speck, Schinken, Käse, Pilze, Zwiebel, Paprika",
+      "fr": "Lardons, Jambon, Fromage, Champignons, Oignon, Poivron"
+    },
+    "Spek, Kaas, Champignons, Ui": {
+      "en": "Bacon, Cheese, Mushrooms, Onion",
+      "de": "Speck, Käse, Pilze, Zwiebel",
+      "fr": "Lardons, Fromage, Champignons, Oignon"
+    },
+    "Ham, Kaas, 2 gebakken eieren": {
+      "en": "Ham, Cheese, 2 Fried Eggs",
+      "de": "Schinken, Käse, 2 Spiegeleier",
+      "fr": "Jambon, Fromage, 2 Œufs au plat"
+    },
+    "Warme beenham": {
+      "en": "Warm Ham",
+      "de": "Warmer Beinschinken",
+      "fr": "Jambon à l'os chaud"
+    },
+    "Ham, Kaas, Champignons, Ui": {
+      "en": "Ham, Cheese, Mushrooms, Onion",
+      "de": "Schinken, Käse, Pilze, Zwiebel",
+      "fr": "Jambon, Fromage, Champignons, Oignon"
+    },
+    "Kaas, Ui, Paprika, Tomaat": {
+      "en": "Cheese, Onion, Bell Pepper, Tomato",
+      "de": "Käse, Zwiebel, Paprika, Tomate",
+      "fr": "Fromage, Oignon, Poivron, Tomate"
+    },
+    "Spek, Ham, Kaas": {
+      "en": "Bacon, Ham, Cheese",
+      "de": "Speck, Schinken, Käse",
+      "fr": "Lardons, Jambon, Fromage"
+    },
+    "Kaas, Ui, Champignons": {
+      "en": "Cheese, Onion, Mushrooms",
+      "de": "Käse, Zwiebel, Pilze",
+      "fr": "Fromage, Oignon, Champignons"
+    },
+    "Spek, Kaas": {
+      "en": "Bacon, Cheese",
+      "de": "Speck, Käse",
+      "fr": "Lardons, Fromage"
+    },
+    "Ham, Kaas": {
+      "en": "Ham, Cheese",
+      "de": "Schinken, Käse",
+      "fr": "Jambon, Fromage"
+    },
+    "Salami, Kaas": {
+      "en": "Salami, Cheese",
+      "de": "Salami, Käse",
+      "fr": "Salami, Fromage"
+    },
+    "Compleet Menu": {
+      "en": "Complete Menu",
+      "de": "Komplettes Menü",
+      "fr": "Menu complet"
+    },
+    "Death by Chocolate": {
+      "en": "Death by Chocolate",
+      "de": "Death by Chocolate",
+      "fr": "Death by Chocolate"
+    },
+    "Verse Aardbeien": {
+      "en": "Fresh Strawberries",
+      "de": "Frische Erdbeeren",
+      "fr": "Fraises fraîches"
+    },
+    "Pecan Karamel": {
+      "en": "Pecan Caramel",
+      "de": "Pekannuss Karamell",
+      "fr": "Caramel Pécan"
+    },
+    "Banaan Royaal": {
+      "en": "Banaan Royaal",
+      "de": "Banaan Royaal",
+      "fr": "Banaan Royaal"
+    },
+    "Dame Blanche": {
+      "en": "Dame Blanche",
+      "de": "Dame Blanche",
+      "fr": "Dame Blanche"
+    },
+    "Kinderijsje": {
+      "en": "Kids Ice Cream",
+      "de": "Kindereis",
+      "fr": "Glace enfant"
+    },
+    "Koffie, Espresso, Thee": {
+      "en": "Coffee, Espresso, Tea",
+      "de": "Kaffee, Espresso, Tee",
+      "fr": "Café, Expresso, Thé"
+    },
+    "Cappuccino": {
+      "en": "Cappuccino",
+      "de": "Cappuccino",
+      "fr": "Cappuccino"
+    },
+    "Koffie verkeerd": {
+      "en": "Latte (Koffie Verkeerd)",
+      "de": "Milchkaffee",
+      "fr": "Café au lait"
+    },
+    "Latte Macchiato, Flat White": {
+      "en": "Latte Macchiato, Flat White",
+      "de": "Latte Macchiato, Flat White",
+      "fr": "Latte Macchiato, Flat White"
+    },
+    "Caramel Macchiato": {
+      "en": "Caramel Macchiato",
+      "de": "Caramel Macchiato",
+      "fr": "Caramel Macchiato"
+    },
+    "Espresso Macchiato": {
+      "en": "Espresso Macchiato",
+      "de": "Espresso Macchiato",
+      "fr": "Espresso Macchiato"
+    },
+    "Babyccino": {
+      "en": "Babyccino",
+      "de": "Babyccino",
+      "fr": "Babyccino"
+    },
+    "Warme chocolademelk": {
+      "en": "Hot Chocolate",
+      "de": "Heiße Schokolade",
+      "fr": "Chocolat chaud"
+    },
+    "Warme choco met slagroom": {
+      "en": "Hot Choco with cream",
+      "de": "Heiße Schoko mit Sahne",
+      "fr": "Chocolat chaud chantilly"
+    },
+    "Warme choco (rum/slagroom)": {
+      "en": "Hot Choco (rum & cream)",
+      "de": "Heiße Schoko (Rum & Sahne)",
+      "fr": "Chocolat chaud (rhum & chantilly)"
+    },
+    "Irish Coffee": {
+      "en": "Irish Coffee",
+      "de": "Irish Coffee",
+      "fr": "Irish Coffee"
+    },
+    "French Coffee": {
+      "en": "French Coffee",
+      "de": "French Coffee",
+      "fr": "French Coffee"
+    },
+    "Italian Coffee": {
+      "en": "Italian Coffee",
+      "de": "Italian Coffee",
+      "fr": "Italian Coffee"
+    },
+    "Spanish Coffee": {
+      "en": "Spanish Coffee",
+      "de": "Spanish Coffee",
+      "fr": "Spanish Coffee"
+    },
+    "43 Coffee": {
+      "en": "43 Coffee",
+      "de": "43 Coffee",
+      "fr": "43 Coffee"
+    },
+    "Dutch Coffee": {
+      "en": "Dutch Coffee",
+      "de": "Dutch Coffee",
+      "fr": "Dutch Coffee"
+    },
+    "Munt thee": {
+      "en": "Mint Tea",
+      "de": "Minztee",
+      "fr": "Thé à la menthe"
+    },
+    "Gember thee": {
+      "en": "Ginger Tea",
+      "de": "Ingwertee",
+      "fr": "Thé au gingembre"
+    },
+    "Gember | sinaasappel thee": {
+      "en": "Ginger | Orange Tea",
+      "de": "Ingwer | Orangentee",
+      "fr": "Thé gingembre | orange"
+    },
+    "Munt | citroen thee": {
+      "en": "Mint | Lemon Tea",
+      "de": "Minze | Zitronentee",
+      "fr": "Thé menthe | citron"
+    },
+    "Pepsi / Pepsi Zero": {
+      "en": "Pepsi / Pepsi Zero",
+      "de": "Pepsi / Pepsi Zero",
+      "fr": "Pepsi / Pepsi Zero"
+    },
+    "Sisi Zero / 7up Zero": {
+      "en": "Sisi Zero / 7up Zero",
+      "de": "Sisi Zero / 7up Zero",
+      "fr": "Sisi Zero / 7up Zero"
+    },
+    "Cassis, Appelsap, Tonic, Bitter L.": {
+      "en": "Cassis, Apple Juice, Tonic, Bitter L.",
+      "de": "Cassis, Apfelsaft, Tonic, Bitter L.",
+      "fr": "Cassis, Jus de pomme, Tonic, Bitter L."
+    },
+    "Rivella, Ginger Ale, Ginger Beer": {
+      "en": "Rivella, Ginger Ale, Ginger Beer",
+      "de": "Rivella, Ginger Ale, Ginger Beer",
+      "fr": "Rivella, Ginger Ale, Ginger Beer"
+    },
+    "Chocomel / Fristi / Ranja": {
+      "en": "Chocomel / Fristi / Ranja",
+      "de": "Chocomel / Fristi / Ranja",
+      "fr": "Chocomel / Fristi / Ranja"
+    },
+    "Lipton Ice Tea / Green Tea": {
+      "en": "Lipton Ice Tea / Green Tea",
+      "de": "Lipton Ice Tea / Green Tea",
+      "fr": "Lipton Ice Tea / Green Tea"
+    },
+    "Apfelschörle": {
+      "en": "Apfelschörle",
+      "de": "Apfelschörle",
+      "fr": "Apfelschörle"
+    },
+    "Sourcy Rood / Blauw": {
+      "en": "Sourcy Rood / Blauw (sparkling / still)",
+      "de": "Sourcy Rood / Blauw (mit / ohne Kohlensäure)",
+      "fr": "Sourcy Rood / Blauw (gazeuse / plate)"
+    },
+    "Sourcy Rood / Blauw 0.75L": {
+      "en": "Sourcy Rood / Blauw (sparkling / still) 0.75L",
+      "de": "Sourcy Rood / Blauw (mit / ohne Kohlensäure) 0.75L",
+      "fr": "Sourcy Rood / Blauw (gazeuse / plate) 0.75L"
+    },
+    "Jus d'orange Norm. 4 | Large 7.5": {
+      "en": "Orange Juice Regular 4 | Large 7.5",
+      "de": "Orangensaft Normal 4 | Groß 7.5",
+      "fr": "Jus d'orange Normal 4 | Grand 7.5"
+    },
+    "Melk": {
+      "en": "Milk",
+      "de": "Milch",
+      "fr": "Lait"
+    },
+    "Fiorla Prosecco DOC Brut": {
+      "en": "Fiorla Prosecco DOC Brut",
+      "de": "Fiorla Prosecco DOC Brut",
+      "fr": "Fiorla Prosecco DOC Brut"
+    },
+    "Couveys - Chardonnay": {
+      "en": "Couveys - Chardonnay",
+      "de": "Couveys - Chardonnay",
+      "fr": "Couveys - Chardonnay"
+    },
+    "Filo di Sole - Pinot Grigio": {
+      "en": "Filo di Sole - Pinot Grigio",
+      "de": "Filo di Sole - Pinot Grigio",
+      "fr": "Filo di Sole - Pinot Grigio"
+    },
+    "Organic Verdejo-Sauvignon B.": {
+      "en": "Organic Verdejo-Sauvignon B.",
+      "de": "Organic Verdejo-Sauvignon B.",
+      "fr": "Organic Verdejo-Sauvignon B."
+    },
+    "Figuière Magali Provence": {
+      "en": "Figuière Magali Provence",
+      "de": "Figuière Magali Provence",
+      "fr": "Figuière Magali Provence"
+    },
+    "Organic Garnacha-Monastrell": {
+      "en": "Organic Garnacha-Monastrell",
+      "de": "Organic Garnacha-Monastrell",
+      "fr": "Organic Garnacha-Monastrell"
+    },
+    "Couveys - Pinot Noir": {
+      "en": "Couveys - Pinot Noir",
+      "de": "Couveys - Pinot Noir",
+      "fr": "Couveys - Pinot Noir"
+    },
+    "Organic Tempranillo-Merlot": {
+      "en": "Organic Tempranillo-Merlot",
+      "de": "Organic Tempranillo-Merlot",
+      "fr": "Organic Tempranillo-Merlot"
+    },
+    "Aperol Spritz": {
+      "en": "Aperol Spritz",
+      "de": "Aperol Spritz",
+      "fr": "Aperol Spritz"
+    },
+    "Limoncello Spritz": {
+      "en": "Limoncello Spritz",
+      "de": "Limoncello Spritz",
+      "fr": "Limoncello Spritz"
+    },
+    "Hugo Spritz": {
+      "en": "Hugo Spritz",
+      "de": "Hugo Spritz",
+      "fr": "Hugo Spritz"
+    },
+    "Mimosa": {
+      "en": "Mimosa",
+      "de": "Mimosa",
+      "fr": "Mimosa"
+    },
+    "Gin Tonic": {
+      "en": "Gin Tonic",
+      "de": "Gin Tonic",
+      "fr": "Gin Tonic"
+    },
+    "Screwdriver": {
+      "en": "Screwdriver",
+      "de": "Screwdriver",
+      "fr": "Screwdriver"
+    },
+    "Cuba Libre": {
+      "en": "Cuba Libre",
+      "de": "Cuba Libre",
+      "fr": "Cuba Libre"
+    },
+    "Mojito": {
+      "en": "Mojito",
+      "de": "Mojito",
+      "fr": "Mojito"
+    },
+    "Pornstar Martini": {
+      "en": "Pornstar Martini",
+      "de": "Pornstar Martini",
+      "fr": "Pornstar Martini"
+    },
+    "Sex on the Beach": {
+      "en": "Sex on the Beach",
+      "de": "Sex on the Beach",
+      "fr": "Sex on the Beach"
+    },
+    "Moscow Mule": {
+      "en": "Moscow Mule",
+      "de": "Moscow Mule",
+      "fr": "Moscow Mule"
+    },
+    "Home made": {
+      "en": "Home made",
+      "de": "Home made",
+      "fr": "Home made"
+    },
+    "Heineken": {
+      "en": "Heineken",
+      "de": "Heineken",
+      "fr": "Heineken"
+    },
+    "Hertog Jan": {
+      "en": "Hertog Jan",
+      "de": "Hertog Jan",
+      "fr": "Hertog Jan"
+    },
+    "Grolsch Beugel 45cl": {
+      "en": "Grolsch Beugel 45cl",
+      "de": "Grolsch Beugel 45cl",
+      "fr": "Grolsch Beugel 45cl"
+    },
+    "Grimbergen Dubbel": {
+      "en": "Grimbergen Dubbel",
+      "de": "Grimbergen Dubbel",
+      "fr": "Grimbergen Dubbel"
+    },
+    "Erdinger Weissbier": {
+      "en": "Erdinger Weissbier",
+      "de": "Erdinger Weissbier",
+      "fr": "Erdinger Weissbier"
+    },
+    "Corona": {
+      "en": "Corona",
+      "de": "Corona",
+      "fr": "Corona"
+    },
+    "Amstel Radler": {
+      "en": "Amstel Radler",
+      "de": "Amstel Radler",
+      "fr": "Amstel Radler"
+    },
+    "Duvel": {
+      "en": "Duvel",
+      "de": "Duvel",
+      "fr": "Duvel"
+    },
+    "Liefmans on the Rocks": {
+      "en": "Liefmans on the Rocks",
+      "de": "Liefmans on the Rocks",
+      "fr": "Liefmans on the Rocks"
+    },
+    "Brouwerij 't IJ - IJwit": {
+      "en": "Brouwerij 't IJ - IJwit",
+      "de": "Brouwerij 't IJ - IJwit",
+      "fr": "Brouwerij 't IJ - IJwit"
+    },
+    "Brouwerij 't IJ - Zatte Tripel": {
+      "en": "Brouwerij 't IJ - Zatte Tripel",
+      "de": "Brouwerij 't IJ - Zatte Tripel",
+      "fr": "Brouwerij 't IJ - Zatte Tripel"
+    },
+    "La Chouffe": {
+      "en": "La Chouffe",
+      "de": "La Chouffe",
+      "fr": "La Chouffe"
+    },
+    "De Koninck Bolleke": {
+      "en": "De Koninck Bolleke",
+      "de": "De Koninck Bolleke",
+      "fr": "De Koninck Bolleke"
+    },
+    "Heineken 0.0": {
+      "en": "Heineken 0.0",
+      "de": "Heineken 0.0",
+      "fr": "Heineken 0.0"
+    },
+    "Amstel Radler 0.0": {
+      "en": "Amstel Radler 0.0",
+      "de": "Amstel Radler 0.0",
+      "fr": "Amstel Radler 0.0"
+    },
+    "Liefmans on the Rocks 0.0": {
+      "en": "Liefmans on the Rocks 0.0",
+      "de": "Liefmans on the Rocks 0.0",
+      "fr": "Liefmans on the Rocks 0.0"
+    },
+    "La Chouffe 0.0": {
+      "en": "La Chouffe 0.0",
+      "de": "La Chouffe 0.0",
+      "fr": "La Chouffe 0.0"
+    },
+    "Brouwerij 't IJ - Vrijwit 0.5": {
+      "en": "Brouwerij 't IJ - Vrijwit 0.5",
+      "de": "Brouwerij 't IJ - Vrijwit 0.5",
+      "fr": "Brouwerij 't IJ - Vrijwit 0.5"
+    },
+    "Bittergarni (16)": {
+      "en": "Mixed Fried Snacks (16)",
+      "de": "Gemischte Frittierte Snacks (16)",
+      "fr": "Assortiment de fritures (16)"
+    }
+  },
+  "descs": {
+    "Pannenkoek Spek, Kaas, Worstjes, Champignons, Ui, Tomaat en Twee gebakken eieren": {
+      "en": "Pancake Bacon, Cheese, Sausages, Mushrooms, Onion, Tomato and Two fried eggs",
+      "de": "Pfannkuchen Speck, Käse, Würstchen, Pilze, Zwiebel, Tomate und Zwei Spiegeleier",
+      "fr": "Crêpe Lardons, Fromage, Saucisses, Champignons, Oignon, Tomate et Deux œufs au plat"
+    },
+    "Spek, Worstjes, Gebakken ei, Tomaat, Witte bonen in tomatensaus en Toast": {
+      "en": "Bacon, Sausages, Fried egg, Tomato, Baked beans in tomato sauce and Toast",
+      "de": "Speck, Würstchen, Spiegelei, Tomate, Weiße Bohnen in Tomatensauce und Toast",
+      "fr": "Bacon, Saucisses, Œuf au plat, Tomate, Haricots blancs à la sauce tomate et Toast"
+    },
+    "Croissant, Pistolet, Kaas, Ham, Salami, Gekookt ei en Jam": {
+      "en": "Croissant, Crusty roll, Cheese, Ham, Salami, Boiled egg and Jam",
+      "de": "Croissant, Brötchen, Käse, Schinken, Salami, Gekochtes Ei und Marmelade",
+      "fr": "Croissant, Petit pain, Fromage, Jambon, Salami, Œuf dur et Confiture"
+    },
+    "Ham, Kaas, Tomaat en Toast": {
+      "en": "Ham, Cheese, Tomato and Toast",
+      "de": "Schinken, Käse, Tomate und Toast",
+      "fr": "Jambon, Fromage, Tomate et Toast"
+    },
+    "Krokante kip, sla, komkommer, chilimayonaise, sesamzaad": {
+      "en": "Crispy chicken, lettuce, cucumber, chili mayonnaise, sesame seeds",
+      "de": "Knuspriges Hähnchen, Salat, Gurke, Chilimayonnaise, Sesam",
+      "fr": "Poulet croustillant, salade, concombre, mayonnaise pimentée, graines de sésame"
+    },
+    "Pesto of truffelmayonaise, parmezaan, rucola, pijnboompitten, tomaat": {
+      "en": "Pesto or truffle mayonnaise, parmesan, arugula, pine nuts, tomato",
+      "de": "Pesto oder Trüffelmayonnaise, Parmesan, Rucola, Pinienkerne, Tomate",
+      "fr": "Pesto ou mayonnaise à la truffe, parmesan, roquette, pignons de pin, tomate"
+    },
+    "Tonijnsalade, ui, ei & kappertjes": {
+      "en": "Tuna salad, onion, egg & capers",
+      "de": "Thunfischsalat, Zwiebel, Ei & Kapern",
+      "fr": "Salade de thon, oignon, œuf & câpres"
+    },
+    "Warm, balsamicostroop, rucola, walnoten": {
+      "en": "Warm, balsamic glaze, arugula, walnuts",
+      "de": "Warm, Balsamico-Creme, Rucola, Walnüsse",
+      "fr": "Chaud, réduction de balsamique, roquette, noix"
+    },
+    "Sla, honing-mosterdsaus": {
+      "en": "Lettuce, honey mustard sauce",
+      "de": "Salat, Honig-Senf-Sauce",
+      "fr": "Salade, sauce miel-moutarde"
+    },
+    "Brood, mosterd, boter": {
+      "en": "Bread, mustard, butter",
+      "de": "Brot, Senf, Butter",
+      "fr": "Pain, moutarde, beurre"
+    },
+    "Kaas, sla, tomaat, komkommer, ui & ei": {
+      "en": "Cheese, lettuce, tomato, cucumber, onion & egg",
+      "de": "Käse, Salat, Tomate, Gurke, Zwiebel & Ei",
+      "fr": "Fromage, salade, tomate, concombre, oignon & œuf"
+    },
+    "Met ketchup": {
+      "en": "With ketchup",
+      "de": "Mit Ketchup",
+      "fr": "Avec ketchup"
+    },
+    "Tomatensoep of uiensoep, Pannenkoek appel & kaneelsuiker OF Pannenkoek spek. Dessert: Dame blanche of Coupe caramel": {
+      "en": "Tomato soup or onion soup, Pancake apple & cinnamon sugar OR Pancake bacon. Dessert: Dame blanche or Caramel sundae",
+      "de": "Tomatensuppe oder Zwiebelsuppe, Pfannkuchen Apfel & Zimtzucker ODER Pfannkuchen Speck. Dessert: Dame blanche oder Karamell-Eisbecher",
+      "fr": "Soupe à la tomate ou soupe à l'oignon, Crêpe pomme & sucre à la cannelle OU Crêpe lardons. Dessert : Dame blanche ou Coupe caramel"
+    },
+    "Kappertjes, gekookt ei, remouladesaus, citroen": {
+      "en": "Capers, boiled egg, remoulade sauce, lemon",
+      "de": "Kapern, gekochtes Ei, Remouladensauce, Zitrone",
+      "fr": "Câpres, œuf dur, sauce rémoulade, citron"
+    },
+    "Tonijn, kappertjes, gekookt ei, citroen": {
+      "en": "Tuna, capers, boiled egg, lemon",
+      "de": "Thunfisch, Kapern, gekochtes Ei, Zitrone",
+      "fr": "Thon, câpres, œuf dur, citron"
+    },
+    "Chilimayonaise, sesamzaad": {
+      "en": "Chili mayonnaise, sesame seeds",
+      "de": "Chilimayonnaise, Sesam",
+      "fr": "Mayonnaise pimentée, graines de sésame"
+    },
+    "Warm, walnoten, balsamicostroop": {
+      "en": "Warm, walnuts, balsamic glaze",
+      "de": "Warm, Walnüsse, Balsamico-Creme",
+      "fr": "Chaud, noix, réduction de balsamique"
+    },
+    "Brood & boter": {
+      "en": "Bread & butter",
+      "de": "Brot & Butter",
+      "fr": "Pain & beurre"
+    },
+    "Brood & boter, gegratineerde kaas, croutons": {
+      "en": "Bread & butter, gratinéed cheese, croutons",
+      "de": "Brot & Butter, überbackener Käse, Croûtons",
+      "fr": "Pain & beurre, fromage gratiné, croûtons"
+    },
+    "Wit of bruin, kruidenboter": {
+      "en": "White or brown, herb butter",
+      "de": "Weiß oder braun, Kräuterbutter",
+      "fr": "Blanche ou brune, beurre aux herbes"
+    },
+    "Satésaus, gefrituurde ui, sla garnituur, kroepoek, friet & mayonaise": {
+      "en": "Satay sauce, fried onions, salad garnish, kroepoek crackers, fries & mayonnaise",
+      "de": "Satay-Sauce, frittierte Zwiebeln, Salatgarnitur, Krupuk, Pommes & Mayonnaise",
+      "fr": "Sauce satay, oignons frits, garniture de salade, chips kroepoek, frites & mayonnaise"
+    },
+    "Remoulade saus, sla garnituur, citroen, friet & mayonaise": {
+      "en": "Remoulade sauce, salad garnish, lemon, fries & mayonnaise",
+      "de": "Remouladensauce, Salatgarnitur, Zitrone, Pommes & Mayonnaise",
+      "fr": "Sauce rémoulade, garniture de salade, citron, frites & mayonnaise"
+    },
+    "Cheddar, sla, tomaat, ui, augurk, ketchup, mayonaise, mosterd, sla garnituur, friet & mayonaise": {
+      "en": "Cheddar, lettuce, tomato, onion, pickle, ketchup, mayonnaise, mustard, salad garnish, fries & mayonnaise",
+      "de": "Cheddar, Salat, Tomate, Zwiebel, Gewürzgurke, Ketchup, Mayonnaise, Senf, Salatgarnitur, Pommes & Mayonnaise",
+      "fr": "Cheddar, salade, tomate, oignon, cornichon, ketchup, mayonnaise, moutarde, garniture de salade, frites & mayonnaise"
+    },
+    "Stokbrood kruidenboter. Pannenkoek naar keuze, OF Fish & Chips, OF Saté van kippendij. Dame Blanche OF Koffie/Thee.": {
+      "en": "Baguette with herb butter. Pancake of your choice, OR Fish & Chips, OR Chicken thigh satay. Dame Blanche OR Coffee/Tea.",
+      "de": "Baguette mit Kräuterbutter. Pfannkuchen nach Wahl, ODER Fish & Chips, ODER Hähnchenschenkel-Satay. Dame Blanche ODER Kaffee/Tee.",
+      "fr": "Baguette au beurre aux herbes. Crêpe au choix, OU Fish & Chips, OU Satay de cuisse de poulet. Dame Blanche OU Café/Thé."
+    },
+    "Mix | Chilisaus | Mayo | Currysaus & Stokbrood met Kruidenboter en Roomboter": {
+      "en": "Mix | Chili Sauce | Mayo | Curry Sauce & Baguette with Herb Butter and Butter",
+      "de": "Mix | Chilisauce | Mayo | Currysauce & Baguette mit Kräuterbutter und Butter",
+      "fr": "Mix | Sauce Chili | Mayo | Sauce Curry & Baguette avec Beurre aux Herbes et Beurre"
+    },
+    "Rundergehakt, Ui, Maïs, Jalapeños, Cheddar, Guacamole & Crème Fraiche": {
+      "en": "Ground Beef, Onion, Corn, Jalapeños, Cheddar, Guacamole & Crème Fraîche",
+      "de": "Rinderhackfleisch, Zwiebel, Mais, Jalapeños, Cheddar, Guacamole & Crème fraîche",
+      "fr": "Bœuf Haché, Oignon, Maïs, Jalapeños, Cheddar, Guacamole & Crème Fraîche"
+    },
+    "Guacamole & Crème Fraiche": {
+      "en": "Guacamole & Crème Fraîche",
+      "de": "Guacamole & Crème fraîche",
+      "fr": "Guacamole & Crème Fraîche"
+    },
+    "Mosterd": {
+      "en": "Mustard",
+      "de": "Senf",
+      "fr": "Moutarde"
+    },
+    "Kruidenboter | Roomboter": {
+      "en": "Herb Butter | Butter",
+      "de": "Kräuterbutter | Butter",
+      "fr": "Beurre aux Herbes | Beurre"
+    },
+    "Aardbei - Banaan": {
+      "en": "Strawberry - Banana",
+      "de": "Erdbeere - Banane",
+      "fr": "Fraise - Banane"
+    },
+    "Ananas - Mango": {
+      "en": "Pineapple - Mango",
+      "de": "Ananas - Mango",
+      "fr": "Ananas - Mangue"
+    },
+    "Mango - Aardbei": {
+      "en": "Mango - Strawberry",
+      "de": "Mango - Erdbeere",
+      "fr": "Mangue - Fraise"
+    },
+    "Normaal (15 stuks) | Groot (20 stuks)": {
+      "en": "Regular (15 pieces) | Large (20 pieces)",
+      "de": "Normal (15 Stück) | Groß (20 Stück)",
+      "fr": "Normal (15 pièces) | Grand (20 pièces)"
+    },
+    "Nutella | Pistachecreme | Pistachenoten | Vanille ijs | Slagroom": {
+      "en": "Nutella | Pistachio Cream | Pistachios | Vanilla Ice Cream | Whipped Cream",
+      "de": "Nutella | Pistaziencreme | Pistazien | Vanilleeis | Sahne",
+      "fr": "Nutella | Crème de Pistache | Pistaches | Glace Vanille | Chantilly"
+    },
+    "Appel | Rozijnen | Apfelkorn | Kaneelsuiker | Vanille ijs | Slagroom": {
+      "en": "Apple | Raisins | Apfelkorn | Cinnamon Sugar | Vanilla Ice Cream | Whipped Cream",
+      "de": "Apfel | Rosinen | Apfelkorn | Zimtzucker | Vanilleeis | Sahne",
+      "fr": "Pomme | Raisins Secs | Apfelkorn | Sucre à la Cannelle | Glace Vanille | Chantilly"
+    },
+    "Aardbeien | Bessenjenever | Vanille ijs | Slagroom": {
+      "en": "Strawberries | Berry Jenever | Vanilla Ice Cream | Whipped Cream",
+      "de": "Erdbeeren | Beerenjenever | Vanilleeis | Sahne",
+      "fr": "Fraises | Genièvre aux Baies | Glace Vanille | Chantilly"
+    },
+    "Warme kersen | Bessenjenever | Vanille ijs | Slagroom": {
+      "en": "Warm Cherries | Berry Jenever | Vanilla Ice Cream | Whipped Cream",
+      "de": "Heiße Kirschen | Beerenjenever | Vanilleeis | Sahne",
+      "fr": "Cerises Chaudes | Genièvre aux Baies | Glace Vanille | Chantilly"
+    },
+    "Appel | Walnoten | Toffee karamelsaus | Karamel roomijs | Slagroom": {
+      "en": "Apple | Walnuts | Toffee Caramel Sauce | Caramel Ice Cream | Whipped Cream",
+      "de": "Apfel | Walnüsse | Toffee-Karamellsauce | Karamell-Rahmeis | Sahne",
+      "fr": "Pomme | Noix | Sauce Caramel Toffee | Crème Glacée Caramel | Chantilly"
+    },
+    "Nutella | Oreo kruimels | Mini marshmallows | Chocolade ijs | Slagroom": {
+      "en": "Nutella | Oreo Crumbs | Mini Marshmallows | Chocolate Ice Cream | Whipped Cream",
+      "de": "Nutella | Oreo-Krümel | Mini-Marshmallows | Schokoladeneis | Sahne",
+      "fr": "Nutella | Éclats d'Oreo | Mini Marshmallows | Glace Chocolat | Chantilly"
+    },
+    "Gekarameliseerde banaan | Pecannoten | Toffee karamelsaus | Karamel roomijs": {
+      "en": "Caramelized Banana | Pecans | Toffee Caramel Sauce | Caramel Ice Cream",
+      "de": "Karamellisierte Banane | Pekannüsse | Toffee-Karamellsauce | Karamell-Rahmeis",
+      "fr": "Banane Caramélisée | Noix de Pécan | Sauce Caramel Toffee | Crème Glacée Caramel"
+    },
+    "Nutella | Toffee karamelsaus | Pinda kruimels | Karamel roomijs": {
+      "en": "Nutella | Toffee Caramel Sauce | Peanut Crumbs | Caramel Ice Cream",
+      "de": "Nutella | Toffee-Karamellsauce | Erdnusskrümel | Karamell-Rahmeis",
+      "fr": "Nutella | Sauce Caramel Toffee | Éclats de Cacahuètes | Crème Glacée Caramel"
+    },
+    "Stroopwafelkruimels | Toffee karamelsaus | Kaneelijs | Slagroom": {
+      "en": "Stroopwafel Crumbs | Toffee Caramel Sauce | Cinnamon Ice Cream | Whipped Cream",
+      "de": "Stroopwafel-Krümel | Toffee-Karamellsauce | Zimteis | Sahne",
+      "fr": "Éclats de Stroopwafel | Sauce Caramel Toffee | Glace Cannelle | Chantilly"
+    },
+    "Koek chunks | Speculoos | Kaneelijs | Slagroom": {
+      "en": "Cookie Chunks | Speculoos | Cinnamon Ice Cream | Whipped Cream",
+      "de": "Keksstücke | Spekulatius | Zimteis | Sahne",
+      "fr": "Morceaux de Biscuit | Spéculoos | Glace Cannelle | Chantilly"
+    },
+    "Gerookte zalm | Sla | Gekookt ei | Ui | Kappers | Citroen | Remouladesaus": {
+      "en": "Smoked Salmon | Lettuce | Boiled Egg | Onion | Capers | Lemon | Remoulade Sauce",
+      "de": "Räucherlachs | Salat | Gekochtes Ei | Zwiebel | Kapern | Zitrone | Remouladensauce",
+      "fr": "Saumon Fumé | Salade | Œuf Dur | Oignon | Câpres | Citron | Sauce Rémoulade"
+    },
+    "Kipsatéspies | Satésaus | Gebakken Ui | Sla | Tomaat | Komkommer | Kroepoek": {
+      "en": "Chicken Satay Skewer | Satay Sauce | Fried Onion | Lettuce | Tomato | Cucumber | Kroepoek Crackers",
+      "de": "Hähnchen-Satayspieß | Satay-Sauce | Röstzwiebeln | Salat | Tomate | Gurke | Krupuk",
+      "fr": "Brochette de Poulet Satay | Sauce Satay | Oignons Frits | Salade | Tomate | Concombre | Chips Kroepoek"
+    },
+    "Kip | Paprika | Ui | Sla | Tomaat | Komkommer | Knoflooksaus": {
+      "en": "Chicken | Bell Pepper | Onion | Lettuce | Tomato | Cucumber | Garlic Sauce",
+      "de": "Hähnchen | Paprika | Zwiebel | Salat | Tomate | Gurke | Knoblauchsauce",
+      "fr": "Poulet | Poivron | Oignon | Salade | Tomate | Concombre | Sauce à l'Ail"
+    },
+    "Courgette | Aubergine | Spinazie | Pecannoten | Balsamicostroop | Sla": {
+      "en": "Zucchini | Eggplant | Spinach | Pecans | Balsamic Glaze | Lettuce",
+      "de": "Zucchini | Aubergine | Spinat | Pekannüsse | Balsamico-Creme | Salat",
+      "fr": "Courgette | Aubergine | Épinards | Noix de Pécan | Réduction de Balsamique | Salade"
+    },
+    "Krokante kip | Sla | Komkommer | Chilimayo | Sesam": {
+      "en": "Crispy Chicken | Lettuce | Cucumber | Chili Mayo | Sesame",
+      "de": "Knuspriges Hähnchen | Salat | Gurke | Chili-Mayo | Sesam",
+      "fr": "Poulet Croustillant | Salade | Concombre | Mayo Pimentée | Sésame"
+    },
+    "Pesto of Truffelmayo | Rucola | Tomaat | Parmezaan | Pijnboompitten": {
+      "en": "Pesto or Truffle Mayo | Arugula | Tomato | Parmesan | Pine Nuts",
+      "de": "Pesto oder Trüffelmayo | Rucola | Tomate | Parmesan | Pinienkerne",
+      "fr": "Pesto ou Mayo à la Truffe | Roquette | Tomate | Parmesan | Pignons de Pin"
+    },
+    "Tortilla chips | Bonen | Jalapeños | Maïs | Gehakt | Ui | Cheddar | Guacamole": {
+      "en": "Tortilla Chips | Beans | Jalapeños | Corn | Minced Meat | Onion | Cheddar | Guacamole",
+      "de": "Tortillachips | Bohnen | Jalapeños | Mais | Hackfleisch | Zwiebel | Cheddar | Guacamole",
+      "fr": "Chips Tortilla | Haricots | Jalapeños | Maïs | Viande Hachée | Oignon | Cheddar | Guacamole"
+    },
+    "Tonijn | Kaas | Tomaat | Ui | Rucola | Italiaanse kruiden": {
+      "en": "Tuna | Cheese | Tomato | Onion | Arugula | Italian Herbs",
+      "de": "Thunfisch | Käse | Tomate | Zwiebel | Rucola | Italienische Kräuter",
+      "fr": "Thon | Fromage | Tomate | Oignon | Roquette | Herbes Italiennes"
+    },
+    "Warme geitenkaas | Spinazie | Walnoten | Rucola | Balsamicostroop": {
+      "en": "Warm Goat Cheese | Spinach | Walnuts | Arugula | Balsamic Glaze",
+      "de": "Warmer Ziegenkäse | Spinat | Walnüsse | Rucola | Balsamico-Creme",
+      "fr": "Chèvre Chaud | Épinards | Noix | Roquette | Réduction de Balsamique"
+    },
+    "Salami | Ham | Champignons | Ui | Tomaat | Mozzarella | Italiaanse kruiden": {
+      "en": "Salami | Ham | Mushrooms | Onion | Tomato | Mozzarella | Italian Herbs",
+      "de": "Salami | Schinken | Pilze | Zwiebel | Tomate | Mozzarella | Italienische Kräuter",
+      "fr": "Salami | Jambon | Champignons | Oignon | Tomate | Mozzarella | Herbes Italiennes"
+    },
+    "Mozzarella | Tomaat | Kappers | Pesto | Rucola | Italiaanse kruiden": {
+      "en": "Mozzarella | Tomato | Capers | Pesto | Arugula | Italian Herbs",
+      "de": "Mozzarella | Tomate | Kapern | Pesto | Rucola | Italienische Kräuter",
+      "fr": "Mozzarella | Tomate | Câpres | Pesto | Roquette | Herbes Italiennes"
+    },
+    "Elke keer wat anders, vraag het aan onze crew!": {
+      "en": "Something different every time, just ask our crew!",
+      "de": "Jedes Mal etwas anderes, fragen Sie unser Team!",
+      "fr": "Chaque fois quelque chose de différent, demandez à notre équipe !"
+    },
+    "Limonade, Appelsap, Fristi of Chocomel Kinderpannenkoek Nutella, Naturel of 10 Poffertjes Kinderijsje met verrassing": {
+      "en": "Lemonade, Apple juice, Fristi or Chocomel Kids' pancake Nutella, Plain or 10 Poffertjes Kids' ice cream with a surprise",
+      "de": "Limonade, Apfelsaft, Fristi oder Chocomel Kinderpfannkuchen Nutella, Natur oder 10 Poffertjes Kindereis mit Überraschung",
+      "fr": "Limonade, Jus de pomme, Fristi ou Chocomel Crêpe enfant Nutella, Nature ou 10 Poffertjes Glace enfant avec surprise"
+    },
+    "1 bol chocolade en vanille ijs, chocoladesaus, brownie, slagroom, mini marshmallows, oreokruimels": {
+      "en": "1 scoop chocolate and vanilla ice cream, chocolate sauce, brownie, whipped cream, mini marshmallows, Oreo crumbs",
+      "de": "1 Kugel Schokoladen- und Vanilleeis, Schokoladensauce, Brownie, Sahne, Mini-Marshmallows, Oreo-Krümel",
+      "fr": "1 boule de glace chocolat et vanille, sauce chocolat, brownie, chantilly, mini marshmallows, éclats d'Oreo"
+    },
+    "2 bollen vanille ijs, slagroom": {
+      "en": "2 scoops vanilla ice cream, whipped cream",
+      "de": "2 Kugeln Vanilleeis, Sahne",
+      "fr": "2 boules de glace vanille, chantilly"
+    },
+    "3 bollen karamel ijs, karamelsaus, slagroom, pecannoten": {
+      "en": "3 scoops caramel ice cream, caramel sauce, whipped cream, pecans",
+      "de": "3 Kugeln Karamelleis, Karamellsauce, Sahne, Pekannüsse",
+      "fr": "3 boules de glace caramel, sauce caramel, chantilly, noix de pécan"
+    },
+    "3 bollen kaneel ijs, karamelsaus, slagroom, stroopwafelkruimels": {
+      "en": "3 scoops cinnamon ice cream, caramel sauce, whipped cream, stroopwafel crumbs",
+      "de": "3 Kugeln Zimteis, Karamellsauce, Sahne, Stroopwafel-Krümel",
+      "fr": "3 boules de glace cannelle, sauce caramel, chantilly, éclats de stroopwafel"
+    },
+    "3 bollen vanille ijs, chocoladesaus, slagroom, amandelschaafsel": {
+      "en": "3 scoops vanilla ice cream, chocolate sauce, whipped cream, flaked almonds",
+      "de": "3 Kugeln Vanilleeis, Schokoladensauce, Sahne, Mandelblättchen",
+      "fr": "3 boules de glace vanille, sauce chocolat, chantilly, amandes effilées"
+    },
+    "2 bollen ijs (vanille en chocolade), slagroom, discospikkels en een verrassing": {
+      "en": "2 scoops ice cream (vanilla and chocolate), whipped cream, rainbow sprinkles and a surprise",
+      "de": "2 Kugeln Eis (Vanille und Schokolade), Sahne, bunte Streusel und eine Überraschung",
+      "fr": "2 boules de glace (vanille et chocolat), chantilly, vermicelles multicolores et une surprise"
+    },
+    "Jameson, koffie, bruine suiker, slagroom": {
+      "en": "Jameson, coffee, brown sugar, whipped cream",
+      "de": "Jameson, Kaffee, brauner Zucker, Sahne",
+      "fr": "Jameson, café, sucre roux, chantilly"
+    },
+    "Grand Marnier, koffie, slagroom": {
+      "en": "Grand Marnier, coffee, whipped cream",
+      "de": "Grand Marnier, Kaffee, Sahne",
+      "fr": "Grand Marnier, café, chantilly"
+    },
+    "Amaretto, koffie, slagroom": {
+      "en": "Amaretto, coffee, whipped cream",
+      "de": "Amaretto, Kaffee, Sahne",
+      "fr": "Amaretto, café, chantilly"
+    },
+    "Tia Maria, koffie, slagroom": {
+      "en": "Tia Maria, coffee, whipped cream",
+      "de": "Tia Maria, Kaffee, Sahne",
+      "fr": "Tia Maria, café, chantilly"
+    },
+    "Liqor 43, koffie, slagroom": {
+      "en": "Liqor 43, coffee, whipped cream",
+      "de": "Liqor 43, Kaffee, Sahne",
+      "fr": "Liqor 43, café, chantilly"
+    },
+    "Jonge Jenever, koffie, slagroom": {
+      "en": "Young Jenever, coffee, whipped cream",
+      "de": "Junger Jenever, Kaffee, Sahne",
+      "fr": "Genièvre jeune, café, chantilly"
+    },
+    "Frisse aroma's, rijpe perzik, citrus": {
+      "en": "Fresh aromas, ripe peach, citrus",
+      "de": "Frische Aromen, reifer Pfirsich, Zitrus",
+      "fr": "Arômes frais, pêche mûre, agrumes"
+    },
+    "Eikenhout, rijpe perzik, tropisch fruit": {
+      "en": "Oak, ripe peach, tropical fruit",
+      "de": "Eichenholz, reifer Pfirsich, tropische Früchte",
+      "fr": "Chêne, pêche mûre, fruits tropicaux"
+    },
+    "Licht fris, citrus- en groene appeltonen": {
+      "en": "Light and fresh, notes of citrus and green apple",
+      "de": "Leicht und frisch, Noten von Zitrus und grünem Apfel",
+      "fr": "Léger et frais, notes d'agrumes et de pomme verte"
+    },
+    "100% Biologisch, appel, peer, limoen": {
+      "en": "100% Organic, apple, pear, lime",
+      "de": "100% Bio, Apfel, Birne, Limette",
+      "fr": "100% Bio, pomme, poire, citron vert"
+    },
+    "Fris, bleekroze, rood fruit, citrus": {
+      "en": "Fresh, pale pink, red fruit, citrus",
+      "de": "Frisch, blassrosa, rote Früchte, Zitrus",
+      "fr": "Frais, rose pâle, fruits rouges, agrumes"
+    },
+    "100% Biologisch rood fruit, aardbei": {
+      "en": "100% Organic, red fruit, strawberry",
+      "de": "100% Bio, rote Früchte, Erdbeere",
+      "fr": "100% Bio, fruits rouges, fraise"
+    },
+    "Licht soepel rood fruit, pepertje": {
+      "en": "Light and smooth, red fruit, a hint of pepper",
+      "de": "Leicht und geschmeidig, rote Früchte, ein Hauch Pfeffer",
+      "fr": "Léger et souple, fruits rouges, touche poivrée"
+    },
+    "100% Biologisch. Donker fruit, kruidig": {
+      "en": "100% Organic. Dark fruit, spicy",
+      "de": "100% Bio. Dunkle Früchte, würzig",
+      "fr": "100% Bio. Fruits noirs, épicé"
+    },
+    "Spek, Kaas, Worstjes, Champignons, Ui, Tomaat en Twee gebakken eieren": {
+      "en": "Bacon, Cheese, Sausages, Mushrooms, Onion, Tomato and Two fried eggs",
+      "de": "Speck, Käse, Würstchen, Pilze, Zwiebel, Tomate und Zwei Spiegeleier",
+      "fr": "Lardons, Fromage, Saucisses, Champignons, Oignon, Tomate et Deux œufs au plat"
+    },
+    "Stokbrood wit of bruin, kruidenboter. Pannenkoek naar keuze, OF Fish & Chips, OF Saté van kippendij. Dame Blanche OF Koffie/Thee.": {
+      "en": "White or brown baguette, herb butter. Pancake of your choice, OR Fish & Chips, OR Chicken thigh satay. Dame Blanche OR Coffee/Tea.",
+      "de": "Baguette weiß oder braun, Kräuterbutter. Pfannkuchen nach Wahl, ODER Fish & Chips, ODER Hähnchenschenkel-Satay. Dame Blanche ODER Kaffee/Tee.",
+      "fr": "Baguette blanche ou brune, beurre aux herbes. Crêpe au choix, OU Fish & Chips, OU Satay de cuisse de poulet. Dame Blanche OU Café/Thé."
+    },
+    "Gekarameliseerde banaan | Pecannoten | Toffee karamelsaus | Karamel roomijs | Slagroom": {
+      "en": "Caramelized Banana | Pecans | Toffee Caramel Sauce | Caramel Ice Cream | Whipped Cream",
+      "de": "Karamellisierte Banane | Pekannüsse | Toffee-Karamellsauce | Karamell-Rahmeis | Sahne",
+      "fr": "Banane Caramélisée | Noix de Pécan | Sauce Caramel Toffee | Crème Glacée Caramel | Chantilly"
+    }
+  }
+}

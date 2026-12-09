@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-09: before/after audit, speed, findability
+
+### Done
+- **Before/after audit** of the live WordPress sites vs the new builds: `reports/before-after.md` (+ raw JSON).
+  Average over 8 page pairs (Lighthouse mobile): performance 35 → 98, LCP 9.5 s → 2.2 s, weight 3.2 MB → 255 KB, requests 108 → 16, accessibility 83 → 100, SEO 96 → 100.
+  - `scripts/audit.mjs`: Lighthouse mobile (median of 3 runs), on-page SEO, robots/sitemap/llms.txt/404/HSTS/TTFB. Rerun after go-live with `AFTER_*` set to the real domains and `--side after`.
+  - `scripts/check-migration.mjs`: every URL in the old WordPress sitemaps must end on a 200 on the new site. Result: 54/55, the 1 miss is the intended 410 (`/elementor-313/`).
+  - `scripts/audit-report.mjs`: turns the JSON into the Markdown report.
+- **`npm run check`** works again (`scripts/check-dist.mjs` was missing): titles ≤ 60, descriptions 70–160, 1 h1, canonical, lang, alt, unique titles, no broken internal or cross-domain links.
+- **Menu in English, German and French** on both location sites: `/en/menu/`, `/de/menu/`, `/fr/menu/`. Same `menu.json` (unchanged), translations in `src/data/menuI18n.json`, keyed by the Dutch text; missing text falls back to Dutch. hreflang between the 4 menus, the flag switcher stays on the menu, the language landing pages link to their own menu, Menu schema per language.
+- **Hero on phones**: a 3:5 crop from the original photo instead of the 16:9 file. Phones showed only 1/3 of a 1280×720 image, so it was soft and heavy. Now sharper with fewer bytes. Desktop unchanged.
+- **Sitemap**: `lastmod` for blog posts and tips (from `published`/`updated`).
+- **"Den Haag"** in the Scheveningen intro and the "Waar zitten jullie?" answer (Scheveningen is part of Den Haag; people search "pannenkoeken Den Haag").
+- Redirect `/restaurant-rolstoeltoegankelijk` (Scheveningen) now goes to the homepage (wheelchair FAQ), not to `/terras/`.
+- llms.txt lists the translated menus.
+
+### Seen on the live sites (for the owner / HorecaFront)
+- Microsoft Clarity and Google Ads remarketing fire on page load, before consent (confirmed in the audit network log).
+
 ## 2026-12-08 (night): "Sinds 1973", be the AI answer for "beste pannenkoeken"
 
 ### Done

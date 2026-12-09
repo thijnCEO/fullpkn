@@ -2,20 +2,63 @@
 import Base from '../layouts/Base.astro';
 import { locations } from '../data/locations';
 import menu from '../data/menu.json';
+import menuI18n from '../data/menuI18n.json';
+import { LANGS, type Lang } from '../i18n';
 
-interface Props { k: 'scheveningen' | 'noordwijk' }
-const { k } = Astro.props;
+// The menu itself lives in menu.json (Dutch, owner-managed). Translations for /en/ /de/ /fr/menu/ live in
+// menuI18n.json, keyed by the Dutch text. A missing translation falls back to the Dutch text.
+interface Props { k: 'scheveningen' | 'noordwijk'; lang?: Lang }
+const { k, lang = 'nl' } = Astro.props;
 const l = locations[k];
 type Item = { name: string; desc?: string | null; prices?: number[]; price?: string | null };
 type Group = { title: string | null; items: Item[] };
 type Section = { title: string; note?: string | null; groups: Group[] };
-const sections = (menu as Record<string, Section[]>)[k];
+type Dict = Record<string, Partial<Record<Lang, string>>>;
+const tr = (kind: keyof typeof menuI18n, nl: string) => (lang === 'nl' ? nl : (menuI18n[kind] as Dict)[nl]?.[lang] ?? nl);
+const sections = (menu as Record<string, Section[]>)[k].map((s) => ({
+  title: tr('sections', s.title),
+  note: s.note ? tr('notes', s.note) : null,
+  groups: s.groups.map((g) => ({
+    title: g.title ? tr('groups', g.title) : null,
+    items: g.items.map((i) => ({ ...i, name: tr('names', i.name), desc: i.desc ? tr('descs', i.desc) : null })),
+  })),
+}));
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
-const eur = (n: number) => n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const locale = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' }[lang];
+const eur = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const clean = (s: string) => s.replace(/^"|"$/g, '').replace(/^"(.*)"$/, '$1');
+const place = l.shortName;
+const ui = {
+  nl: {
+    title: `Menukaart ${place} | ’t Pannekoekenhuisje`,
+    description: `De menukaart van ’t Pannekoekenhuisje ${place}: ontbijt, lunch, zoete en hartige pannenkoeken, poffertjes, kindermenu, desserts en drankjes.`,
+    h1: 'Menukaart', lede: 'Elke pannenkoek is ook in kinderformaat en glutenvrij te bestellen. Allergieën of dieetwensen? Meld het bij het bestellen.',
+    book: 'Reserveer een tafel', toc: 'Onderdelen van de menukaart', foot: 'Prijzen in euro’s, inclusief btw. Wijzigingen voorbehouden.', name: `Menukaart ${l.name}`,
+  },
+  en: {
+    title: `Menu ${place}: Dutch pancakes | ’t Pannekoekenhuisje`,
+    description: `The menu of ’t Pannekoekenhuisje ${place}: breakfast, lunch, sweet and savory Dutch pancakes, poffertjes, kids’ menu, desserts and drinks, with prices.`,
+    h1: 'Menu', lede: 'Every pancake is also available in kids’ size and gluten-free. Allergies or dietary needs? Tell us when you order.',
+    book: 'Book a table', toc: 'Menu sections', foot: 'Prices in euros, including VAT. Subject to change.', name: `Menu ${l.name}`,
+  },
+  de: {
+    title: `Speisekarte ${place}: Pfannkuchen | Pannekoekenhuisje`,
+    description: `Speisekarte von ’t Pannekoekenhuisje ${place}: Frühstück, Lunch, süße und herzhafte Pfannkuchen, Poffertjes, Kindermenü und Getränke, mit Preisen.`,
+    h1: 'Speisekarte', lede: 'Jeden Pfannkuchen gibt es auch in Kindergröße und glutenfrei. Allergien oder Ernährungswünsche? Sagen Sie es uns bei der Bestellung.',
+    book: 'Tisch reservieren', toc: 'Bereiche der Speisekarte', foot: 'Preise in Euro, inklusive MwSt. Änderungen vorbehalten.', name: `Speisekarte ${l.name}`,
+  },
+  fr: {
+    title: `Carte ${place} : crêpes | ’t Pannekoekenhuisje`,
+    description: `La carte de ’t Pannekoekenhuisje ${place} : petit-déjeuner, déjeuner, crêpes sucrées et salées, poffertjes, menu enfant et boissons, avec prix.`,
+    h1: 'Carte', lede: 'Chaque crêpe existe aussi en taille enfant et sans gluten. Allergies ou régime particulier ? Dites-le-nous à la commande.',
+    book: 'Réserver une table', toc: 'Rubriques de la carte', foot: 'Prix en euros, TVA comprise. Sous réserve de modifications.', name: `Carte ${l.name}`,
+  },
+}[lang];
 const site = `${l.url}`;
+const menuPath = (x: Lang) => (x === 'nl' ? '/menu/' : `/${x}/menu/`);
+const alternates = Object.fromEntries(LANGS.map((x) => [x, `${site}${menuPath(x)}`]));
 const jsonLd = [{
-  '@type': 'Menu', '@id': `${site}/menu/#menu`, name: `Menukaart ${l.name}`, inLanguage: 'nl-NL',
+  '@type': 'Menu', '@id': `${site}${menuPath(lang)}#menu`, name: ui.name, inLanguage: locale,
   hasMenuSection: sections.map((s) => ({
     '@type': 'MenuSection', name: s.title,
     hasMenuItem: s.groups.flatMap((g) => g.items).map((i) => ({
@@ -25,20 +68,16 @@ const jsonLd = [{
   })),
 }];
 ---
-<Base
-  title={`Menukaart ${l.shortName} | ’t Pannekoekenhuisje`}
-  description={`De menukaart van ’t Pannekoekenhuisje ${l.shortName}: ontbijt, lunch, zoete en hartige pannenkoeken, poffertjes, kindermenu, desserts en drankjes.`}
-  jsonLd={jsonLd}
->
+<Base title={ui.title} description={ui.description} jsonLd={jsonLd} lang={lang} alternates={alternates}>
   <div class="wrap page">
     <header class="head">
-      <p class="eyebrow kicker">’t Pannekoekenhuisje {l.shortName}</p>
-      <h1 class="script">Menukaart</h1>
-      <p class="lede">Elke pannenkoek is ook in kinderformaat en glutenvrij te bestellen. Allergieën of dieetwensen? Meld het bij het bestellen.</p>
-      <a class="btn" href="/contact/" data-reserveer={k}>Reserveer een tafel</a>
+      <p class="eyebrow kicker">’t Pannekoekenhuisje {place}</p>
+      <h1 class="script">{ui.h1}</h1>
+      <p class="lede">{ui.lede}</p>
+      <a class="btn" href="/contact/" data-reserveer={k}>{ui.book}</a>
     </header>
 
-    <nav class="toc" aria-label="Onderdelen van de menukaart">
+    <nav class="toc" aria-label={ui.toc}>
       <ul>{sections.map((s) => <li><a href={`#${slug(s.title)}`}>{s.title}</a></li>)}</ul>
     </nav>
 
@@ -64,7 +103,7 @@ const jsonLd = [{
         </section>
       ))}
     </div>
-    <p class="caption foot">Prijzen in euro’s, inclusief btw. Wijzigingen voorbehouden.</p>
+    <p class="caption foot">{ui.foot}</p>
   </div>
 </Base>
 

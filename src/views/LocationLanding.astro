@@ -35,6 +35,7 @@ const eur = (v: string) => v.replace(/^(\d+)\.(\d{2})/, '$1,$2');
 
 // Language pages link to each other (hreflang); Dutch intent pages link to the other Dutch pages.
 const isLangPage = p.lang !== 'nl';
+const menuHref = isLangPage ? `/${p.lang}/menu/` : '/menu/';
 const alternates = isLangPage
   ? Object.fromEntries(LANGS.filter((x) => x === 'nl' || all.some((a) => a.slug === x)).map((x) => [x, `${l.url}${langPath(x)}`]))
   : undefined;
@@ -56,7 +57,7 @@ const jsonLd: Record<string, unknown>[] = [
 ---
 <Base title={p.title} description={p.description} image={p.hero.src} imageAlt={p.hero.alt} jsonLd={jsonLd} lang={p.lang} alternates={alternates}>
   <Hero size="compact" image={p.hero.src} position={p.hero.position} location={l} pre={p.pre} place={l.shortName} tagline={p.tagline} call={u.call} lang={p.lang}
-    primary={{ label: u.book, href: '/contact/' }} secondary={{ label: u.menu, href: '/menu/' }} />
+    primary={{ label: u.book, href: '/contact/' }} secondary={{ label: u.menu, href: menuHref }} />
 
   <div class="wrap section body">
     <nav class="crumbs" aria-label="Breadcrumb"><a href={langPath(p.lang)}>{u.home}</a> <span aria-hidden="true">/</span> <span>{p.nav}</span></nav>
@@ -80,7 +81,7 @@ const jsonLd: Record<string, unknown>[] = [
             <li><div class="mi-head"><strong>{clean(i.name)}</strong>{i.price && <span class="price">€ {eur(i.price)}</span>}</div>{i.desc && <p>{i.desc}</p>}</li>
           ))}
         </ul>
-        <a class="btn btn--line" href="/menu/">{u.menu}</a>
+        <a class="btn btn--line" href={menuHref}>{u.menu}</a>
       </section>
     )}
 
