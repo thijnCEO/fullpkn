@@ -41,7 +41,9 @@ for (const site of sites) {
     if (titles.has(title)) err(page, `duplicate title with ${titles.get(title)}`); else titles.set(title, page);
     const h1 = (html.replace(/<script[\s\S]*?<\/script>/g, '').match(/<h1[\s>]/g) || []).length;
     if (h1 !== 1) err(page, `${h1} h1`);
-    if (!/<link rel="canonical"/.test(html)) err(page, 'no canonical');
+    const noindex = /<meta name="robots" content="noindex/.test(html);
+    if (!noindex && !/<link rel="canonical"/.test(html)) err(page, 'no canonical');
+    if (noindex && /<link rel="canonical"/.test(html)) err(page, 'canonical on a noindex page');
     if (!/<html lang="/.test(html)) err(page, 'no lang');
     for (const img of html.match(/<img\b[^>]*>/g) || []) if (!/\balt(=|\s|>|\/)/.test(img)) err(page, `img without alt: ${img.slice(0, 80)}`);
     for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {

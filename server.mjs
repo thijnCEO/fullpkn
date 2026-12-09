@@ -20,6 +20,9 @@ const redirectsFile = join(root, 'redirects', `${SITE}.json`);
 const redirects = existsSync(redirectsFile) ? JSON.parse(readFileSync(redirectsFile, 'utf8')) : {};
 const gone = new Set(redirects['410'] || []);
 delete redirects['410'];
+// Whole old sub-sites (e.g. www.hetpannekoekenhuisje.nl/noordwijk/…): anything not listed goes to the prefix target.
+const prefixes = Object.entries(redirects.prefix || {});
+delete redirects.prefix;
 const { handler } = await import(join(dist, 'server/entry.mjs'));
 const notFound = readFileSync(join(dist, 'client/404.html'), 'utf8');
 
@@ -51,6 +54,10 @@ app.use((req, res, next) => {
   if (gone.has(p)) return res.status(410).type('html').send(notFound);
   const to = redirects[p];
   if (to) return res.redirect(301, to);
+  const pre = prefixes.find(([k]) => (p + '/').startsWith(k));
+  if (pre) return res.redirect(301, pre[1]);
+  // /x/index.html duplicates /x/
+  if (p === '/index.html' || p.endsWith('/index.html')) return res.redirect(301, p.slice(0, -'index.html'.length));
   // WordPress leftovers: feeds, admin, uploads, query-string pages
   if (/^\/(wp-(admin|login|content|includes|json)|xmlrpc\.php|feed|comments\/feed)(\/|$)/.test(p) || req.query.p || req.query.page_id) {
     return res.status(410).type('html').send(notFound);

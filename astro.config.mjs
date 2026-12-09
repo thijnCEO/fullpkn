@@ -5,6 +5,7 @@ import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, statSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { rehypeLocLinks } from './src/lib/locLink.ts';
 
 const SITE = process.env.SITE || 'pannekoekenhuisje';
 const SITES = JSON.parse(readFileSync(new URL('./src/config/sites.json', import.meta.url)));
@@ -46,6 +47,7 @@ function postDates() {
 const POST_DATES = postDates();
 
 export default defineConfig({
+  markdown: { rehypePlugins: [rehypeLocLinks] },
   site: SITES[SITE].url,
   outDir: `./dist/${SITE}`,
   trailingSlash: 'always',

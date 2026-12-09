@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-09T16:17:13.756Z",
+  "sites": {
+    "hetpannekoekenhuisje.nl": {
+      "total": 1,
+      "ok": 1,
+      "bad": [],
+      "rows": [
+        {
+          "old": "/",
+          "final": 200,
+          "chain": [
+            200
+          ],
+          "to": "/"
+        }
+      ]
+    },
+    "hetpannekoekenhuisjescheveningen.nl": {
+      "total": 28,
+      "ok": 27,
+      "bad": [
+        {
+          "old": "/elementor-313/",
+          "final": 410,
+          "chain": [
+            410
+          ],
+          "to": "/elementor-313/"
+        }
+      ],
+      "rows": [
+        {
+          "old": "/elementor-313/",
+          "final": 410,
+          "chain": [
+            410
+          ],
+          "to": "/elementor-313/"
+        },
+        {
+          "old": "/contact/",
+          "final": 200,
+          "chain": [
+            200
+          ],
+          "to": "/contact/"
+        },
+        {
+          "old": "/",
+          "final": 200,
+          "chain": [
+            200
+          ],
+          "to": "/"
+        },
+        {
+          "old": "/veel-gestelde-vragen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/#faq-titel"
+        },
+        {
+          "old": "/feesten-en-partijen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/groepen/"
+        },
+        {
+          "old": "/kinderfeestje-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/ontbijten-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/ontbijt/"
+        },
+        {
+          "old": "/lunchen-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/menu/#lunchbroodjes"
+        },
+        {
+          "old": "/poffertjes-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/menu/#poffertjes"
+        },
+        {
+          "old": "/uit-eten-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/"
+        },
+        {
+          "old": "/diner-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/menu/#hoofdgerechten"
+        },
+        {
+          "old": "/restaurant-met-speelhoek/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/uit-eten-en-bioscoop-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/theater-en-bioscoop/"
+        },
+        {
+          "old": "/pannenkoeken-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/menu/#klassieke-pannenkoeken"
+        },
+        {
+          "old": "/restaurant-met-hond/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/terras/"
+        },
+        {
+          "old": "/pannenkoeken-eten-met-kinderen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/theatermenu-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/theater-en-bioscoop/"
+        },
+        {
+          "old": "/restaurant-rolstoeltoegankelijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/"
+        },
+        {
+          "old": "/kindvriendelijk-restaurant-scheveningen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/arrangementen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/groepen/"
+        },
+        {
+          "old": "/pannenkoeken-nu-en-vroeger/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/pannenkoeken-nu-en-vroeger/"
+        },
+        {
+          "old": "/nederlandse-pannenkoeken-en-amerikaanse-pancakes/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/nederlandse-pannenkoeken-en-amerikaanse-pancakes/"
+        },
+        {
+          "old": "/het-traditionele-recept/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/het-traditionele-recept/"
+        },
+        {
+          "old": "/de-pannekoeken-blog/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/"
+        },
+        {
+          "old": "/algemene-voorwaarden/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/algemene-voorwaarden/"
+        },
+        {
+          "old": "/privacy-policy-2/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/privacy/"
+        },
+        {
+          "old": "/cookie-policy/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/cookies/"
+        },
+        {
+          "old": "/menu/",
+          "final": 200,
+          "chain": [
+            200
+          ],
+          "to": "/menu/"
+        }
+      ]
+    },
+    "hetpannekoekenhuisjenoordwijk.nl": {
+      "total": 26,
+      "ok": 26,
+      "bad": [],
+      "rows": [
+        {
+          "old": "/",
+          "final": 200,
+          "chain": [
+            200
+          ],
+          "to": "/"
+        },
+        {
+          "old": "/ons-ontbijtbuffet/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/ontbijt/"
+        },
+        {
+          "old": "/pannenkoeken-nu-en-vroeger/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/pannenkoeken-nu-en-vroeger/"
+        },
+        {
+          "old": "/het-traditionele-recept/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/het-traditionele-recept/"
+        },
+        {
+          "old": "/nederlandse-pannenkoeken-en-amerikaanse-pancakes/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/nederlandse-pannenkoeken-en-amerikaanse-pancakes/"
+        },
+        {
+          "old": "/contact/",
+          "final": 200,
+          "chain": [
+            200
+          ],
+          "to": "/contact/"
+        },
+        {
+          "old": "/feesten-en-partijen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/groepen/"
+        },
+        {
+          "old": "/veel-gestelde-vragen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/#faq-titel"
+        },
+        {
+          "old": "/de-pannenkoeken-blog/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/verhalen/"
+        },
+        {
+          "old": "/kindvriendelijk-restaurant-noordwijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/uit-eten-noordwijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/"
+        },
+        {
+          "old": "/ontbijt-noordwijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/ontbijt/"
+        },
+        {
+          "old": "/restaurant-familie/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/lunch-noordwijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/menu/#lunchbroodjes"
+        },
+        {
+          "old": "/poffertjes-eten-noordwijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/menu/#poffertjes"
+        },
+        {
+          "old": "/kinderfeestje-noordwijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/pannenkoeken-eten-noordwijk/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/menu/#klassieke-pannenkoeken"
+        },
+        {
+          "old": "/restaurant-met-terras/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/terras/"
+        },
+        {
+          "old": "/pannenkoeken-eten-met-kinderen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/kinderen/"
+        },
+        {
+          "old": "/arrangementen/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/groepen/"
+        },
+        {
+          "old": "/home-english/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/en/"
+        },
+        {
+          "old": "/home-deutsch/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/de/"
+        },
+        {
+          "old": "/privacy-policy/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/privacy/"
+        },
+        {
+          "old": "/cookie-policy/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/cookies/"
+        },
+        {
+          "old": "/algemene-voorwaarden/",
+          "final": 200,
+          "chain": [
+            301,
+            200
+          ],
+          "to": "/algemene-voorwaarden/"
+        },
+        {
+          "old": "/menu/",
+          "final": 200,
+          "chain": [
+            200
+          ],
+          "to": "/menu/"
+        }
+      ]
+    }
+  }
+}

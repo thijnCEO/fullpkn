@@ -3,6 +3,15 @@
 ## 2026-12-09: before/after audit, speed, findability
 
 ### Done
+- **Main site go-live check** (hetpannekoekenhuisje.nl goes live first):
+  - 7 links from the main site to location pages gave 404 on the current WordPress sites (`/groepen/`, `/kinderen/`, `/terras/`, `/theater-en-bioscoop/`, `/menu/#poffertjes`). `src/lib/locLink.ts` (+ rehype plugin for Markdown) now links to the existing WordPress URL. All 17 location links: 200, no redirect. Build with `LOCATIONS_LIVE=1` once the location sites are live.
+  - Old sub-site `www.hetpannekoekenhuisje.nl/noordwijk/…` (38 indexed URLs) would have become 404: now 301 to the matching Noordwijk page or story, 410 for dead pages. New `prefix` rule in the redirects JSON catches the rest of `/noordwijk/` and `/scheveningen/`.
+  - `/noordwijk/arrangementen` now goes to a URL that exists today.
+  - `/…/index.html` now 301s to `/…/` (no duplicate URL).
+  - 404 page: no canonical (it is noindex). `check-dist` enforces this.
+  - Added `/favicon.ico` (16/32/48).
+  - Homepage photos: tighter `widths`/`sizes` on mobile (Lighthouse waste 80 → 35 KB).
+  - Result: Lighthouse SEO 100 and performance 98–100 on 6 main pages; 0 broken internal or location links.
 - **Before/after audit** of the live WordPress sites vs the new builds: `reports/before-after.md` (+ raw JSON).
   Average over 8 page pairs (Lighthouse mobile): performance 35 → 99, LCP 9.5 s → 2.1 s, weight 3.2 MB → 242 KB, requests 108 → 16, accessibility 83 → 100, SEO 96 → 100.
   - `scripts/audit.mjs`: Lighthouse mobile (median of 3 runs), on-page SEO, robots/sitemap/llms.txt/404/HSTS/TTFB. Rerun after go-live with `AFTER_*` set to the real domains and `--side after`.

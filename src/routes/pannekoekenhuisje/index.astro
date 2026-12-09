@@ -20,6 +20,7 @@ import stoelen from '../../assets/photos/gingham-stoelen.jpg';
 import { vacature } from '../../data/vacature';
 import { landings } from '../../data/landingPages';
 import Heritage from '../../components/Heritage.astro';
+import { locLink } from '../../lib/locLink';
 import { SINCE, YEARS_ROUND, VEP, pancakeCount, sinceFaq } from '../../data/brand';
 
 const MAIN = 'https://hetpannekoekenhuisje.nl';
@@ -99,7 +100,7 @@ const jsonLd = [
       {vestigingen.map((v) => (
         <article id={v.l.key} class="loc" aria-labelledby={`h-${v.l.key}`}>
           <a class="loc-photo-link" href={`${v.l.url}/`} tabindex="-1" aria-hidden="true">
-            <Picture class="loc-photo" src={v.photo} alt={v.alt} widths={[480, 720, 960, 1200]} sizes="(min-width: 900px) 560px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" />
+            <Picture class="loc-photo" src={v.photo} alt={v.alt} widths={[400, 560, 640, 800, 1120]} sizes="(min-width: 900px) 560px, calc(100vw - 40px)" formats={['avif', 'webp']} fallbackFormat="jpg" />
           </a>
           <div class="loc-body">
             <h3 id={`h-${v.l.key}`} class="script">{v.l.shortName}</h3>
@@ -112,7 +113,7 @@ const jsonLd = [
             </ul>
             <ul class="loc-links" aria-label={`Meer over ${v.l.shortName}`}>
               <li><a href={`${v.l.url}/menu/`}>Menukaart</a></li>
-              {landings[v.l.key as 'scheveningen' | 'noordwijk'].filter((x) => x.lang === 'nl').map((x) => <li><a href={`${v.l.url}/${x.slug}/`}>{x.nav}</a></li>)}
+              {landings[v.l.key as 'scheveningen' | 'noordwijk'].filter((x) => x.lang === 'nl').map((x) => <li><a href={locLink(`${v.l.url}/${x.slug}/`)}>{x.nav}</a></li>)}
             </ul>
             <div class="actions">
               <a class="btn" href={`${v.l.url}/contact/`} data-reserveer={v.l.key}>Reserveer in {v.l.shortName}</a>
@@ -135,7 +136,7 @@ const jsonLd = [
     <ul class="sfeer" aria-label="Foto’s van onze restaurants">
       {sfeer.map((f, i) => (
         <li class={i === 0 ? 'big' : undefined}>
-          <Picture src={f.src} alt={f.alt} widths={i === 0 ? [480, 800, 1200] : [360, 560, 720]} sizes={i === 0 ? '(min-width: 760px) 50vw, 100vw' : '(min-width: 760px) 25vw, 50vw'} formats={['avif', 'webp']} fallbackFormat="jpg" />
+          <Picture src={f.src} alt={f.alt} widths={i === 0 ? [400, 640, 800, 1200] : [240, 360, 560, 720]} sizes={i === 0 ? '(min-width: 760px) 50vw, 100vw' : '(min-width: 760px) 25vw, 50vw'} formats={['avif', 'webp']} fallbackFormat="jpg" />
         </li>
       ))}
     </ul>
