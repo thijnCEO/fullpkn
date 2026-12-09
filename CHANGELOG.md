@@ -4,7 +4,7 @@
 
 ### Done
 - **Before/after audit** of the live WordPress sites vs the new builds: `reports/before-after.md` (+ raw JSON).
-  Average over 8 page pairs (Lighthouse mobile): performance 35 → 98, LCP 9.5 s → 2.2 s, weight 3.2 MB → 255 KB, requests 108 → 16, accessibility 83 → 100, SEO 96 → 100.
+  Average over 8 page pairs (Lighthouse mobile): performance 35 → 99, LCP 9.5 s → 2.1 s, weight 3.2 MB → 242 KB, requests 108 → 16, accessibility 83 → 100, SEO 96 → 100.
   - `scripts/audit.mjs`: Lighthouse mobile (median of 3 runs), on-page SEO, robots/sitemap/llms.txt/404/HSTS/TTFB. Rerun after go-live with `AFTER_*` set to the real domains and `--side after`.
   - `scripts/check-migration.mjs`: every URL in the old WordPress sitemaps must end on a 200 on the new site. Result: 54/55, the 1 miss is the intended 410 (`/elementor-313/`).
   - `scripts/audit-report.mjs`: turns the JSON into the Markdown report.

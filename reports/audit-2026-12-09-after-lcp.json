@@ -1,0 +1,506 @@
+{
+  "date": "2026-12-09T15:17:54.846Z",
+  "runs": 3,
+  "sites": {
+    "main": {
+      "after": {
+        "base": "http://localhost:4321",
+        "robots": 200,
+        "sitemap": 200,
+        "llmsTxt": 200,
+        "status404": 404,
+        "httpToHttps": "n/a (local)",
+        "wwwToApex": "n/a (local)",
+        "compression": "br",
+        "htmlKbCompressed": 20,
+        "ttfbMs": 3,
+        "hsts": true
+      }
+    },
+    "scheveningen": {
+      "after": {
+        "base": "http://localhost:4322",
+        "robots": 200,
+        "sitemap": 200,
+        "llmsTxt": 200,
+        "status404": 404,
+        "httpToHttps": "n/a (local)",
+        "wwwToApex": "n/a (local)",
+        "compression": "br",
+        "htmlKbCompressed": 19,
+        "ttfbMs": 3,
+        "hsts": true
+      }
+    },
+    "noordwijk": {
+      "after": {
+        "base": "http://localhost:4323",
+        "robots": 200,
+        "sitemap": 200,
+        "llmsTxt": 200,
+        "status404": 404,
+        "httpToHttps": "n/a (local)",
+        "wwwToApex": "n/a (local)",
+        "compression": "br",
+        "htmlKbCompressed": 19,
+        "ttfbMs": 3,
+        "hsts": true
+      }
+    }
+  },
+  "pages": [
+    {
+      "site": "main",
+      "name": "Home",
+      "after": {
+        "url": "http://localhost:4321/",
+        "status": 200,
+        "seo": {
+          "title": "Pannenkoeken in Scheveningen & Noordwijk | Pannekoekenhuisje",
+          "titleLen": 60,
+          "descLen": 156,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 12,
+          "hreflang": 0,
+          "schema": [
+            "Answer",
+            "EntryPoint",
+            "FAQPage",
+            "FoodEstablishmentReservation",
+            "GeoCoordinates",
+            "LocationFeatureSpecification",
+            "OpeningHoursSpecification",
+            "Organization",
+            "PostalAddress",
+            "Question",
+            "ReserveAction",
+            "Restaurant",
+            "WebSite"
+          ],
+          "imgs": 40,
+          "imgNoAlt": 0,
+          "words": 1074,
+          "internalLinks": 12,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 98,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "fcp": 1214,
+          "lcp": 2264,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1214,
+          "tti": 2279,
+          "kb": 391,
+          "requests": 16,
+          "thirdParty": 0,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            98,
+            98,
+            98
+          ]
+        }
+      }
+    },
+    {
+      "site": "scheveningen",
+      "name": "Home",
+      "after": {
+        "url": "http://localhost:4322/",
+        "status": 200,
+        "seo": {
+          "title": "Pannenkoeken eten in Scheveningen | ’t Pannekoekenhuisje",
+          "titleLen": 56,
+          "descLen": 154,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 10,
+          "hreflang": 13,
+          "schema": [
+            "Answer",
+            "EntryPoint",
+            "FAQPage",
+            "FoodEstablishmentReservation",
+            "GeoCoordinates",
+            "LocationFeatureSpecification",
+            "OpeningHoursSpecification",
+            "Organization",
+            "PostalAddress",
+            "Question",
+            "ReserveAction",
+            "Restaurant"
+          ],
+          "imgs": 35,
+          "imgNoAlt": 0,
+          "words": 773,
+          "internalLinks": 12,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "fcp": 1205,
+          "lcp": 2030,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1205,
+          "tti": 2038,
+          "kb": 305,
+          "requests": 18,
+          "thirdParty": 0,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "site": "scheveningen",
+      "name": "Menu",
+      "after": {
+        "url": "http://localhost:4322/menu/",
+        "status": 200,
+        "seo": {
+          "title": "Menukaart Scheveningen | ’t Pannekoekenhuisje",
+          "titleLen": 45,
+          "descLen": 144,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 27,
+          "hreflang": 13,
+          "schema": [
+            "Menu",
+            "MenuItem",
+            "MenuSection",
+            "Offer"
+          ],
+          "imgs": 25,
+          "imgNoAlt": 0,
+          "words": 1594,
+          "internalLinks": 6,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "fcp": 1202,
+          "lcp": 1877,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1202,
+          "tti": 1885,
+          "kb": 157,
+          "requests": 9,
+          "thirdParty": 0,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "site": "scheveningen",
+      "name": "Contact",
+      "after": {
+        "url": "http://localhost:4322/contact/",
+        "status": 200,
+        "seo": {
+          "title": "Contact en reserveren | ’t Pannekoekenhuisje Scheveningen",
+          "titleLen": 57,
+          "descLen": 138,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 6,
+          "hreflang": 8,
+          "schema": [
+            "EntryPoint",
+            "FoodEstablishmentReservation",
+            "GeoCoordinates",
+            "LocationFeatureSpecification",
+            "OpeningHoursSpecification",
+            "Organization",
+            "PostalAddress",
+            "ReserveAction",
+            "Restaurant"
+          ],
+          "imgs": 29,
+          "imgNoAlt": 0,
+          "words": 283,
+          "internalLinks": 6,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 99,
+          "a11y": 100,
+          "bp": 96,
+          "seo": 100,
+          "fcp": 906,
+          "lcp": 2031,
+          "tbt": 0,
+          "cls": 0,
+          "si": 906,
+          "tti": 2039,
+          "kb": 192,
+          "requests": 21,
+          "thirdParty": 4,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "site": "scheveningen",
+      "name": "Kinderen",
+      "after": {
+        "url": "http://localhost:4322/kinderen/",
+        "status": 200,
+        "seo": {
+          "title": "Kindvriendelijk restaurant Scheveningen | Kinderfeestjes",
+          "titleLen": 56,
+          "descLen": 153,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 12,
+          "hreflang": 8,
+          "schema": [
+            "Answer",
+            "BreadcrumbList",
+            "FAQPage",
+            "ListItem",
+            "Question",
+            "WebPage"
+          ],
+          "imgs": 27,
+          "imgNoAlt": 0,
+          "words": 551,
+          "internalLinks": 11,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "fcp": 1206,
+          "lcp": 2031,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1206,
+          "tti": 2038,
+          "kb": 214,
+          "requests": 12,
+          "thirdParty": 0,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "site": "noordwijk",
+      "name": "Home",
+      "after": {
+        "url": "http://localhost:4323/",
+        "status": 200,
+        "seo": {
+          "title": "Pannenkoeken eten in Noordwijk | ’t Pannekoekenhuisje",
+          "titleLen": 53,
+          "descLen": 151,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 10,
+          "hreflang": 13,
+          "schema": [
+            "Answer",
+            "EntryPoint",
+            "FAQPage",
+            "FoodEstablishmentReservation",
+            "GeoCoordinates",
+            "LocationFeatureSpecification",
+            "OpeningHoursSpecification",
+            "Organization",
+            "PostalAddress",
+            "Question",
+            "ReserveAction",
+            "Restaurant"
+          ],
+          "imgs": 35,
+          "imgNoAlt": 0,
+          "words": 758,
+          "internalLinks": 11,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 98,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "fcp": 1207,
+          "lcp": 2407,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1207,
+          "tti": 2422,
+          "kb": 328,
+          "requests": 18,
+          "thirdParty": 0,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            98,
+            98,
+            98
+          ]
+        }
+      }
+    },
+    {
+      "site": "noordwijk",
+      "name": "Menu",
+      "after": {
+        "url": "http://localhost:4323/menu/",
+        "status": 200,
+        "seo": {
+          "title": "Menukaart Noordwijk | ’t Pannekoekenhuisje",
+          "titleLen": 42,
+          "descLen": 141,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 27,
+          "hreflang": 13,
+          "schema": [
+            "Menu",
+            "MenuItem",
+            "MenuSection",
+            "Offer"
+          ],
+          "imgs": 25,
+          "imgNoAlt": 0,
+          "words": 1600,
+          "internalLinks": 6,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "fcp": 1203,
+          "lcp": 1878,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1203,
+          "tti": 1885,
+          "kb": 157,
+          "requests": 9,
+          "thirdParty": 0,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "site": "noordwijk",
+      "name": "Contact",
+      "after": {
+        "url": "http://localhost:4323/contact/",
+        "status": 200,
+        "seo": {
+          "title": "Contact en reserveren | ’t Pannekoekenhuisje Noordwijk",
+          "titleLen": 54,
+          "descLen": 159,
+          "hasDesc": true,
+          "canonical": true,
+          "lang": "nl",
+          "h1": 1,
+          "h2": 6,
+          "hreflang": 8,
+          "schema": [
+            "EntryPoint",
+            "FoodEstablishmentReservation",
+            "GeoCoordinates",
+            "LocationFeatureSpecification",
+            "OpeningHoursSpecification",
+            "Organization",
+            "PostalAddress",
+            "ReserveAction",
+            "Restaurant"
+          ],
+          "imgs": 29,
+          "imgNoAlt": 0,
+          "words": 291,
+          "internalLinks": 6,
+          "ogImage": true
+        },
+        "lh": {
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "fcp": 1204,
+          "lcp": 1954,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1204,
+          "tti": 1969,
+          "kb": 192,
+          "requests": 21,
+          "thirdParty": 4,
+          "failedSeo": [],
+          "failedA11y": [],
+          "runs": [
+            100,
+            99,
+            99
+          ]
+        }
+      }
+    }
+  ]
+}
