@@ -19,6 +19,8 @@
 
 ### Seen on the live sites (for the owner / HorecaFront)
 - Microsoft Clarity and Google Ads remarketing fire on page load, before consent (confirmed in the audit network log).
+- `scripts/build-preview.mjs`: builds a static one-file preview per site (hash router, no AVIF/JSON-LD/external scripts).
+- Previews republished as new artifacts: main https://claude.ai/artifact/3hQLg5zuUTfbW4iZFZKkqU, Scheveningen https://claude.ai/artifact/1H7uos18zKT3XxqY4xTSXe, Noordwijk https://claude.ai/artifact/J9EUNCg8pdHRSv6UggLsKW.
 
 ## 2026-12-08 (night): "Sinds 1973", be the AI answer for "beste pannenkoeken"
 

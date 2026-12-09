@@ -27,10 +27,11 @@ Repo: `thijnCEO/fullpkn`, branch `main`. Read `README.md`, `CHANGELOG.md` and th
 **Status**
 - Code is done and pushed. Not deployed yet.
 - Previews (claude.ai artifacts from the previous account; may need re-publishing):
-  - main: https://claude.ai/artifact/9N61KyBDsX6uYocGMthgm3
-  - Scheveningen: https://claude.ai/artifact/H6EcPHRj8R9QhCmhBriLRG
-  - Noordwijk: https://claude.ai/artifact/8x4vfBqmMfTM7p5A6usuzJ
-  - The previews include the landing pages, languages and new blog (main v10, Scheveningen v7, Noordwijk v7). Auto-detect does not work in a static preview.
+  - main: https://claude.ai/artifact/3hQLg5zuUTfbW4iZFZKkqU
+  - Scheveningen: https://claude.ai/artifact/1H7uos18zKT3XxqY4xTSXe
+  - Noordwijk: https://claude.ai/artifact/J9EUNCg8pdHRSv6UggLsKW
+  - The previews include the landing pages, languages, blog, EN/DE/FR menus and the mobile hero crop (2026-12-09). Auto-detect and the booking widget do not work in a static preview.
+  - Rebuild a preview: `SITE=x npx astro build && node scripts/build-preview.mjs x`, then publish `dist/preview-x/`.
 - Keep `CHANGELOG.md` up to date with every change.
 
 **Open items**
