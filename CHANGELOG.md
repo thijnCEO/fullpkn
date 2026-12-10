@@ -3,6 +3,9 @@
 ## 2026-12-09: before/after audit, speed, findability
 
 ### Done
+- **Tags check vs live sites** (2026-12-10):
+  - Location sites: GTM (new + legacy) and Google Ads were already in. Missing were the GA4 properties that WordPress loaded directly with gtag.js (`G-PHZG34T6YG` Scheveningen, `G-ELBY4ZXLT2` Noordwijk) and the 2 `google-site-verification` meta tags per site. Without these, GA4 data stops and Search Console can lose verification at go-live. Both are added back (`sites.json` → `tracking.ga4`, `verification`), GA4 with the same Consent Mode v2 and deferred load as GTM. Browser test: all 4 Google tags fire, consent default denied.
+  - Main site: the live WordPress site has no tags and no verification meta, so nothing to carry over.
 - **Main site go-live check** (hetpannekoekenhuisje.nl goes live first):
   - 7 links from the main site to location pages gave 404 on the current WordPress sites (`/groepen/`, `/kinderen/`, `/terras/`, `/theater-en-bioscoop/`, `/menu/#poffertjes`). `src/lib/locLink.ts` (+ rehype plugin for Markdown) now links to the existing WordPress URL. All 17 location links: 200, no redirect. Build with `LOCATIONS_LIVE=1` once the location sites are live.
   - Old sub-site `www.hetpannekoekenhuisje.nl/noordwijk/…` (38 indexed URLs) would have become 404: now 301 to the matching Noordwijk page or story, 410 for dead pages. New `prefix` rule in the redirects JSON catches the rest of `/noordwijk/` and `/scheveningen/`.

@@ -82,6 +82,7 @@ const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': fixImag
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
     {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    {((site as any).verification || []).map((v: string) => <meta name="google-site-verification" content={v} />)}
     <Tracking position="head" />
   </head>
   <body>

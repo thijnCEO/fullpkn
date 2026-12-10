@@ -16,9 +16,11 @@ const { position, lang = 'nl' } = Astro.props;
 const tr = i18n[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const t = (sites[siteKey] as any).tracking as null | {
-  gtm: string; legacyGtm?: string; adsId: string; labels: Record<string, string>; spendPerGuest: number;
+  gtm: string; legacyGtm?: string; ga4?: string; adsId: string; labels: Record<string, string>; spendPerGuest: number;
 };
 const containers = t ? [t.gtm, t.legacyGtm].filter(Boolean) : [];
+// GA4 property that the old WordPress sites loaded directly with gtag.js (not inside GTM). Kept so its data continues.
+const ga4 = t?.ga4 || null;
 ---
 {t && position === 'head' && (
   <>
@@ -39,7 +41,7 @@ const containers = t ? [t.gtm, t.legacyGtm].filter(Boolean) : [];
       } catch (e) {}
       gtag('js', new Date());
     </script>
-    <script is:inline define:vars={{ containers }}>
+    <script is:inline define:vars={{ containers, ga4 }}>
       // GTM (≈450 kB) loads after the page is ready or on the first interaction, whichever comes first.
       // dataLayer events pushed before that (consent, conversions) are processed when it loads.
       (function () {
@@ -52,6 +54,12 @@ const containers = t ? [t.gtm, t.legacyGtm].filter(Boolean) : [];
             j.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
             document.head.appendChild(j);
           });
+          if (ga4) {
+            gtag('config', ga4);
+            var g = document.createElement('script'); g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+            document.head.appendChild(g);
+          }
         }
         ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
           window.addEventListener(ev, load, { once: true, passive: true });
