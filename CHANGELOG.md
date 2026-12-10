@@ -3,6 +3,9 @@
 ## 2026-12-09: before/after audit, speed, findability
 
 ### Done
+- **HorecaFront GA4 properties** (2026-12-10): `G-YXP7XBC7GD` (Scheveningen) and `G-WFN7XC9TER` (Noordwijk) added as standard gtag.js on every page (`sites.json` → `tracking.ga4`, first id). The library loads right after page load or on the first tap; page_view is queued, so no visits are lost. The older direct properties (`G-PHZG34T6YG`, `G-ELBY4ZXLT2`) now load with GTM (deferred). Loading all of them at once cost 9 Lighthouse points (TBT 370 ms); now perf 98 / 96. Browser test: every GA4 property + Google Ads sends hits, consent default denied.
+  - `wordpress-snippet/ga4-horecafront.html`: the same tags for the current WordPress sites, until the new sites are live.
+  - Tag map of the live WordPress sites: the Site Kit plugin tags (`GT-55NTVXPZ`, `GT-5NPDRDJH`) send to `G-698LRFBB9M` / `G-HMSRBV7WQH`, the same properties as the older GTM containers (`GTM-NNVHJ3VF`, `GTM-TND9NXRZ`). `G-PHZG34T6YG` / `G-ELBY4ZXLT2` are pasted by hand into the header. Owner unknown for both.
 - **Homepage "Iedereen is welkom"**: grey block is now red (`.frame--rood`, replaces the unused `.frame--dark`) with a tonal red-on-red gingham, 4 framed cards and the own hand-drawn windmill on the corner (also small on mobile). Contrast and Lighthouse unchanged (a11y 100).
 - **Tags check vs live sites** (2026-12-10):
   - Location sites: GTM (new + legacy) and Google Ads were already in. Missing were the GA4 properties that WordPress loaded directly with gtag.js (`G-PHZG34T6YG` Scheveningen, `G-ELBY4ZXLT2` Noordwijk) and the 2 `google-site-verification` meta tags per site. Without these, GA4 data stops and Search Console can lose verification at go-live. Both are added back (`sites.json` → `tracking.ga4`, `verification`), GA4 with the same Consent Mode v2 and deferred load as GTM. Browser test: all 4 Google tags fire, consent default denied.

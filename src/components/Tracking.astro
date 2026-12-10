@@ -16,11 +16,12 @@ const { position, lang = 'nl' } = Astro.props;
 const tr = i18n[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const t = (sites[siteKey] as any).tracking as null | {
-  gtm: string; legacyGtm?: string; ga4?: string; adsId: string; labels: Record<string, string>; spendPerGuest: number;
+  gtm: string; legacyGtm?: string; ga4?: string[]; adsId: string; labels: Record<string, string>; spendPerGuest: number;
 };
 const containers = t ? [t.gtm, t.legacyGtm].filter(Boolean) : [];
-// GA4 property that the old WordPress sites loaded directly with gtag.js (not inside GTM). Kept so its data continues.
-const ga4 = t?.ga4 || null;
+// GA4 via standard gtag.js in the head, loaded right away (HorecaFront request, 2026-12-10), so short visits count too.
+// First id = HorecaFront property; the others are older properties the WordPress sites loaded directly. Kept until merged.
+const ga4 = t?.ga4 || [];
 ---
 {t && position === 'head' && (
   <>
@@ -41,25 +42,40 @@ const ga4 = t?.ga4 || null;
       } catch (e) {}
       gtag('js', new Date());
     </script>
-    <script is:inline define:vars={{ containers, ga4 }}>
+    {ga4.length > 0 && (
+      <script is:inline define:vars={{ ga4 }}>
+        // Standard gtag.js for the main property (ga4[0]). Config is queued now (page_view is never lost);
+        // the library is fetched right after the page has loaded, or on the first tap/key.
+        // Older properties (ga4[1..]) are configured together with GTM below, later, to keep the main thread free.
+        gtag('config', ga4[0]);
+        (function () {
+          var done = false;
+          function load() {
+            if (done) return; done = true;
+            var g = document.createElement('script'); g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4[0];
+            document.head.appendChild(g);
+          }
+          ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, load, { once: true, passive: true }); });
+          if (document.readyState === 'complete') load();
+          else addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(load, { timeout: 1500 }); });
+        })();
+      </script>
+    )}
+    <script is:inline define:vars={{ containers, later: ga4.slice(1) }}>
       // GTM (≈450 kB) loads after the page is ready or on the first interaction, whichever comes first.
       // dataLayer events pushed before that (consent, conversions) are processed when it loads.
       (function () {
         var done = false;
         function load() {
           if (done) return; done = true;
+          later.forEach(function (id) { gtag('config', id); });
           containers.forEach(function (id) {
             window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
             var j = document.createElement('script'); j.async = true;
             j.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
             document.head.appendChild(j);
           });
-          if (ga4) {
-            gtag('config', ga4);
-            var g = document.createElement('script'); g.async = true;
-            g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
-            document.head.appendChild(g);
-          }
         }
         ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
           window.addEventListener(ev, load, { once: true, passive: true });

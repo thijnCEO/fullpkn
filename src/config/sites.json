@@ -26,7 +26,10 @@
         "menu": "it9ZCMmMzr4dEOP6_o5F"
       },
       "spendPerGuest": 18,
-      "ga4": "G-PHZG34T6YG"
+      "ga4": [
+        "G-YXP7XBC7GD",
+        "G-PHZG34T6YG"
+      ]
     },
     "verification": [
       "VFptHPsjpCIzh2MA-yDNSE3rXpGAW9MeatVau4dsSHA",
@@ -50,7 +53,10 @@
         "menu": "DbW7CMynzb4dEMb0-45F"
       },
       "spendPerGuest": 18,
-      "ga4": "G-ELBY4ZXLT2"
+      "ga4": [
+        "G-WFN7XC9TER",
+        "G-ELBY4ZXLT2"
+      ]
     },
     "verification": [
       "6P8hzDMHw6iVkK4E-h2PlpgctAW8NUnu7eXptPdxEK0",
