@@ -9,6 +9,7 @@ import aardbeien from '../../assets/photos/pannenkoek-aardbeien.jpg';
 import gevel from '../../assets/photos/scheveningen-gevel-koe.jpg';
 import interieur from '../../assets/photos/noordwijk-interieur.jpg';
 import hartje from '../../assets/brand/hartje.webp';
+import molen from '../../assets/brand/windmolen.webp';
 import kompas from '../../assets/brand/kompas-1.svg';
 import telefoon from '../../assets/brand/telefoon-1.svg';
 import post from '../../assets/brand/post-1.svg';
@@ -146,7 +147,8 @@ const jsonLd = [
 
   <!-- Everyone welcome -->
   <section class="wrap section">
-    <div class="frame frame--dark welcome-all">
+    <div class="frame frame--rood welcome-all">
+      <Image class="doodle doodle--mill" src={molen} alt="" width={112} />
       <h2 class="script">Iedereen is welkom</h2>
       <dl>
         <div><dt>Kinderen</dt><dd>Elke pannenkoek ook in kinderformaat, met kindermenu en speelhoek.</dd></div>
@@ -268,7 +270,10 @@ const jsonLd = [
   .welcome-all h2 { font-size: var(--step-2); margin-bottom: 22px; text-align: center; }
   .welcome-all dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .welcome-all dt { font-family: var(--f-sans); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
-  .welcome-all dd { margin: 0; font-size: var(--step--1); color: rgb(255 255 255 / 0.9); }
+  .welcome-all dd { margin: 0; font-size: var(--step--1); color: var(--wit); }
+  .welcome-all :global(.doodle--mill) { top: -44px; bottom: auto; width: clamp(84px, 7vw, 100px); }
+  @media (max-width: 720px) { .welcome-all :global(.doodle--mill) { display: block; width: 54px; top: -30px; right: -6px; } }
+  .welcome-all dl > div { background: rgb(134 22 42 / 0.55); border: 1px solid rgb(255 255 255 / 0.35); padding: 16px 18px; }
   @media (max-width: 1000px) { .welcome-all dl { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 420px) { .welcome-all dl { grid-template-columns: 1fr; gap: 18px; } .welcome-all { padding: 26px 22px; } }
 

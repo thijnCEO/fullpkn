@@ -3,6 +3,7 @@
 ## 2026-12-09: before/after audit, speed, findability
 
 ### Done
+- **Homepage "Iedereen is welkom"**: grey block is now red (`.frame--rood`, replaces the unused `.frame--dark`) with a tonal red-on-red gingham, 4 framed cards and the own hand-drawn windmill on the corner (also small on mobile). Contrast and Lighthouse unchanged (a11y 100).
 - **Tags check vs live sites** (2026-12-10):
   - Location sites: GTM (new + legacy) and Google Ads were already in. Missing were the GA4 properties that WordPress loaded directly with gtag.js (`G-PHZG34T6YG` Scheveningen, `G-ELBY4ZXLT2` Noordwijk) and the 2 `google-site-verification` meta tags per site. Without these, GA4 data stops and Search Console can lose verification at go-live. Both are added back (`sites.json` → `tracking.ga4`, `verification`), GA4 with the same Consent Mode v2 and deferred load as GTM. Browser test: all 4 Google tags fire, consent default denied.
   - Main site: the live WordPress site has no tags and no verification meta, so nothing to carry over.
