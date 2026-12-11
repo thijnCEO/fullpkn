@@ -28,7 +28,7 @@ for (const site of sites) {
   const dir = join('dist', site, 'client');
   if (!existsSync(dir)) { console.log(`${site}: not built, skipped`); continue; }
   const titles = new Map();
-  const pages = walk(dir).filter((f) => f.endsWith('.html') && !f.endsWith('404.html'));
+  const pages = walk(dir).filter((f) => f.endsWith('.html') && !f.endsWith('404.html') && !/google[0-9a-f]+\.html$/.test(f));
   const err = (page, msg) => { errors++; console.log(`  ✗ ${site}${page}: ${msg}`); };
   for (const f of pages) {
     const page = '/' + relative(dir, f).replace(/index\.html$/, '');
