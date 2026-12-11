@@ -35,7 +35,7 @@ Repo: `thijnCEO/fullpkn`, branch `main`. Read `README.md`, `CHANGELOG.md` and th
 - Keep `CHANGELOG.md` up to date with every change.
 
 **Open items**
-1. Deploy to Hostinger: 3 Node.js apps, env `SITE=…`, build `npm ci && npm run build`, start `npm start`. The Hostinger connector needs authorization.
+1. Deploy to Hostinger: Node.js build on the EXISTING website (it replaces the WordPress files), via API `POST /api/hosting/v1/accounts/u311131844/websites/{domain}/nodejs/builds` with `source_type: git` (GitHub `thijnCEO/fullpkn`, branch `main`, installation_uuid `01a236fc-5f74-7133-adea-0deded14e5be`), `node_version 22`, `build_script build:{site}`, `entry_file server.mjs`. Make a manual account backup first (`POST …/accounts/u311131844/backups`, 1 per 24 h). **Main site is LIVE since 2026-12-11** (build `01a265da-fae1-7462-af35-005e94425b8d`, backup `7ea19965da9205f4ab9edd7a835c4ae5`). A new push to `main` does not redeploy by itself: start a new build. Scheveningen and Noordwijk: same method, only after the owner's go.
 2. Photos (paused by the owner):
    - Need real food photos: poffertjes, savoury pancakes, breakfast. The blog and landing pages reuse the same few photos.
    - Many source photos are 600×400.
