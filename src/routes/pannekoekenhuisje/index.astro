@@ -88,7 +88,8 @@ const jsonLd = [
       <h1><span class="h1-pre">Pannenkoeken eten in</span> <span class="h1-place script">Scheveningen <span class="amp">&amp;</span> <span class="nw">Noordwijk</span></span></h1>
       <p class="tagline">Twee restaurants aan de boulevard. Kies je strand.</p>
       <div class="hero-actions">
-        {vestigingen.map((v) => <a class="btn btn--white btn--hero" href={`#${v.l.key}`}>{v.l.shortName} <span aria-hidden="true">→</span></a>)}
+        {vestigingen.map((v) => <a class="btn btn--white btn--hero" href={`${v.l.url}/`}>{v.l.shortName} <span aria-hidden="true">→</span></a>)}
+        <a class="btn btn--ghost btn--hero" href="#vestigingen">Over ons <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -226,6 +227,8 @@ const jsonLd = [
   .amp { font-size: 0.8em; }
   .tagline { margin: 18px 0 30px; color: var(--wit); max-width: 48ch; font-size: var(--step-1); line-height: 1.45; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; text-shadow: none; }
+  .btn--ghost { background: transparent; color: var(--wit); border-color: var(--wit); }
+  .btn--ghost:hover { background: var(--wit); color: var(--rood); border-color: var(--wit); }
   .btn--hero { font-size: 1.15rem; padding: 18px 32px; min-height: 60px; min-width: 220px; gap: 10px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
   @media (max-width: 560px) {
     .hero { min-height: 82svh; }

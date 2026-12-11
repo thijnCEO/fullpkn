@@ -3,6 +3,7 @@
 ## 2026-12-09: before/after audit, speed, findability
 
 ### Done
+- **Main homepage hero** (2026-12-11): the Scheveningen / Noordwijk buttons now link straight to the location sites (were in-page anchors). New ghost button "Over ons ↓" scrolls to "Onze restaurants". Smooth scrolling site-wide (off with reduced motion).
 - **HorecaFront GA4 properties** (2026-12-10): `G-YXP7XBC7GD` (Scheveningen) and `G-WFN7XC9TER` (Noordwijk) added as standard gtag.js on every page (`sites.json` → `tracking.ga4`, first id). The library loads right after page load or on the first tap; page_view is queued, so no visits are lost. The older direct properties (`G-PHZG34T6YG`, `G-ELBY4ZXLT2`) now load with GTM (deferred). Loading all of them at once cost 9 Lighthouse points (TBT 370 ms); now perf 98 / 96. Browser test: every GA4 property + Google Ads sends hits, consent default denied.
   - `wordpress-snippet/ga4-horecafront.html`: the same tags for the current WordPress sites, until the new sites are live.
   - Tag map of the live WordPress sites: the Site Kit plugin tags (`GT-55NTVXPZ`, `GT-5NPDRDJH`) send to `G-698LRFBB9M` / `G-HMSRBV7WQH`, the same properties as the older GTM containers (`GTM-NNVHJ3VF`, `GTM-TND9NXRZ`). `G-PHZG34T6YG` / `G-ELBY4ZXLT2` are pasted by hand into the header. Owner unknown for both.
