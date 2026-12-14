@@ -15,7 +15,7 @@ Repo: `thijnCEO/fullpkn`, branch `main`. Read `README.md`, `CHANGELOG.md` and th
 - Language: `src/i18n.ts` holds the UI strings. `server.mjs` redirects `/` by cookie `pkh_lang` or Accept-Language. Flags in the header set the cookie.
 - Routes live in `src/routes/<site>/`. Shared views are in `src/views/`. Data is in `src/data/` (locations, locationPages, menu.json, vacature). Redirects are in `redirects/<site>.json`.
 - Build and run: `SITE=<site> npx astro build` then `SITE=<site> PORT=4321 node server.mjs`.
-- Tracking (HorecaFront GTM + Google Ads, Consent Mode v2) runs on the location sites only.
+- Tracking (HorecaFront GTM + Google Ads + GA4, Consent Mode v2) runs on the location sites only. Main-site GA4 id comes later from the owner.
 
 **Owner preferences (important)**
 - Keep the client's own house style, photos and assets. Optimize, do not redesign.
@@ -25,7 +25,7 @@ Repo: `thijnCEO/fullpkn`, branch `main`. Read `README.md`, `CHANGELOG.md` and th
 - Short, direct answers in Dutch.
 
 **Status**
-- Code is done and pushed. Not deployed yet.
+- Main site hetpannekoekenhuisje.nl is LIVE on Hostinger Node.js since 2026-12-11 (see open item 1). Scheveningen and Noordwijk still run WordPress: do not deploy them without the owner's go.
 - Previews (claude.ai artifacts from the previous account; may need re-publishing):
   - main: https://claude.ai/artifact/3hQLg5zuUTfbW4iZFZKkqU
   - Scheveningen: https://claude.ai/artifact/1H7uos18zKT3XxqY4xTSXe
