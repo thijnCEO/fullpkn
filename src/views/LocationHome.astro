@@ -11,79 +11,96 @@ import { LANGS, langPath } from '../i18n';
 import { locations, restaurantJsonLd } from '../data/locations';
 import { locationPages } from '../data/locationPages';
 import { vacature } from '../data/vacature';
+import { homeText, homeUi } from '../data/homeI18n';
+import { ui } from '../data/landingPages';
+import type { Lang } from '../i18n';
 import hartje from '../assets/brand/hartje.webp';
 import kompas from '../assets/brand/kompas-1.svg';
 import telefoon from '../assets/brand/telefoon-1.svg';
 import post from '../assets/brand/post-1.svg';
 import klokje from '../assets/brand/klokje-1.svg';
 
-interface Props { k: 'scheveningen' | 'noordwijk' }
-const { k } = Astro.props;
+// One homepage for all languages: "/" in Dutch, /en/ /de/ /fr/ with the same sections, translated.
+interface Props { k: 'scheveningen' | 'noordwijk'; lang?: Lang }
+const { k, lang = 'nl' } = Astro.props;
 const l = locations[k];
 const c = locationPages[k];
-const faq = [bestFaq(k, 'nl'), ...c.faq, sinceFaq('nl')];
-const tips = await getCollection('verhalen', (e) => e.data.site === k);
+const nl = lang === 'nl';
+const lp = nl ? undefined : landings[k].find((x) => x.slug === lang)!;
+const tx = nl ? undefined : homeText[k][lang];
+const u = homeUi[lang];
+const title = lp?.title ?? c.title;
+const description = lp?.description ?? c.description;
+const heroAlt = lp?.hero.alt ?? c.hero.alt;
+const pre = lp?.pre ?? c.h1.slice(0, c.h1.lastIndexOf(' in ') + 3);
+const tagline = lp?.tagline ?? l.tagline;
+const intro = tx?.intro ?? c.intro;
+const menuHref = nl ? '/menu/' : `/${lang}/menu/`;
+const highlights = nl ? c.highlights : tx!.highlights.map((h) => ({ title: h.title, text: h.text, href: h.menu ? menuHref : undefined }));
+const photos = c.photos.map((f, i) => ({ src: f.src, alt: tx?.photoAlts[i] ?? f.alt }));
+const faq = [bestFaq(k, lang), ...(tx?.faq ?? c.faq), sinceFaq(lang)];
+const tips = nl ? await getCollection('verhalen', (e) => e.data.site === k) : [];
 const alternates = Object.fromEntries(LANGS.filter((x) => x === 'nl' || landings[k].some((a) => a.slug === x)).map((x) => [x, `${l.url}${langPath(x)}`]));
 const jsonLd = [
   restaurantJsonLd(l, c.hero.src),
   { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title={c.title} description={c.description} image={c.hero.src} imageAlt={c.hero.alt} jsonLd={jsonLd} alternates={alternates}>
-  <Hero image={c.hero.src} location={l} pre={c.h1.slice(0, c.h1.lastIndexOf(' in ') + 3)} place={l.shortName} tagline={l.tagline}
-    primary={{ label: 'Reserveer een tafel', href: '/contact/' }} secondary={{ label: 'Bekijk de menukaart', href: '/menu/' }} />
+<Base title={title} description={description} image={c.hero.src} imageAlt={heroAlt} jsonLd={jsonLd} alternates={alternates} lang={lang}>
+  <Hero image={c.hero.src} location={l} pre={pre} place={l.shortName} tagline={tagline} lang={lang} call={ui[lang].call}
+    primary={{ label: u.book, href: '/contact/' }} secondary={{ label: u.menu, href: menuHref }} />
 
-  <section class="wrap section info-wrap" aria-label="Adres en openingstijden">
+  <section class="wrap section info-wrap" aria-label={u.infoLabel}>
     <ul class="info">
       <li><Image src={kompas} alt="" width={40} /><a href={l.mapsUrl} rel="noopener">{l.street}<br />{l.postalCode} {l.placeLabel}</a></li>
-      <li><Image src={klokje} alt="" width={40} /><OpenStatus location={l} /></li>
+      <li><Image src={klokje} alt="" width={40} /><OpenStatus location={l} lang={lang} /></li>
       <li><Image src={telefoon} alt="" width={40} /><a href={`tel:${l.phone.e164}`}>{l.phone.display}</a></li>
-      <li><Image src={post} alt="" width={40} /><a href={`mailto:${l.email}`}>Mail ons</a></li>
+      <li><Image src={post} alt="" width={40} /><a href={`mailto:${l.email}`}>{u.mail}</a></li>
     </ul>
   </section>
 
   <section class="wrap section" aria-labelledby="welkom">
     <div class="frame welcome">
       <Image class="doodle doodle--heart" src={hartje} alt="" width={110} />
-      <h2 id="welkom" class="script">Welkom aan de boulevard</h2>
-      {c.intro.map((p) => <p>{p}</p>)}
+      <h2 id="welkom" class="script">{u.welcome}</h2>
+      {intro.map((p) => <p>{p}</p>)}
     </div>
-    <ul class="photos" aria-label="Foto’s">
-      {c.photos.map((f) => (
+    <ul class="photos" aria-label={u.photos}>
+      {photos.map((f) => (
         <li><Picture src={f.src} alt={f.alt} widths={[360, 560, 800]} sizes="(min-width: 900px) 25vw, 50vw" formats={['avif', 'webp']} fallbackFormat="jpg" /></li>
       ))}
     </ul>
   </section>
 
-  <Heritage k={k} />
+  <Heritage k={k} lang={lang} />
 
   <section class="wrap section" aria-labelledby="bij-ons">
-    <h2 id="bij-ons" class="script section-title">Bij ons in {l.shortName}</h2>
+    <h2 id="bij-ons" class="script section-title">{u.atUs(l.shortName)}</h2>
     <ul class="highlights">
-      {c.highlights.map((h) => <li><h3>{h.href ? <a href={h.href}>{h.title} <span aria-hidden="true">→</span></a> : h.title}</h3><p>{h.text}</p></li>)}
+      {highlights.map((h) => <li><h3>{h.href ? <a href={h.href}>{h.title} <span aria-hidden="true">→</span></a> : h.title}</h3><p>{h.text}</p></li>)}
     </ul>
-    <div class="center"><a class="btn" href="/menu/">Bekijk de menukaart</a></div>
-    {tips.length > 0 && <p class="tips">Tip: {tips.map((x) => <a href={`/tips/${x.id}/`}>{x.data.title}</a>)}</p>}
+    <div class="center"><a class="btn" href={menuHref}>{u.menu}</a></div>
+    {tips.length > 0 && <p class="tips">{u.tip}: {tips.map((x) => <a href={`/tips/${x.id}/`}>{x.data.title}</a>)}</p>}
   </section>
 
   {vacature.active && (
     <section class="wrap section">
       <div class="werk">
         <div>
-          <p class="script werk-kicker">Werken bij ons</p>
-          <h2 class="werk-title">Wij zoeken jou!</h2>
-          <p>Bediening, keuken en afwas in {l.shortName}. Parttime, fulltime of als bijbaan.</p>
+          <p class="script werk-kicker">{u.workKicker}</p>
+          <h2 class="werk-title">{u.workTitle}</h2>
+          <p>{u.workText(l.shortName)}</p>
         </div>
         <div class="actions">
-          <a class="btn btn--white" href={vacature.mailto}>Mail je sollicitatie</a>
-          <a class="btn btn--ghost" href="https://hetpannekoekenhuisje.nl/werken-bij/">Bekijk de vacatures</a>
+          <a class="btn btn--white" href={vacature.mailto}>{u.workMail}</a>
+          <a class="btn btn--ghost" href="https://hetpannekoekenhuisje.nl/werken-bij/">{u.workJobs}</a>
         </div>
       </div>
     </section>
   )}
 
   <section class="wrap section" aria-labelledby="faq-titel">
-    <h2 id="faq-titel" class="script section-title">Veel gestelde vragen</h2>
+    <h2 id="faq-titel" class="script section-title">{u.faq}</h2>
     <div class="faq">
       {faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>

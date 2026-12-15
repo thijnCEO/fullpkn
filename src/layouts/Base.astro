@@ -93,7 +93,7 @@ const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': fixImag
     </main>
     <Footer lang={lang} />
     <BookingDialog lang={lang} />
-    {vacature.active && <Vacature />}
+    {vacature.active && <Vacature lang={lang} />}
     <Tracking position="body" lang={lang} />
   </body>
 </html>

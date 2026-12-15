@@ -1,8 +1,13 @@
 ---
 import LocationLanding from '../../views/LocationLanding.astro';
+import LocationHome from '../../views/LocationHome.astro';
 import { landings } from '../../data/landingPages';
+import type { Lang } from '../../i18n';
 export function getStaticPaths() {
   return landings.noordwijk.map((p) => ({ params: { landing: p.slug } }));
 }
+const slug = Astro.params.landing!;
+const lang = landings.noordwijk.find((p) => p.slug === slug)!.lang;
+// /en/ /de/ /fr/ are the homepage in that language, the other slugs are Dutch landing pages.
 ---
-<LocationLanding k="noordwijk" slug={Astro.params.landing!} />
+{slug === lang ? <LocationHome k="noordwijk" lang={lang as Lang} /> : <LocationLanding k="noordwijk" slug={slug} />}

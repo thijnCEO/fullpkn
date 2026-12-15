@@ -531,7 +531,7 @@ export const landings: Record<'scheveningen' | 'noordwijk', Landing[]> = {
 
 export const ui: Record<Lang, { book: string; menu: string; call: string; faq: string; more: string; home: string; inLang: string; ogLocale: string }> = {
   nl: { book: 'Reserveer een tafel', menu: 'Bekijk de menukaart', call: 'Bel', faq: 'Veel gestelde vragen', more: 'Meer bij ons', home: 'Home', inLang: 'nl-NL', ogLocale: 'nl_NL' },
-  en: { book: 'Book a table', menu: 'View the menu (Dutch)', call: 'Call', faq: 'Questions', more: 'More', home: 'Home', inLang: 'en', ogLocale: 'en_GB' },
-  de: { book: 'Tisch reservieren', menu: 'Speisekarte (Niederländisch)', call: 'Anrufen', faq: 'Fragen', more: 'Mehr', home: 'Startseite', inLang: 'de', ogLocale: 'de_DE' },
-  fr: { book: 'Réserver une table', menu: 'Voir la carte (néerlandais)', call: 'Appeler le', faq: 'Questions', more: 'Plus', home: 'Accueil', inLang: 'fr', ogLocale: 'fr_FR' },
+  en: { book: 'Book a table', menu: 'View the menu', call: 'Call', faq: 'Questions', more: 'More', home: 'Home', inLang: 'en', ogLocale: 'en_GB' },
+  de: { book: 'Tisch reservieren', menu: 'Zur Speisekarte', call: 'Anrufen', faq: 'Fragen', more: 'Mehr', home: 'Startseite', inLang: 'de', ogLocale: 'de_DE' },
+  fr: { book: 'Réserver une table', menu: 'Voir la carte', call: 'Appeler le', faq: 'Questions', more: 'Plus', home: 'Accueil', inLang: 'fr', ogLocale: 'fr_FR' },
 };

@@ -2,30 +2,33 @@
 // "Sinds 1972" brand story band: big year, short story, 4 proof points.
 // Used on the main homepage and both location homepages. Facts come from src/data/brand.ts.
 import { SINCE, YEARS_ROUND, VEP, pancakeCount } from '../data/brand';
+import { heritageUi } from '../data/homeI18n';
+import type { Lang } from '../i18n';
 
-interface Props { k?: 'scheveningen' | 'noordwijk' }
-const { k } = Astro.props;
+interface Props { k?: 'scheveningen' | 'noordwijk'; lang?: Lang }
+const { k, lang = 'nl' } = Astro.props;
+const h = heritageUi[lang];
 const n = pancakeCount(k ?? 'scheveningen');
-const where = k === 'scheveningen' ? 'Op de boulevard van Scheveningen, onder het Kurhaus,' : k === 'noordwijk' ? 'Aan de boulevard van Noordwijk aan Zee' : 'In Scheveningen en Noordwijk aan Zee';
+const where = h.where[k ?? 'both'];
 const stats = [
-  { big: '7/7', small: 'Elke dag open, 10:00–20:00' },
-  { big: `${YEARS_ROUND}+`, small: 'Jaar pannenkoeken bakken' },
-  { big: `${n}+`, small: 'Pannenkoeken op de kaart' },
-  { big: VEP.short, small: 'Aangesloten erkend pannenkoekenrestaurant', href: VEP.url },
+  { big: '7/7', small: h.stats[0] },
+  { big: `${YEARS_ROUND}+`, small: h.stats[1] },
+  { big: `${n}+`, small: h.stats[2] },
+  { big: VEP.short, small: h.stats[3], href: VEP.url },
 ];
 ---
 <section class="heritage" aria-labelledby="sinds-titel">
   <div class="gingham-band" aria-hidden="true"></div>
   <div class="wrap inner">
     <div class="year" aria-hidden="true">
-      <span class="script sinds">Sinds</span>
+      <span class="script sinds">{h.since}</span>
       <span class="num">{SINCE}</span>
     </div>
     <div class="story">
-      <p class="eyebrow">Ons verhaal</p>
-      <h2 id="sinds-titel" class="script">Al ruim {YEARS_ROUND} jaar pannenkoeken aan zee</h2>
-      <p>’t Pannekoekenhuisje bestaat sinds {SINCE}. {where} bakken we elke dag pannenkoeken voor badgasten, gezinnen en vaste gasten uit de buurt. Groot en dun, met het beleg meegebakken in de pan. Zoals het hoort.</p>
-      <p>Veel gasten kwamen hier als kind en komen nu terug met hun eigen kinderen. Daar zijn we trots op.</p>
+      <p class="eyebrow">{h.eyebrow}</p>
+      <h2 id="sinds-titel" class="script">{h.title(YEARS_ROUND)}</h2>
+      <p>{h.exists(SINCE)} {where} {h.daily}</p>
+      <p>{h.back}</p>
     </div>
   </div>
   <ul class="wrap stats">

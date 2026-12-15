@@ -5,6 +5,10 @@ import { Picture } from 'astro:assets';
 import gevel from '../assets/photos/scheveningen-gevel-koe.jpg';
 import { vacature } from '../data/vacature';
 import sites from '../config/sites.json';
+import { vacatureUi } from '../data/homeI18n';
+import type { Lang } from '../i18n';
+const { lang = 'nl' } = Astro.props as { lang?: Lang };
+const v = vacatureUi[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisje.nl';
 ---
@@ -14,17 +18,17 @@ const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisj
   </div>
   <div class="vac-body">
     <img class="vac-logo" src="/brand/logo-wit.svg" width="362" height="59" alt="’t Pannekoekenhuisje" />
-    <h2 id="vac-titel" class="vac-title">Wij zoeken jou!</h2>
-    <p>We zoeken personeel in Scheveningen en Noordwijk: <strong>bediening, keuken en afwas</strong>. Ook als bijbaan.</p>
-    <p>Stuur je sollicitatie per mail of via een DM op Instagram.</p>
+    <h2 id="vac-titel" class="vac-title">{v.title}</h2>
+    <p set:html={v.text} />
+    <p>{v.how}</p>
     <div class="vac-actions">
-      <a class="btn btn--white" href={vacature.mailto}>Mail je sollicitatie</a>
-      <a class="btn btn--ghost" href={vacature.instagram} rel="noopener">Stuur een DM</a>
+      <a class="btn btn--white" href={vacature.mailto}>{v.mail}</a>
+      <a class="btn btn--ghost" href={vacature.instagram} rel="noopener">{v.dm}</a>
     </div>
-    <p class="vac-small"><a href={`${MAIN}/werken-bij/`}>Bekijk de vacatures</a> · {vacature.email}</p>
+    <p class="vac-small"><a href={`${MAIN}/werken-bij/`}>{v.jobs}</a> · {vacature.email}</p>
   </div>
   <div class="gingham-band" aria-hidden="true"></div>
-  <form method="dialog"><button class="vac-close" aria-label="Sluiten" autofocus>✕</button></form>
+  <form method="dialog"><button class="vac-close" aria-label={v.close} autofocus>✕</button></form>
 </dialog>
 
 <script>
@@ -71,7 +75,7 @@ const MAIN = siteKey === 'pannekoekenhuisje' ? '' : 'https://hetpannekoekenhuisj
     font-size: clamp(2rem, 1.4rem + 3vw, 2.9rem); line-height: 1; letter-spacing: 0.01em;
   }
   .vac-body p { margin: 0 0 10px; color: rgb(255 255 255 / 0.92); }
-  .vac-body strong { color: var(--wit); }
+  .vac-body :global(strong) { color: var(--wit); }
   .vac-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 14px; }
   .btn--ghost { background: transparent; color: var(--wit); border-color: var(--wit); }
   .btn--ghost:hover { background: var(--wit); color: var(--rood); border-color: var(--wit); }
