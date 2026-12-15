@@ -1,9 +1,9 @@
 // Brand facts used in copy, schema.org and llms.txt. One place, so every page says the same.
-// SINCE: KvK start date of ’t Pannekoekenhuisje Scheveningen (KvK 27276058): 3 December 1973.
+// SINCE: founding year 1972, confirmed by the owner on 2026-12-15. (KvK 27276058 registration is dated 3 Dec 1973; the business is older.)
 import menu from './menu.json';
 import type { Lang } from '../i18n';
 
-export const SINCE = 1973;
+export const SINCE = 1972;
 export const YEARS = new Date().getFullYear() - SINCE;
 /** "ruim 50" style: years rounded down to the nearest 10. */
 export const YEARS_ROUND = Math.floor(YEARS / 10) * 10;

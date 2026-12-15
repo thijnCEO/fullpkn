@@ -3,10 +3,10 @@
 // so new paths (/groepen/, /kinderen/, …) would 404. We link to the WordPress
 // URL instead. After go-live, redirects/<site>.json sends every one of these
 // old URLs to the new page, so the links keep working.
-// Build with LOCATIONS_LIVE=1 to link to the new paths directly.
-// Only the main site rewrites: the location sites go live together.
+// Both location sites went live on 2026-12-15, so new paths are the default now.
+// LOCATIONS_LIVE=0 switches back to the old WordPress URLs (only useful after a rollback to WordPress).
 
-const LIVE = process.env.LOCATIONS_LIVE === '1' || (process.env.SITE ?? 'pannekoekenhuisje') !== 'pannekoekenhuisje';
+const LIVE = process.env.LOCATIONS_LIVE !== '0';
 
 const legacy: Record<string, Record<string, string>> = {
   'hetpannekoekenhuisjescheveningen.nl': {

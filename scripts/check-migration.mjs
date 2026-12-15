@@ -3,7 +3,7 @@
 // Env: AFTER_MAIN / AFTER_SCHEVENINGEN / AFTER_NOORDWIJK (default localhost:4321/4322/4323)
 // Cross-domain redirects (e.g. a blog post moving to hetpannekoekenhuisje.nl) are followed on the new main site.
 import { execFileSync } from 'node:child_process';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > -1 ? process.argv[i + 1] : d; };
@@ -40,12 +40,16 @@ function follow(url) {
   return { final: 'loop', chain, to: cur };
 }
 
+// Frozen list of the old WordPress URLs. The WP sitemaps disappear at go-live, so the list is kept in the repo.
+const FROZEN = 'reports/old-urls.json';
+const frozen = existsSync(FROZEN) ? JSON.parse(readFileSync(FROZEN, 'utf8')) : {};
 const report = { date: new Date().toISOString(), sites: {} };
 for (const host of Object.keys(SITES)) {
   const index = get(`https://${host}/sitemap_index.xml`);
   const maps = locs(index).filter((u) => !/author-sitemap|category-sitemap/.test(u));
   const urls = new Set();
   for (const m of maps) for (const u of locs(get(m.replace(/^http:/, 'https:')))) if (!/\.(jpe?g|png|webp|gif)$/i.test(u)) urls.add(u);
+  for (const path of frozen[host] || []) urls.add(`https://${host}${path}`);
   const rows = [];
   for (const u of urls) {
     const path = new URL(u).pathname;
