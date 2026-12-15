@@ -1,4 +1,5 @@
 {
+  "410": [],
   "/home": "/",
   "/home-english": "/en/",
   "/home-deutsch": "/de/",
@@ -30,5 +31,8 @@
   "/cookiebeleid": "https://hetpannekoekenhuisje.nl/cookies/",
   "/vacatures": "https://hetpannekoekenhuisje.nl/werken-bij/",
   "/werken-bij": "https://hetpannekoekenhuisje.nl/werken-bij/",
-  "410": []
+  "/noordwijk/contact": "/contact/",
+  "prefix": {
+    "/noordwijk/": "/"
+  }
 }
