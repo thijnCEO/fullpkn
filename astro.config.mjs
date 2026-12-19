@@ -3,7 +3,7 @@
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, statSync, readFileSync, copyFileSync, rmSync } from 'node:fs';
+import { readdirSync, statSync, readFileSync, copyFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { rehypeLocLinks } from './src/lib/locLink.ts';
 
@@ -46,17 +46,19 @@ function postDates() {
 }
 const POST_DATES = postDates();
 
-/** Location sites: root icons (/favicon.ico, /favicon-32.png, /apple-touch-icon.png) are the round brand badge
- * from public/loc/. Done at build time, because on Hostinger LiteSpeed serves static files before Node. */
-function locationIcons() {
+/** Root icons (/favicon.ico, /favicon-32.png, /apple-touch-icon.png, main: /favicon.svg) per site:
+ * main from public/main/, location sites (round brand badge) from public/loc/.
+ * They are not in the root of public/ on purpose: on Hostinger, Passenger serves public/ itself, before Node,
+ * so a file there would be the same on every site. */
+function siteIcons() {
   return {
-    name: 'location-icons',
+    name: 'site-icons',
     hooks: {
       'astro:build:done': () => {
-        if (SITE === 'pannekoekenhuisje') return;
         const client = new URL(`./dist/${SITE}/client/`, import.meta.url).pathname;
-        for (const f of ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png']) copyFileSync(join(client, 'loc', f), join(client, f));
-        rmSync(join(client, 'favicon.svg'), { force: true });
+        const from = SITE === 'pannekoekenhuisje' ? 'main' : 'loc';
+        const files = ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', ...(from === 'main' ? ['favicon.svg'] : [])];
+        for (const f of files) copyFileSync(join(client, from, f), join(client, f));
       },
     },
   };
@@ -72,7 +74,7 @@ export default defineConfig({
   adapter: node({ mode: 'middleware' }),
   integrations: [
     siteRoutes(),
-    locationIcons(),
+    siteIcons(),
     sitemap({
       filter: (page) => !/\/404\/?$/.test(page),
       serialize(item) {
