@@ -82,7 +82,7 @@ const index = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preview ${host}</title>
 <meta name="claude:search" content="Static preview of the new website ${host} for a pancake restaurant: every page of the site in one view, with working navigation between pages. It looks and reads like the live site, with photos, menu and contact details.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png">
 <style id="page-css"></style>
 <script id="site-data" type="application/json">${data}</script>
 <script>
@@ -133,6 +133,6 @@ const index = `<!DOCTYPE html>
 </html>
 `;
 writeFileSync(join(out, 'index.html'), index);
-for (const f of ['favicon.svg']) if (existsSync(join(src, f)) && !files.has(`/${f}`)) copyFileSync(join(src, f), join(out, f));
+for (const f of ['favicon-32.png']) if (existsSync(join(src, f)) && !files.has(`/${f}`)) copyFileSync(join(src, f), join(out, f));
 const size = walk(out).reduce((t, f) => t + statSync(f).size, 0);
 console.log(`${site}: ${Object.keys(pages).length} pages, ${walk(out).length} files, ${(size / 1048576).toFixed(1)} MB, index ${(statSync(join(out, 'index.html')).size / 1024).toFixed(0)} KB${missing ? `, ${missing} missing` : ''}`);

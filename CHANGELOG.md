@@ -3,6 +3,7 @@
 ## 2026-12-09: before/after audit, speed, findability
 
 ### Done
+- **Main site uses the round brand badge too** (2026-12-19): same icon set as the location sites (`public/loc/`), old gingham-square icons (`public/main/`) removed. Organization `logo` in the schema (home, job pages) now `/loc/logo.jpg` (512 px).
 - **Hostinger hardening** (2026-12-19):
   - Outage 19-12 (±10:00–10:52 UTC): Scheveningen, Noordwijk, www and eetcafekeun timed out (CDN 504 / 307 loop); requests never reached Node, no app crash in the logs. All apps came back at 10:51–10:52 UTC. Root cause not proven (Hostinger side).
   - Keepalive: Hostinger cron `WzuXqwllRZ`, every 4 min, one `curl` to the 4 Node sites (incl. eetcafekeun.nl). Node apps stop after 300 s without traffic (lsnode); now they stay warm. Cron commands must not use `$`, quotes or `%` (Hostinger mangles them; `%` breaks crontab).

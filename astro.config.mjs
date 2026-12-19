@@ -46,19 +46,15 @@ function postDates() {
 }
 const POST_DATES = postDates();
 
-/** Root icons (/favicon.ico, /favicon-32.png, /apple-touch-icon.png, main: /favicon.svg) per site:
- * main from public/main/, location sites (round brand badge) from public/loc/.
- * They are not in the root of public/ on purpose: on Hostinger, Passenger serves public/ itself, before Node,
- * so a file there would be the same on every site. */
+/** Root icons (/favicon.ico, /favicon-32.png, /apple-touch-icon.png) = the round brand badge from public/loc/, on all sites.
+ * Not in the root of public/ on purpose: on Hostinger, Passenger serves public/ itself, before Node. */
 function siteIcons() {
   return {
     name: 'site-icons',
     hooks: {
       'astro:build:done': () => {
         const client = new URL(`./dist/${SITE}/client/`, import.meta.url).pathname;
-        const from = SITE === 'pannekoekenhuisje' ? 'main' : 'loc';
-        const files = ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', ...(from === 'main' ? ['favicon.svg'] : [])];
-        for (const f of files) copyFileSync(join(client, from, f), join(client, f));
+        for (const f of ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png']) copyFileSync(join(client, 'loc', f), join(client, f));
       },
     },
   };
