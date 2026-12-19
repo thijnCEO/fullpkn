@@ -35,6 +35,8 @@ const { title, description, image = defaultOg, imageAlt = 'Pannenkoek met verse 
 const ogLocale = { nl: 'nl_NL', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' }[lang];
 const siteKey = import.meta.env.SITE_KEY as keyof typeof sites;
 const site = sites[siteKey];
+// Location sites use the round brand badge (public/loc/), the main site keeps its own icon.
+const iconDir = siteKey === 'pannekoekenhuisje' ? '' : '/loc';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
 const ogUrl = new URL(og.src, Astro.site).href;
@@ -60,9 +62,10 @@ const ld = jsonLd.length ? { '@context': 'https://schema.org', '@graph': fixImag
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="preload" href="/fonts/cosmopolitanscript-bold-webfont.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontText} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {!iconDir && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+    <link rel="icon" href={`${iconDir}/favicon-32.png`} sizes="32x32" type="image/png" />
+    {iconDir && <link rel="icon" href={`${iconDir}/icon-192.png`} sizes="192x192" type="image/png" />}
+    <link rel="apple-touch-icon" href={`${iconDir}/apple-touch-icon.png`} />
     <meta name="theme-color" content="#a81c34" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 

@@ -121,6 +121,7 @@ export function restaurantJsonLd(l: Location, image?: string) {
     name: l.name,
     url: `${l.url}/`,
     ...(image ? { image } : {}),
+    logo: `${l.url}/loc/logo.jpg`,
     telephone: l.phone.e164,
     email: l.email,
     servesCuisine: ['Nederlands', 'Pannenkoeken', 'Poffertjes'],

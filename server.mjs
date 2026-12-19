@@ -103,6 +103,11 @@ app.use((req, res, next) => {
 });
 
 app.use(compression());
+// Location sites: root icon requests (browsers, Google) get the round brand badge from /loc/.
+if (SITE !== 'pannekoekenhuisje') {
+  const locIcons = new Set(['/favicon.ico', '/favicon-32.png', '/apple-touch-icon.png']);
+  app.use((req, res, next) => { if (locIcons.has(req.path)) req.url = `/loc${req.path}`; next(); });
+}
 app.use('/_astro', express.static(join(dist, 'client/_astro'), { immutable: true, maxAge: '1y', fallthrough: false }));
 app.use(express.static(join(dist, 'client'), {
   extensions: ['html'],
