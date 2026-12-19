@@ -69,6 +69,8 @@ const jsonLd = [{
 }];
 ---
 <Base title={ui.title} description={ui.description} jsonLd={jsonLd} lang={lang} alternates={alternates}>
+  {/* Printed QR codes and old links point to /menu/#en, #de, #fr: send them to the menu in that language. */}
+  {lang === 'nl' && <script is:inline>(function(){var m=/^#(en|de|fr)$/i.exec(location.hash);if(m)location.replace('/'+m[1].toLowerCase()+'/menu/')})()</script>}
   <div class="wrap page">
     <header class="head">
       <p class="eyebrow kicker">’t Pannekoekenhuisje {place}</p>
