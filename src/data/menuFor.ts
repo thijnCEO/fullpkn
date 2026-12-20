@@ -7,8 +7,8 @@ export type MenuItem = { name: string; desc?: string | null; prices?: number[]; 
 export type MenuGroup = { title: string | null; items: MenuItem[] };
 export type MenuSection = { title: string; note?: string | null; groups: MenuGroup[] };
 
-/** The drinks sections of menu.json. */
-export const DRINK_SECTIONS = ['Koffie & meer...', 'Verse thee', 'Frisdrank', 'Wijnen', 'Spritz', 'Sangria', 'Bieren (Fles)', 'Alcoholvrij'];
+/** The drinks sections of menu.json (Summer Specials = lemonades, iced tea, smoothies). */
+export const DRINK_SECTIONS = ['Summer Specials', 'Koffie & meer...', 'Verse thee', 'Frisdrank', 'Wijnen', 'Spritz', 'Sangria', 'Bieren (Fles)', 'Alcoholvrij'];
 
 /** Locations that do not publish their drinks menu online (owner's choice, 2026-12-20). */
 const NO_DRINKS: Key[] = ['scheveningen'];
