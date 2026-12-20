@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { locations, allLocations, type Location } from '../data/locations';
 import { locationPages } from '../data/locationPages';
 import { landings } from '../data/landingPages';
-import menu from '../data/menu.json';
+import { menuFor } from '../data/menuFor';
 import { SINCE, YEARS_ROUND, VEP, pancakeCount, bestFaq, sinceFaq } from '../data/brand';
 
 type Key = Location['key'];
@@ -33,7 +33,7 @@ function facts(l: Location) {
 }
 
 function menuMd(k: Key) {
-  const sections = (menu as Record<string, Section[]>)[k];
+  const sections = menuFor(k);
   return sections.map((s) => [
     `### ${s.title}${s.note ? ` (${s.note})` : ''}`,
     ...s.groups.flatMap((g) => [

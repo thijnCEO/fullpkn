@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { locations, restaurantJsonLd } from '../data/locations';
 import { landings, ui } from '../data/landingPages';
-import menu from '../data/menu.json';
+import { menuFor } from '../data/menuFor';
 import { LANGS, langPath } from '../i18n';
 import { getCollection } from 'astro:content';
 
@@ -22,7 +22,7 @@ const url = `${l.url}/${p.slug}/`;
 type Item = { name: string; desc?: string | null; price?: string | null };
 type Group = { title: string | null; items: Item[] };
 type Section = { title: string; note?: string | null; groups: Group[] };
-const sections = (menu as Record<string, Section[]>)[k];
+const sections = menuFor(k);
 const clean = (s: string) => s.replace(/^"(.*)"$/, '$1');
 const menuItems = (p.menu?.refs ?? []).flatMap((r) => {
   const s = sections.find((x) => x.title === r.section);

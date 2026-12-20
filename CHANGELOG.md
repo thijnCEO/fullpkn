@@ -3,6 +3,7 @@
 ## 2026-12-09: before/after audit, speed, findability
 
 ### Done
+- **Scheveningen: drinks menu off the site** (2026-12-20, owner's request): the 8 drinks sections (Koffie & meer..., Verse thee, Frisdrank, Wijnen, Spritz, Sangria, Bieren (Fles), Alcoholvrij) no longer show on the Scheveningen menu in NL/EN/DE/FR, its menu schema and `llms-full.txt`; the meta description no longer says drinks. Noordwijk unchanged. `menu.json` is untouched: `src/data/menuFor.ts` decides per location what is published (`NO_DRINKS`), so turning it back on is one line.
 - **Main site uses the round brand badge too** (2026-12-19): same icon set as the location sites (`public/loc/`), old gingham-square icons (`public/main/`) removed. Organization `logo` in the schema (home, job pages) now `/loc/logo.jpg` (512 px).
 - **Hostinger hardening** (2026-12-19):
   - Outage 19-12 (±10:00–10:52 UTC): Scheveningen, Noordwijk, www and eetcafekeun timed out (CDN 504 / 307 loop); requests never reached Node, no app crash in the logs. All apps came back at 10:51–10:52 UTC. Root cause not proven (Hostinger side).

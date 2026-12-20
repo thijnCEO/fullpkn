@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { locations } from '../data/locations';
-import menu from '../data/menu.json';
+import { menuFor, hasDrinks } from '../data/menuFor';
 import menuI18n from '../data/menuI18n.json';
 import { LANGS, type Lang } from '../i18n';
 
@@ -15,7 +15,7 @@ type Group = { title: string | null; items: Item[] };
 type Section = { title: string; note?: string | null; groups: Group[] };
 type Dict = Record<string, Partial<Record<Lang, string>>>;
 const tr = (kind: keyof typeof menuI18n, nl: string) => (lang === 'nl' ? nl : (menuI18n[kind] as Dict)[nl]?.[lang] ?? nl);
-const sections = (menu as Record<string, Section[]>)[k].map((s) => ({
+const sections = menuFor(k).map((s) => ({
   title: tr('sections', s.title),
   note: s.note ? tr('notes', s.note) : null,
   groups: s.groups.map((g) => ({
@@ -28,28 +28,29 @@ const locale = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' }[lang];
 const eur = (n: number) => n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const clean = (s: string) => s.replace(/^"|"$/g, '').replace(/^"(.*)"$/, '$1');
 const place = l.shortName;
+const drinks = hasDrinks(k);
 const ui = {
   nl: {
     title: `Menukaart ${place} | ’t Pannekoekenhuisje`,
-    description: `De menukaart van ’t Pannekoekenhuisje ${place}: ontbijt, lunch, zoete en hartige pannenkoeken, poffertjes, kindermenu, desserts en drankjes.`,
+    description: `De menukaart van ’t Pannekoekenhuisje ${place}: ontbijt, lunch, zoete en hartige pannenkoeken, poffertjes, kindermenu${drinks ? ', desserts en drankjes' : ' en desserts'}.`,
     h1: 'Menukaart', lede: 'Elke pannenkoek is ook in kinderformaat en glutenvrij te bestellen. Allergieën of dieetwensen? Meld het bij het bestellen.',
     book: 'Reserveer een tafel', toc: 'Onderdelen van de menukaart', foot: 'Prijzen in euro’s, inclusief btw. Wijzigingen voorbehouden.', name: `Menukaart ${l.name}`,
   },
   en: {
     title: `Menu ${place}: Dutch pancakes | ’t Pannekoekenhuisje`,
-    description: `The menu of ’t Pannekoekenhuisje ${place}: breakfast, lunch, sweet and savory Dutch pancakes, poffertjes, kids’ menu, desserts and drinks, with prices.`,
+    description: `The menu of ’t Pannekoekenhuisje ${place}: breakfast, lunch, sweet and savory Dutch pancakes, poffertjes, kids’ menu${drinks ? ', desserts and drinks' : ' and desserts'}, with prices.`,
     h1: 'Menu', lede: 'Every pancake is also available in kids’ size and gluten-free. Allergies or dietary needs? Tell us when you order.',
     book: 'Book a table', toc: 'Menu sections', foot: 'Prices in euros, including VAT. Subject to change.', name: `Menu ${l.name}`,
   },
   de: {
     title: `Speisekarte ${place}: Pfannkuchen | Pannekoekenhuisje`,
-    description: `Speisekarte von ’t Pannekoekenhuisje ${place}: Frühstück, Lunch, süße und herzhafte Pfannkuchen, Poffertjes, Kindermenü und Getränke, mit Preisen.`,
+    description: `Speisekarte von ’t Pannekoekenhuisje ${place}: Frühstück, Lunch, süße und herzhafte Pfannkuchen, Poffertjes, Kindermenü${drinks ? ' und Getränke' : ' und Desserts'}, mit Preisen.`,
     h1: 'Speisekarte', lede: 'Jeden Pfannkuchen gibt es auch in Kindergröße und glutenfrei. Allergien oder Ernährungswünsche? Sagen Sie es uns bei der Bestellung.',
     book: 'Tisch reservieren', toc: 'Bereiche der Speisekarte', foot: 'Preise in Euro, inklusive MwSt. Änderungen vorbehalten.', name: `Speisekarte ${l.name}`,
   },
   fr: {
     title: `Carte ${place} : crêpes | ’t Pannekoekenhuisje`,
-    description: `La carte de ’t Pannekoekenhuisje ${place} : petit-déjeuner, déjeuner, crêpes sucrées et salées, poffertjes, menu enfant et boissons, avec prix.`,
+    description: `La carte de ’t Pannekoekenhuisje ${place} : petit-déjeuner, déjeuner, crêpes sucrées et salées, poffertjes, menu enfant${drinks ? ' et boissons' : ' et desserts'}, avec prix.`,
     h1: 'Carte', lede: 'Chaque crêpe existe aussi en taille enfant et sans gluten. Allergies ou régime particulier ? Dites-le-nous à la commande.',
     book: 'Réserver une table', toc: 'Rubriques de la carte', foot: 'Prix en euros, TVA comprise. Sous réserve de modifications.', name: `Carte ${l.name}`,
   },
